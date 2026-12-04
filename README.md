@@ -8,7 +8,7 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage, no s
 
 A 20 second clip of all six presets is in [docs/demo.mp4](docs/demo.mp4).
 
-Demo Shorts: [pendulum-weld](https://youtube.com/shorts/zIBuFKERNY8) (public from December 5, 2026) and [triangle-wheel](https://youtube.com/shorts/b1vU0fVqcNo) (public from December 6, 2026).
+Demo Shorts: [pendulum-weld](https://youtube.com/shorts/zIBuFKERNY8) (public from December 5, 2026), [triangle-wheel](https://youtube.com/shorts/b1vU0fVqcNo) (December 6), [hex-jaws](https://youtube.com/shorts/Z8UpCdqrwnM) and [speed-lines](https://youtube.com/shorts/n4cR5WGysfM) (December 7), [maze-flood](https://youtube.com/shorts/ohU-crHSxCY) (December 8) and [merge-drop](https://youtube.com/shorts/8i8THGK31JI) (December 9, 2026).
 
 Write-up: https://haiderfarooq.dev/blog/physics-reel-satisfying-physics-shorts-in-code
 
