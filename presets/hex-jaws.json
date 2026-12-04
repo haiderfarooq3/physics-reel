@@ -1,7 +1,7 @@
 {
   "name": "hex-jaws",
   "kind": "hex-jaws",
-  "about": "Spinning jaws bite inside a turning hexagon. Every ball they crush comes back as two, until the hexagon bursts.",
+  "about": "Spinning jaws bite inside a turning hexagon. Every ball they crush comes back as three, until the hexagon bursts.",
   "seed": 4,
   "fps": 30,
   "maxDuration": 50,
