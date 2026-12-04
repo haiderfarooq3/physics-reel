@@ -8,6 +8,10 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage, no s
 
 A 20 second clip of all six presets is in [docs/demo.mp4](docs/demo.mp4).
 
+Demo Shorts: [pendulum-weld](https://youtube.com/shorts/zIBuFKERNY8) (public from December 5, 2026) and [triangle-wheel](https://youtube.com/shorts/b1vU0fVqcNo) (public from December 6, 2026).
+
+Write-up: https://haiderfarooq.dev/blog/physics-reel-satisfying-physics-shorts-in-code
+
 ## Presets
 
 | preset | what happens | counter | climax | tune |
