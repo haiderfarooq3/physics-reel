@@ -1,12 +1,12 @@
 # physics-reel
 
-Oddly satisfying physics Shorts, made entirely in code. A double pendulum that welds on every block it touches. A triangle that chips its corners on a ramp until it rolls like a wheel. A ball that gets faster with every line it breaks. Jaws that crush balls which come back as more, until the hexagon bursts. Each video asks a question at the top, counts live, hits a climax around the 30 second mark and ends clean.
+Oddly satisfying physics Shorts, made entirely in code. A double pendulum that welds on every block it touches. A triangle that chips its corners on a ramp until it rolls like a wheel. A ball that gets faster with every line it breaks. Jaws that crush balls which come back as more, until the hexagon bursts. Water that finds its own way down a maze. Drawn little characters that merge up to a final form. Each video asks a question at the top, counts live, hits a climax around the 30 second mark and ends clean.
 
 It's a free Claude Code skill. No paid APIs, no API keys, no stock footage, no samples, no recorded music. The physics is written for this project and runs at a fixed timestep with seeded randomness, so the same preset and seed always give the same video. The sound is synthesized from the simulation's own events, and the main events play the next note of a public-domain tune written out by hand, so the melody comes out at the speed of the physics.
 
-![frames from the four presets](docs/strip.jpg)
+![frames from the six presets: the build-up on top, the payoff below](docs/strip.jpg)
 
-A short clip of all four presets is in [docs/demo.mp4](docs/demo.mp4).
+A 20 second clip of all six presets is in [docs/demo.mp4](docs/demo.mp4).
 
 ## Presets
 
@@ -16,6 +16,8 @@ A short clip of all four presets is in [docs/demo.mp4](docs/demo.mp4).
 | `triangle-wheel` | A triangle tumbles down an endless ramp. Every sharp corner that slams into it chips off, until the shape rolls like a wheel. | sides | 360 sides | Deck the Halls, one note per chip |
 | `speed-lines` | A ball runs down a long winding track packed with thin lines. Every line it breaks makes it faster, until it smashes the end wall and the camera pulls back over the whole track. | lines broken | 10,000 lines | The Entertainer, tempo follows the speed |
 | `hex-jaws` | Two bent arms on a gear spin inside a turning hexagon and snap shut into a cage. Every ball caught inside comes back as three, until the hexagon bursts. | balls | the overflow | In the Hall of the Mountain King, tempo follows the count |
+| `maze-flood` | A funnel pours water into a diamond-shaped maze. It falls, spreads and fills every dead end from the bottom up, then the gate opens and it drains. Calm. | percent full | full to the top | Pachelbel's Canon, slow, with water sounds |
+| `merge-drop` | Little characters with drawn faces drop into a round flask. Two of the same size merge into the next, bigger one, up to a crowned final form. | merges | the final form | Rondo alla Turca, one note per merge |
 
 Every look is a JSON file in `presets/`: palette, hook text, counter, banner, tune, sounds and the physics settings. Copy one, change it, and you have a new video. More simulations are on the way (see Roadmap).
 
@@ -87,17 +89,19 @@ See [SKILL.md](SKILL.md) for every key, and `engine/sims/` for the simulations.
 - **pendulum-weld**: two rigid bodies in generalised coordinates (the two arm angles), Lagrange equations solved with RK4 at 240 Hz. When a block welds on, its mass and inertia join that arm and the generalised momentum is conserved, so the swing really does change. An energy keeper then holds the energy per unit mass so it stays lively as it gets heavier. Blocks float in over time and drift inward if they wait too long, so every run ends.
 - **speed-lines**: the ball's speed is v0 + a x lines broken, so inside a stack of lines the count grows exponentially; it bounces between the corridor walls at a fixed angle and the camera zooms out as it speeds up. The track is a sampled serpentine path, the stacks grow in size so the last ones go by in a blur.
 - **hex-jaws**: verlet circles with a spatial hash (thousands of balls at 27 ms a frame), a turning hexagon and two jointed arms as moving capsules. The arms snap shut into a hexagonal cage on a shortening beat; every ball inside is crushed and comes back as more, in the next colour. At the burst count the walls fly off and every ball pops into three.
+- **maze-flood**: a seeded maze (recursive backtracker) inside a shape mask, on a fine grid. Each unit of water falls, runs along whatever holds it up to the nearest drop, and when it lands on a pool it goes to the lowest open cell touching that pool, so dead ends fill from the bottom, U-bends level out and trapped air stays trapped. The whole pour is worked out first so the percentage and the pace are exact.
+- **merge-drop**: verlet circles of eight sizes in a round flask with a neck. Two of the same size that touch merge into the next one, which grows into its size over a fifth of a second so it doesn't blast its neighbours away. Every face (eyes, mouths, sunglasses, heart and star eyes, the crown) is drawn on the canvas.
 - **triangle-wheel**: one convex polygon with exact area, centroid and inertia against a half-plane, solved with sequential impulses (restitution and Coulomb friction) at 300 Hz. A corner that arrives hard enough for how sharp it is breaks: the corner is cut at the average side length, the chip flies off with its own motion, and the shape settles a little toward round. The side count follows an exponential curve to the climax, but every single break happens on a real impact.
 - The page runs the simulation once to plan the video (length, climax, every sound event), then again while drawing. Frames are drawn on a 2D canvas in headless Chromium (GPU when available), with a cheap two-level bloom for the neon looks.
 
 ## Tested on
 
-- Windows 11, Intel Iris Xe, Node 26: 19-28 ms a frame with two workers. A 37 s Short exports in 40-55 seconds, audio and encode included. `export ... --audio-only` re-mixes the sound onto an existing render in a few seconds.
+- Windows 11, Intel Iris Xe, Node 26: 19-28 ms a frame with two workers. A 35-37 s Short exports in 40-55 seconds, audio and encode included. `export ... --audio-only` re-mixes the sound onto an existing render in a few seconds.
 - macOS: should work the same (Chromium uses Metal); `doctor` tells you whether the GPU is used.
 
 ## Roadmap
 
-- More simulations from the same engine: water filling a maze, a merge-drop game with drawn faces, a 3D ball-grid wave.
+- A 3D ball-grid wave (a sheet of balls rippling over a platform), with three.js.
 - 16:9 layouts.
 
 ## License

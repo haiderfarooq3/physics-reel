@@ -1,0 +1,134 @@
+{
+  "name": "maze-flood",
+  "kind": "maze-flood",
+  "about": "A funnel pours water into a diamond-shaped maze. It falls, spreads and fills every dead end from the bottom up, then the gate opens and it drains.",
+  "seed": 5,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 4.6,
+  "background": {
+    "stops": [
+      "#060d14",
+      "#0a1622",
+      "#071018"
+    ],
+    "glow": "#123a52",
+    "glowAt": [
+      0.5,
+      0.5
+    ],
+    "glowSize": 0.55,
+    "glowAlpha": 0.35,
+    "vignette": 0.5
+  },
+  "bloom": {
+    "strength": 0.45,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "WHERE WILL THE",
+      "LAST DROP GO?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#19c9ff"
+    ],
+    "sizes": [
+      58,
+      100
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "FULL",
+    "format": "percent",
+    "y": 0.765,
+    "size": 120,
+    "labelSize": 46,
+    "color": "#ffffff",
+    "labelColor": "#7fe3ff",
+    "glow": "#19c9ff"
+  },
+  "end": {
+    "banner": [
+      "FULL TO THE TOP",
+      "NOW LET IT GO"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      70,
+      108
+    ],
+    "fadeOut": 0.9
+  },
+  "palette": {
+    "wall": "#2e3d52",
+    "water": "#19c9ff",
+    "deep": "#0a63ff",
+    "gate": "#ffd23f"
+  },
+  "sim": {
+    "shape": "diamond",
+    "cols": 23,
+    "rows": 27,
+    "sub": 3,
+    "width": 900,
+    "height": 900,
+    "top": 0.25,
+    "funnel": 300,
+    "funnelH": 100,
+    "fillTime": 31,
+    "startAt": 0.6,
+    "drainAfter": 1.0,
+    "drainTime": 2.6
+  },
+  "audio": {
+    "melody": {
+      "tune": "canon",
+      "instrument": "bell",
+      "transpose": 0,
+      "gain": -7,
+      "tempo": 1.0,
+      "pulse": false,
+      "bassInstrument": "pluck",
+      "bassGain": -10,
+      "stopBefore": 0.9
+    },
+    "sfx": [
+      {
+        "on": "drip",
+        "sound": "pop",
+        "pitch": 1300,
+        "vary": 0.3,
+        "gain": -19,
+        "max": 3
+      }
+    ],
+    "beds": [
+      {
+        "type": "water",
+        "curve": "flow",
+        "ref": 1,
+        "gain": -27
+      },
+      {
+        "type": "pad",
+        "notes": [
+          38,
+          45,
+          50
+        ],
+        "gain": -27
+      }
+    ],
+    "climax": {
+      "gain": -9,
+      "rise": 1.0
+    },
+    "reverb": 0.32
+  }
+}

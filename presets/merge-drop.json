@@ -1,0 +1,151 @@
+{
+  "name": "merge-drop",
+  "kind": "merge-drop",
+  "about": "Little drawn characters drop into a round flask. Two of the same size merge into the next, bigger one, all the way to the final form.",
+  "seed": 4,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 4.5,
+  "background": {
+    "stops": [
+      "#0b0a1a",
+      "#140f2a",
+      "#0b0a1a"
+    ],
+    "glow": "#2c2160",
+    "glowAt": [
+      0.5,
+      0.53
+    ],
+    "glowSize": 0.5,
+    "glowAlpha": 0.4,
+    "vignette": 0.5,
+    "dots": 50,
+    "dotAlpha": 0.1
+  },
+  "bloom": {
+    "strength": 0.25,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "WILL IT MERGE INTO",
+      "THE FINAL FORM?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#9fe870"
+    ],
+    "sizes": [
+      62,
+      108
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "MERGES",
+    "y": 0.775,
+    "size": 100,
+    "labelSize": 38,
+    "color": "#ffffff",
+    "labelColor": "#ffcf5c",
+    "glow": "#9fe870",
+    "show": true
+  },
+  "end": {
+    "banner": [
+      "FINAL FORM",
+      "UNLOCKED!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      76,
+      124
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "glass": "#9fe870",
+    "levels": [
+      "#9be15d",
+      "#ffcf5c",
+      "#ff9a5c",
+      "#ff6b8b",
+      "#c86bff",
+      "#6b8bff",
+      "#4fd6e8",
+      "#5cf2a0",
+      "#ffd23f",
+      "#ff7ab8"
+    ]
+  },
+  "sim": {
+    "centerY": 0.525,
+    "flask": 390,
+    "neck": 120,
+    "neckTop": 0.21,
+    "gravity": 1800,
+    "substeps": 8,
+    "iterations": 3,
+    "levels": 8,
+    "r0": 30,
+    "grow": 1.28,
+    "dropEvery": 0.4,
+    "dropWeights": [
+      5,
+      4,
+      3,
+      1.5
+    ],
+    "damping": 0.9993,
+    "firstDrop": 0.3,
+    "startBalls": 6
+  },
+  "audio": {
+    "melody": {
+      "tune": "turkish-march",
+      "on": "merge",
+      "instrument": "glock",
+      "transpose": 0,
+      "gain": -4,
+      "max": 9
+    },
+    "sfx": [
+      {
+        "on": "merge",
+        "sound": "pop",
+        "pitch": 700,
+        "vary": 0.1,
+        "gain": -11,
+        "max": 12
+      },
+      {
+        "on": "drop",
+        "sound": "tick",
+        "pitch": 1800,
+        "vary": 0.2,
+        "gain": -22,
+        "max": 4
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          45,
+          52,
+          57
+        ],
+        "gain": -28
+      }
+    ],
+    "climax": {
+      "gain": -4,
+      "rise": 1.2
+    },
+    "reverb": 0.25
+  }
+}
