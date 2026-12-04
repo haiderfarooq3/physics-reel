@@ -1,0 +1,155 @@
+{
+  "name": "pendulum-weld",
+  "kind": "pendulum-weld",
+  "about": "A double pendulum swings through floating blocks. Every block it touches welds on where it hit and plays the next note of a tune.",
+  "seed": 4,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 4.2,
+  "background": {
+    "stops": [
+      "#04050b",
+      "#080b1a",
+      "#04050b"
+    ],
+    "glow": "#1b2350",
+    "glowAt": [
+      0.5,
+      0.46
+    ],
+    "glowSize": 0.5,
+    "glowAlpha": 0.35,
+    "vignette": 0.55,
+    "dots": 90,
+    "dotAlpha": 0.12
+  },
+  "bloom": {
+    "strength": 0.85,
+    "radius": 1.2
+  },
+  "hook": {
+    "lines": [
+      "EVERY BLOCK IT TOUCHES",
+      "STICKS FOREVER"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ff4fb8"
+    ],
+    "sizes": [
+      64,
+      112
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "WELDED",
+    "y": 0.755,
+    "size": 150,
+    "labelSize": 52,
+    "color": "#ffffff",
+    "labelColor": "#4fe3ff",
+    "glow": "#4fe3ff"
+  },
+  "end": {
+    "banner": [
+      "ALL {n} BLOCKS",
+      "WELDED!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      72,
+      124
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "blocks": [
+      "#22e4ff",
+      "#5b7bff",
+      "#a24bff",
+      "#ff3fb4",
+      "#ff7a3d",
+      "#ffd23f"
+    ],
+    "free": "#3c4c7c",
+    "arms": "#f4f7ff",
+    "trail": "#9fe8ff"
+  },
+  "sim": {
+    "pivotY": 0.45,
+    "arm1": 175,
+    "arm2": 155,
+    "armWidth": 11,
+    "gravity": 2200,
+    "substeps": 8,
+    "block": 32,
+    "blocks": 102,
+    "blockMass": 0.16,
+    "field": 455,
+    "spacing": 2.2,
+    "start": [
+      95,
+      140
+    ],
+    "energy": 1.0,
+    "keep": 0.03,
+    "maxSpin": 14,
+    "visible": 12,
+    "spawnEvery": 0.27,
+    "spawnFrom": 0.6,
+    "fadeIn": 0.45,
+    "driftAfter": 2.5,
+    "drift": 12,
+    "driftGrow": 5
+  },
+  "audio": {
+    "melody": {
+      "tune": "jingle-bells",
+      "on": "weld",
+      "instrument": "bell",
+      "transpose": 12,
+      "gain": -3,
+      "velFrom": "v",
+      "velRef": 900,
+      "velMin": 0.55,
+      "max": 9
+    },
+    "sfx": [
+      {
+        "on": "weld",
+        "sound": "tick",
+        "pitch": 2400,
+        "vary": 0.15,
+        "gain": -17,
+        "max": 40
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          36,
+          43,
+          48
+        ],
+        "gain": -27
+      },
+      {
+        "type": "whoosh",
+        "curve": "swing",
+        "ref": 2600,
+        "gain": -33,
+        "pow": 1.6
+      }
+    ],
+    "climax": {
+      "gain": -4,
+      "rise": 1.2
+    },
+    "reverb": 0.28
+  }
+}

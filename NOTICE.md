@@ -1,0 +1,26 @@
+# Notices
+
+physics-reel is MIT licensed (see LICENSE). The physics, drawing and sound code were written for this project. It uses, but does not include, these open source projects:
+
+- Playwright (Apache-2.0), installed by `npm install`, drives headless Chromium.
+- ffmpeg (LGPL/GPL builds), installed separately, for encoding and loudness normalisation.
+
+Bundled:
+
+- `engine/fonts/LilitaOne-Regular.ttf`: Lilita One, Copyright (c) 2011 Juan Montoreano, SIL Open Font License 1.1 (`engine/fonts/LilitaOne-OFL.txt`).
+- `engine/fonts/Rubik-Variable.ttf`: Rubik, Copyright 2015 The Rubik Project Authors, SIL Open Font License 1.1 (`engine/fonts/Rubik-OFL.txt`).
+- `tools/server.mjs` comes from silver-reel (MIT, Haider Farooq, https://github.com/haiderfarooq3/silver-reel).
+
+Music: no recordings, samples, MIDI files or modern arrangements are used. Every sound is synthesized at render time. The melodies in `tools/melodies.mjs` were written out note by note for this project from public-domain compositions:
+
+- Jingle Bells, James Lord Pierpont (1822-1893), published 1857
+- Deck the Halls, traditional Welsh melody (Nos Galan)
+- In the Hall of the Mountain King, Edvard Grieg (1843-1907), 1875
+- The Entertainer, Scott Joplin (1868-1917), 1902
+- Ode to Joy, Ludwig van Beethoven (1770-1827), 1824
+- Rondo alla Turca, Wolfgang Amadeus Mozart (1756-1791), 1783
+- Twinkle, Twinkle, Little Star, traditional French melody (Ah! vous dirai-je, maman), 1761
+- Greensleeves, traditional English melody
+- Canon in D, Johann Pachelbel (1653-1706)
+
+The looks (palettes, hook style, counter, banners, shapes) are original to this project. The genre of satisfying physics clips was the inspiration; no footage, images, logos or names from any channel are used.

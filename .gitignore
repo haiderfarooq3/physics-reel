@@ -1,0 +1,10 @@
+node_modules/
+renders/
+*.frames-*/
+*.mp4
+!docs/demo.mp4
+*.wav
+still*.png
+sheet*.png
+look*.png
+.DS_Store

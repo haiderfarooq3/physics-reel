@@ -1,0 +1,1 @@
+{ "name": "physics-reel", "private": true, "description": "physics-reel: satisfying physics simulation Shorts made in code", "type": "module", "dependencies": { "playwright": "1.58.0" } }

@@ -1,0 +1,101 @@
+# physics-reel
+
+Oddly satisfying physics Shorts, made entirely in code. A double pendulum that welds on every block it touches. A triangle that chips its corners on a ramp until it rolls like a wheel. Each video asks a question at the top, counts live, hits a climax around the 30 second mark and ends clean.
+
+It's a free Claude Code skill. No paid APIs, no API keys, no stock footage, no samples, no recorded music. The physics is written for this project and runs at a fixed timestep with seeded randomness, so the same preset and seed always give the same video. The sound is synthesized from the simulation's own events, and the main events play the next note of a public-domain tune written out by hand, so the melody comes out at the speed of the physics.
+
+![frames from pendulum-weld and triangle-wheel](docs/strip.jpg)
+
+A 17 second clip of both presets is in [docs/demo.mp4](docs/demo.mp4).
+
+## Presets
+
+| preset | what happens | counter | climax | tune |
+|-|-|-|-|-|
+| `pendulum-weld` | A double pendulum swings through floating blocks. Every block it touches welds on where it hit and makes that arm heavier. | blocks welded | the last of 102 blocks | Jingle Bells, one note per weld |
+| `triangle-wheel` | A triangle tumbles down an endless ramp. Every sharp corner that slams into it chips off, until the shape rolls like a wheel. | sides | 360 sides | Deck the Halls, one note per chip |
+
+Every look is a JSON file in `presets/`: palette, hook text, counter, banner, tune, sounds and the physics settings. Copy one, change it, and you have a new video. More simulations are on the way (see Roadmap).
+
+## What you get
+
+- 1080x1920 at 30 fps, H.264 (yuv420p) + AAC 48 kHz, normalised to -14 LUFS with a two-pass loudnorm, checked by a `verify` step
+- A hook line at the top, a live counter with fixed-width digits (no jitter) and a payoff banner at the climax, all inside the Shorts safe zone
+- Deterministic runs: fixed timestep, seeded random streams, a `check` that re-runs the whole simulation in a fresh page and compares every event and three frames
+- Sound from the run: bells, glockenspiel, marimba, plucks, ticks, pops, thuds, chips, noise beds that follow the motion, a riser into the climax and a final chord, plus reverb, all synthesized in about 300 lines of JavaScript
+- Nine public-domain melodies written out note by note (Jingle Bells, Deck the Halls, In the Hall of the Mountain King, The Entertainer, Ode to Joy, Rondo alla Turca, Twinkle Twinkle, Greensleeves, Pachelbel's Canon)
+
+## Install
+
+```
+git clone https://github.com/haiderfarooq3/physics-reel ~/.claude/skills/physics-reel
+cd ~/.claude/skills/physics-reel
+npm install
+npx playwright install chromium
+```
+
+You also need ffmpeg (with ffprobe) on your PATH. Check everything with:
+
+```
+node ~/.claude/skills/physics-reel/bin/physics-reel.mjs doctor
+```
+
+## Use
+
+In Claude Code, ask for it: "make a physics-reel short where a triangle turns into a wheel". Or by hand:
+
+```
+PR="node ~/.claude/skills/physics-reel/bin/physics-reel.mjs"
+$PR list                                      # the shipped presets
+$PR plan triangle-wheel                       # length, climax time, final count (no drawing, a few ms)
+$PR still triangle-wheel auto sheet.png       # 8 frames on one sheet
+$PR check triangle-wheel                      # text: PASS, deterministic: true
+$PR export triangle-wheel wheel.mp4           # the Short, then verify
+```
+
+Make your own look:
+
+```
+$PR new looks/ruby-wheel.json --from triangle-wheel
+# edit hook, palette, audio.melody.tune, sim.slope ... then
+$PR plan looks/ruby-wheel.json --seeds 1-20   # pick a seed with the climax at 25-45 s
+$PR export looks/ruby-wheel.json ruby-wheel.mp4
+```
+
+A preset is short and readable:
+
+```json
+{
+  "name": "triangle-wheel",
+  "kind": "triangle-wheel",
+  "seed": 3,
+  "hook": { "lines": ["HOW MANY CORNERS BREAK", "BEFORE IT ROLLS?"], "colors": ["#ffffff", "#5ff2b8"] },
+  "counter": { "label": "SIDES", "y": 0.265 },
+  "end": { "banner": ["{n} SIDES LATER", "IT'S A WHEEL!"] },
+  "palette": { "body": "#3fd6a0", "ramp": "#464c7e", "rampTop": "#c3c8f2" },
+  "sim": { "slope": 30, "size": 320, "maxSides": 360, "climaxAt": 31, "relax": 0.3 },
+  "audio": { "melody": { "tune": "deck-the-halls", "on": "chip", "instrument": "glock", "max": 7 } }
+}
+```
+
+See [SKILL.md](SKILL.md) for every key, and `engine/sims/` for the simulations.
+
+## How it works
+
+- **pendulum-weld**: two rigid bodies in generalised coordinates (the two arm angles), Lagrange equations solved with RK4 at 240 Hz. When a block welds on, its mass and inertia join that arm and the generalised momentum is conserved, so the swing really does change. An energy keeper then holds the energy per unit mass so it stays lively as it gets heavier. Blocks float in over time and drift inward if they wait too long, so every run ends.
+- **triangle-wheel**: one convex polygon with exact area, centroid and inertia against a half-plane, solved with sequential impulses (restitution and Coulomb friction) at 300 Hz. A corner that arrives hard enough for how sharp it is breaks: the corner is cut at the average side length, the chip flies off with its own motion, and the shape settles a little toward round. The side count follows an exponential curve to the climax, but every single break happens on a real impact.
+- The page runs the simulation once to plan the video (length, climax, every sound event), then again while drawing. Frames are drawn on a 2D canvas in headless Chromium (GPU when available), with a cheap two-level bloom for the neon looks.
+
+## Tested on
+
+- Windows 11, Intel Iris Xe, Node 26: 19-25 ms a frame with two workers. A 37 s Short exports in about 40 seconds, audio and encode included.
+- macOS: should work the same (Chromium uses Metal); `doctor` tells you whether the GPU is used.
+
+## Roadmap
+
+- More simulations from the same engine: a ball that speeds up with every line it breaks, a hexagon whose jaws crush balls that come back as more until it overflows, water filling a maze, a merge-drop game with drawn faces, a 3D ball-grid wave.
+- 16:9 layouts.
+
+## License
+
+MIT. See [NOTICE.md](NOTICE.md) for the fonts and the melodies.

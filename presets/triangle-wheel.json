@@ -1,0 +1,156 @@
+{
+  "name": "triangle-wheel",
+  "kind": "triangle-wheel",
+  "about": "A triangle tumbles down an endless ramp. Every sharp corner that slams into it chips off, until it rolls like a wheel.",
+  "seed": 3,
+  "fps": 30,
+  "maxDuration": 46,
+  "tail": 4.5,
+  "background": {
+    "stops": [
+      "#1a1035",
+      "#2a1746",
+      "#3a1c4c"
+    ],
+    "glow": "#6a3a8f",
+    "glowAt": [
+      0.5,
+      0.42
+    ],
+    "glowSize": 0.55,
+    "glowAlpha": 0.35,
+    "vignette": 0.45,
+    "dots": 60,
+    "dotAlpha": 0.1
+  },
+  "bloom": {
+    "strength": 0.25,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "HOW MANY CORNERS BREAK",
+      "BEFORE IT ROLLS?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#5ff2b8"
+    ],
+    "sizes": [
+      62,
+      112
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "SIDES",
+    "y": 0.265,
+    "size": 150,
+    "labelSize": 58,
+    "color": "#ffffff",
+    "labelColor": "#ffd27a",
+    "glow": "#5ff2b8"
+  },
+  "end": {
+    "banner": [
+      "{n} SIDES LATER",
+      "IT'S A WHEEL!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      74,
+      120
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "body": "#3fd6a0",
+    "ink": "#eafff6",
+    "ramp": "#464c7e",
+    "rampTop": "#c3c8f2",
+    "spark": "#fff1b8"
+  },
+  "sim": {
+    "slope": 30,
+    "gravity": 2400,
+    "substeps": 10,
+    "size": 320,
+    "sides": 3,
+    "maxSides": 360,
+    "climaxAt": 31,
+    "restitution": 0.25,
+    "bounceAbove": 260,
+    "friction": 0.75,
+    "drop": 90,
+    "v0": 420,
+    "spin0": -2.5,
+    "cutScale": 1,
+    "relax": 0.3,
+    "sharpPow": 2,
+    "minStress": 150,
+    "bigStress": 4000,
+    "hitMin": 60,
+    "drag": 0.0004,
+    "screenY": 0.6,
+    "rampThick": 320
+  },
+  "audio": {
+    "melody": {
+      "tune": "deck-the-halls",
+      "on": "chip",
+      "instrument": "glock",
+      "transpose": 12,
+      "gain": -4,
+      "velFrom": "u",
+      "velRef": 400,
+      "velMin": 0.5,
+      "max": 7
+    },
+    "sfx": [
+      {
+        "on": "hit",
+        "sound": "thud",
+        "pitch": 70,
+        "gain": -8,
+        "velFrom": "u",
+        "velRef": 700,
+        "velMin": 0.15,
+        "max": 30
+      },
+      {
+        "on": "chip",
+        "sound": "chip",
+        "pitch": 2600,
+        "vary": 0.2,
+        "gain": -15,
+        "max": 25
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          36,
+          43,
+          52
+        ],
+        "gain": -28
+      },
+      {
+        "type": "rumble",
+        "curve": "roll",
+        "ref": 1400,
+        "gain": -18,
+        "pow": 1.2
+      }
+    ],
+    "climax": {
+      "gain": -4,
+      "rise": 1.2
+    },
+    "reverb": 0.22
+  }
+}
