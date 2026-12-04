@@ -1,0 +1,180 @@
+{
+  "name": "speed-lines",
+  "kind": "speed-lines",
+  "about": "A ball runs down a long winding track packed with thin lines. Every line it breaks makes it faster, until it smashes the end wall.",
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 4.5,
+  "background": {
+    "stops": [
+      "#070a1c",
+      "#0d1030",
+      "#120b2c"
+    ],
+    "glow": "#2a2470",
+    "glowAt": [
+      0.5,
+      0.45
+    ],
+    "glowSize": 0.6,
+    "glowAlpha": 0.3,
+    "vignette": 0.5,
+    "dots": 70,
+    "dotAlpha": 0.1
+  },
+  "bloom": {
+    "strength": 0.7,
+    "radius": 1.1
+  },
+  "hook": {
+    "lines": [
+      "EVERY LINE IT BREAKS",
+      "MAKES IT FASTER"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffb13d"
+    ],
+    "sizes": [
+      64,
+      112
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "LINES BROKEN",
+    "y": 0.765,
+    "size": 150,
+    "labelSize": 46,
+    "color": "#ffffff",
+    "labelColor": "#5cf2ff",
+    "glow": "#ff3d7f"
+  },
+  "end": {
+    "banner": [
+      "ALL {n} LINES",
+      "SMASHED!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      76,
+      124
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "wall": "#c9d2ff",
+    "ball": "#5cf2ff",
+    "finish": "#ffd23f",
+    "streak": "#8fa0ff",
+    "stacks": [
+      [
+        "#ff3d7f",
+        "#ffb13d"
+      ],
+      [
+        "#ffd23f",
+        "#5cff9d"
+      ],
+      [
+        "#3dd6ff",
+        "#7b5cff"
+      ],
+      [
+        "#ff5cf0",
+        "#ff7a3d"
+      ]
+    ]
+  },
+  "sim": {
+    "corridor": 250,
+    "colGap": 520,
+    "colLen": 2300,
+    "pitch": 7,
+    "ball": 15,
+    "v0": 420,
+    "accel": 1.0,
+    "angle": 24,
+    "gap": 900,
+    "lead": 700,
+    "tailLen": 2600,
+    "wallAt": 1400,
+    "zoom": 1,
+    "zoomK": 0.022,
+    "zoomMin": 0.42,
+    "viewY": 0.47,
+    "trail": 7,
+    "stacks": [
+      60,
+      90,
+      140,
+      200,
+      300,
+      420,
+      600,
+      820,
+      1100,
+      1450,
+      1900,
+      2920
+    ]
+  },
+  "audio": {
+    "melody": {
+      "tune": "entertainer",
+      "follow": "speed",
+      "followRef": 420,
+      "followPow": 0.3,
+      "maxTempo": 2.4,
+      "instrument": "marimba",
+      "transpose": -12,
+      "gain": -5,
+      "pulseGain": -12,
+      "pulseTranspose": 12
+    },
+    "sfx": [
+      {
+        "on": "line",
+        "sound": "tick",
+        "scale": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "base": 79,
+        "walk": "count",
+        "octaves": 2,
+        "gain": -17,
+        "max": 45
+      },
+      {
+        "on": "wall",
+        "sound": "pop",
+        "pitch": 520,
+        "vary": 0.08,
+        "gain": -15,
+        "max": 14
+      }
+    ],
+    "beds": [
+      {
+        "type": "whoosh",
+        "curve": "speed",
+        "ref": 9000,
+        "gain": -27,
+        "pow": 1.2
+      }
+    ],
+    "climax": {
+      "gain": -3,
+      "rise": 1.3
+    },
+    "reverb": 0.2
+  }
+}

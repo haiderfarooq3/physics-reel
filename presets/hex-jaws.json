@@ -1,0 +1,168 @@
+{
+  "name": "hex-jaws",
+  "kind": "hex-jaws",
+  "about": "Spinning jaws bite inside a turning hexagon. Every ball they crush comes back as two, until the hexagon bursts.",
+  "seed": 4,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 5,
+  "background": {
+    "stops": [
+      "#06070b",
+      "#0b0d16",
+      "#06070b"
+    ],
+    "glow": "#1c2140",
+    "glowAt": [
+      0.5,
+      0.47
+    ],
+    "glowSize": 0.45,
+    "glowAlpha": 0.4,
+    "vignette": 0.55
+  },
+  "bloom": {
+    "strength": 0.45,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "THE JAWS CRUSH THEM",
+      "THEY COME BACK AS MORE"
+    ],
+    "colors": [
+      "#ffffff",
+      "#06d6a0"
+    ],
+    "sizes": [
+      64,
+      104
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "BALLS",
+    "y": 0.765,
+    "size": 150,
+    "labelSize": 52,
+    "color": "#ffffff",
+    "labelColor": "#ffd166",
+    "glow": "#ff4d6d"
+  },
+  "end": {
+    "banner": [
+      "{n} BALLS",
+      "OVERFLOW!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ff5a3d"
+    ],
+    "sizes": [
+      80,
+      130
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "balls": [
+      "#ff4d6d",
+      "#ffd166",
+      "#06d6a0",
+      "#4cc9f0",
+      "#b388ff",
+      "#ff9e3d",
+      "#f15bb5",
+      "#9ef01a"
+    ],
+    "hex": "#f4f6ff",
+    "hot": "#ff5a3d",
+    "jaw": "#d9dde8"
+  },
+  "sim": {
+    "centerY": 0.47,
+    "hexRadius": 440,
+    "ball": 11,
+    "gravity": 160,
+    "substeps": 8,
+    "iterations": 2,
+    "cage": 150,
+    "armWidth": 18,
+    "hub": 30,
+    "start": 6,
+    "spawn": 3,
+    "immune": 0.5,
+    "hexSpin": -0.2,
+    "jawSpin": 1.0,
+    "open": 70,
+    "period": 1.7,
+    "minPeriod": 0.85,
+    "speedUp": 0.02,
+    "snap": 0.16,
+    "burstAt": 900,
+    "damping": 0.9995,
+    "fall": 2400,
+    "burstSplit": 3
+  },
+  "audio": {
+    "melody": {
+      "tune": "mountain-king",
+      "follow": "count",
+      "followRef": 10,
+      "followPow": 0.22,
+      "maxTempo": 2.4,
+      "instrument": "pluck",
+      "transpose": 0,
+      "gain": -5,
+      "pulseGain": -9,
+      "stopBefore": 0.6
+    },
+    "sfx": [
+      {
+        "on": "crush",
+        "sound": "crunch",
+        "pitch": 180,
+        "vary": 0.25,
+        "gain": -15,
+        "max": 18
+      },
+      {
+        "on": "bite",
+        "sound": "thud",
+        "pitch": 62,
+        "gain": -10
+      },
+      {
+        "on": "tap",
+        "sound": "tick",
+        "scale": [
+          0,
+          3,
+          5,
+          7,
+          10
+        ],
+        "base": 76,
+        "octaves": 2,
+        "gain": -22,
+        "max": 22
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          35,
+          42,
+          47
+        ],
+        "gain": -28
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.5
+    },
+    "reverb": 0.22
+  }
+}

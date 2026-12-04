@@ -41,6 +41,7 @@ try {
 
   window.renderFrame = (fr) => {
     seek(fr);
+    if (ctx.reset) ctx.reset(); // same canvas state at the start of every frame, whatever was drawn before
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'none';
     ctx.drawImage(bgCanvas, 0, 0);
     sim.draw(ctx, { t: fr / fps, frame: fr, W, H, climax });

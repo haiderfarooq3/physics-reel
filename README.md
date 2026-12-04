@@ -1,12 +1,12 @@
 # physics-reel
 
-Oddly satisfying physics Shorts, made entirely in code. A double pendulum that welds on every block it touches. A triangle that chips its corners on a ramp until it rolls like a wheel. Each video asks a question at the top, counts live, hits a climax around the 30 second mark and ends clean.
+Oddly satisfying physics Shorts, made entirely in code. A double pendulum that welds on every block it touches. A triangle that chips its corners on a ramp until it rolls like a wheel. A ball that gets faster with every line it breaks. Jaws that crush balls which come back as more, until the hexagon bursts. Each video asks a question at the top, counts live, hits a climax around the 30 second mark and ends clean.
 
 It's a free Claude Code skill. No paid APIs, no API keys, no stock footage, no samples, no recorded music. The physics is written for this project and runs at a fixed timestep with seeded randomness, so the same preset and seed always give the same video. The sound is synthesized from the simulation's own events, and the main events play the next note of a public-domain tune written out by hand, so the melody comes out at the speed of the physics.
 
-![frames from pendulum-weld and triangle-wheel](docs/strip.jpg)
+![frames from the four presets](docs/strip.jpg)
 
-A 17 second clip of both presets is in [docs/demo.mp4](docs/demo.mp4).
+A short clip of all four presets is in [docs/demo.mp4](docs/demo.mp4).
 
 ## Presets
 
@@ -14,6 +14,8 @@ A 17 second clip of both presets is in [docs/demo.mp4](docs/demo.mp4).
 |-|-|-|-|-|
 | `pendulum-weld` | A double pendulum swings through floating blocks. Every block it touches welds on where it hit and makes that arm heavier. | blocks welded | the last of 102 blocks | Jingle Bells, one note per weld |
 | `triangle-wheel` | A triangle tumbles down an endless ramp. Every sharp corner that slams into it chips off, until the shape rolls like a wheel. | sides | 360 sides | Deck the Halls, one note per chip |
+| `speed-lines` | A ball runs down a long winding track packed with thin lines. Every line it breaks makes it faster, until it smashes the end wall and the camera pulls back over the whole track. | lines broken | 10,000 lines | The Entertainer, tempo follows the speed |
+| `hex-jaws` | Two bent arms on a gear spin inside a turning hexagon and snap shut into a cage. Every ball caught inside comes back as three, until the hexagon bursts. | balls | the overflow | In the Hall of the Mountain King, tempo follows the count |
 
 Every look is a JSON file in `presets/`: palette, hook text, counter, banner, tune, sounds and the physics settings. Copy one, change it, and you have a new video. More simulations are on the way (see Roadmap).
 
@@ -83,17 +85,19 @@ See [SKILL.md](SKILL.md) for every key, and `engine/sims/` for the simulations.
 ## How it works
 
 - **pendulum-weld**: two rigid bodies in generalised coordinates (the two arm angles), Lagrange equations solved with RK4 at 240 Hz. When a block welds on, its mass and inertia join that arm and the generalised momentum is conserved, so the swing really does change. An energy keeper then holds the energy per unit mass so it stays lively as it gets heavier. Blocks float in over time and drift inward if they wait too long, so every run ends.
+- **speed-lines**: the ball's speed is v0 + a x lines broken, so inside a stack of lines the count grows exponentially; it bounces between the corridor walls at a fixed angle and the camera zooms out as it speeds up. The track is a sampled serpentine path, the stacks grow in size so the last ones go by in a blur.
+- **hex-jaws**: verlet circles with a spatial hash (thousands of balls at 27 ms a frame), a turning hexagon and two jointed arms as moving capsules. The arms snap shut into a hexagonal cage on a shortening beat; every ball inside is crushed and comes back as more, in the next colour. At the burst count the walls fly off and every ball pops into three.
 - **triangle-wheel**: one convex polygon with exact area, centroid and inertia against a half-plane, solved with sequential impulses (restitution and Coulomb friction) at 300 Hz. A corner that arrives hard enough for how sharp it is breaks: the corner is cut at the average side length, the chip flies off with its own motion, and the shape settles a little toward round. The side count follows an exponential curve to the climax, but every single break happens on a real impact.
 - The page runs the simulation once to plan the video (length, climax, every sound event), then again while drawing. Frames are drawn on a 2D canvas in headless Chromium (GPU when available), with a cheap two-level bloom for the neon looks.
 
 ## Tested on
 
-- Windows 11, Intel Iris Xe, Node 26: 19-25 ms a frame with two workers. A 37 s Short exports in about 40 seconds, audio and encode included.
+- Windows 11, Intel Iris Xe, Node 26: 19-28 ms a frame with two workers. A 37 s Short exports in 40-55 seconds, audio and encode included. `export ... --audio-only` re-mixes the sound onto an existing render in a few seconds.
 - macOS: should work the same (Chromium uses Metal); `doctor` tells you whether the GPU is used.
 
 ## Roadmap
 
-- More simulations from the same engine: a ball that speeds up with every line it breaks, a hexagon whose jaws crush balls that come back as more until it overflows, water filling a maze, a merge-drop game with drawn faces, a 3D ball-grid wave.
+- More simulations from the same engine: water filling a maze, a merge-drop game with drawn faces, a 3D ball-grid wave.
 - 16:9 layouts.
 
 ## License

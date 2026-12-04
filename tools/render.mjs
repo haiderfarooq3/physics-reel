@@ -154,9 +154,10 @@ if (cmd === 'plan') {
   const p = await planOf(first);
   const plan = await first.evaluate(() => ({ events: window.PLAN.events, curves: window.PLAN.curves }));
   console.log(`gpu: ${await gpuName(first)} | ${p.width}x${p.height} @ ${p.fps} fps | ${summary(p)}`);
-  const pages = [first]; for (let i = 1; i < workers; i++) pages.push(await open(E, opt('seed')));
+  const audioOnly = flag('audio-only') && fs.existsSync(outMp4); // re-mix the sound onto an existing render (video stream copied)
+  const pages = [first]; if (!audioOnly) for (let i = 1; i < workers; i++) pages.push(await open(E, opt('seed')));
   const t0 = Date.now(), N = p.frames, per = Math.ceil(N / workers); let done = 0;
-  await Promise.all(pages.map(async (page, w) => {
+  if (!audioOnly) await Promise.all(pages.map(async (page, w) => {
     for (let i = w * per; i < Math.min(N, (w + 1) * per); i++) { // contiguous chunks: each worker re-simulates up to its start once
       const b64 = await frameB64(page, i);
       fs.writeFileSync(path.join(FR, `f${String(i).padStart(5, '0')}.jpg`), Buffer.from(b64, 'base64'));
@@ -173,8 +174,16 @@ if (cmd === 'plan') {
   const m = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
   const js = JSON.parse((/\{[\s\S]*\}/.exec(m.stderr || '') || ['{}'])[0]);
   const ln = js.input_i ? `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${js.input_i}:measured_TP=${js.input_tp}:measured_LRA=${js.input_lra}:measured_thresh=${js.input_thresh}:offset=${js.target_offset}:linear=true` : 'loudnorm=I=-14:TP=-1.5:LRA=11';
-  const r1 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', raw, '-af', `${ln},aresample=48000`, '-ar', '48000', wav], { stdio: 'inherit' });
+  const r1 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', raw, '-af', `${ln},alimiter=limit=0.75:level=0:attack=1:release=60,aresample=48000`, '-ar', '48000', wav], { stdio: 'inherit' });
   if (r1.status !== 0) { console.error('audio loudness pass failed'); process.exit(1); }
+  if (audioOnly) {
+    const tmpOut = FR + '/remux.mp4';
+    const ra = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', outMp4, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', tmpOut], { stdio: 'inherit' });
+    if (ra.status !== 0) { console.error('remux failed'); process.exit(1); }
+    fs.copyFileSync(tmpOut, outMp4); fs.rmSync(FR, { recursive: true, force: true });
+    console.log(`re-mixed the sound of ${outMp4} in ${((Date.now() - T0) / 1000).toFixed(0)} s`);
+    process.exit(verify(outMp4) ? 0 : 1);
+  }
   const r2 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(p.fps), '-i', path.join(FR, 'f%05d.jpg'), '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-vf', 'scale=in_range=full:out_range=limited,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(opt('crf', PRESET.crf ?? 18)), '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-r', String(p.fps), '-frames:v', String(N), '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', outMp4], { stdio: 'inherit' });
   if (r2.status !== 0) { console.error('ffmpeg encode failed'); process.exit(1); }
   if (!flag('keep-frames')) fs.rmSync(FR, { recursive: true, force: true });

@@ -130,7 +130,6 @@ export function create({ preset, W, H, fps }) {
       const speed = Math.hypot(vx, vy) / K;
       curves.speed.push(+speed.toFixed(1)); curves.roll.push(+(Math.abs(w) * inradius() / K).toFixed(1));
     },
-    debugShape() { return { V: V.map(([x, y]) => [+x.toFixed(1), +y.toFixed(1)]), a, w, m, I }; },
     checksum() { return `${cx.toFixed(6)}|${cy.toFixed(6)}|${a.toFixed(9)}|${w.toFixed(9)}|${count}|${t.toFixed(6)}`; },
     draw(ctx, { t: now }) {
       // camera: follow the distance along the ramp; the ramp stays put on screen
