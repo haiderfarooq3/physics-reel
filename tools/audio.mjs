@@ -106,7 +106,7 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
       if (S.max && e.t - last < 1 / S.max) continue;
       last = e.t;
       let f = S.pitch ?? 440;
-      if (scale) { const step = S.walk === 'count' ? (lastI++) : Math.floor(rnd() * 1e6); const oct = Math.floor((step % (scale.length * (S.octaves ?? 2))) / scale.length); f = hz(base + scale[step % scale.length] + 12 * oct); }
+      if (scale) { const step = S.walk === 'count' ? (lastI++) : Math.floor((rnd() * 0.5 + 0.5) * 1e6) /* rnd() is -1..1: map it to 0..1 so the step is never negative */; const oct = Math.floor((step % (scale.length * (S.octaves ?? 2))) / scale.length); f = hz(base + scale[step % scale.length] + 12 * oct); }
       if (S.pitchFrom) f *= clamp(Math.pow((e[S.pitchFrom] || 0) / (S.pitchRef || 1), S.pitchPow ?? 0.25), S.pitchMin ?? 0.7, S.pitchMax ?? 3);
       if (S.vary) f *= 1 + (rnd() * 2 - 1) * S.vary;
       const vel = S.velFrom ? clamp((e[S.velFrom] || 0) / (S.velRef || 1), S.velMin ?? 0.2, 1) : (S.vel ?? 0.8);

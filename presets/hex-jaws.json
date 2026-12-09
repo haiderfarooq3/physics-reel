@@ -1,8 +1,8 @@
 {
   "name": "hex-jaws",
   "kind": "hex-jaws",
-  "about": "Spinning jaws bite inside a turning hexagon. Every ball they crush comes back as three, until the hexagon bursts.",
-  "seed": 4,
+  "about": "Two claws on the walls take turns: each one closes all the way around the balls in its mouth and squeezes them flat, and every crushed ball comes back as three of a new colour, until the hexagon bursts.",
+  "seed": 6,
   "fps": 30,
   "maxDuration": 50,
   "tail": 5,
@@ -15,7 +15,7 @@
     "glow": "#1c2140",
     "glowAt": [
       0.5,
-      0.47
+      0.445
     ],
     "glowSize": 0.45,
     "glowAlpha": 0.4,
@@ -27,12 +27,12 @@
   },
   "hook": {
     "lines": [
-      "THE JAWS CRUSH THEM",
-      "THEY COME BACK AS MORE"
+      "EVERY BALL THEY CRUSH",
+      "COMES BACK AS 3"
     ],
     "colors": [
       "#ffffff",
-      "#06d6a0"
+      "#2ee6a6"
     ],
     "sizes": [
       64,
@@ -66,43 +66,50 @@
   },
   "palette": {
     "balls": [
-      "#ff4d6d",
-      "#ffd166",
-      "#06d6a0",
+      "#2ee6a6",
       "#4cc9f0",
-      "#b388ff",
-      "#ff9e3d",
-      "#f15bb5",
-      "#9ef01a"
+      "#9b7bff",
+      "#ff4fa3",
+      "#ff4d4d",
+      "#ffd166",
+      "#9ef01a",
+      "#ff9e3d"
     ],
     "hex": "#f4f6ff",
     "hot": "#ff5a3d",
-    "jaw": "#d9dde8"
+    "jaw": "#bcc4d4"
   },
   "sim": {
-    "centerY": 0.47,
-    "hexRadius": 440,
-    "ball": 11,
-    "gravity": 160,
+    "centerY": 0.445,
+    "hexRadius": 450,
+    "ball": 13,
+    "arm": 0.5,
+    "armWidth": 20,
+    "hub": 34,
+    "rest": 75,
+    "crushTo": 42,
+    "start": 1,
+    "spawn": 3,
+    "burstAt": 720,
+    "firstPop": 2.1,
+    "interval": 2.5,
+    "speedUp": 0.96,
+    "minInterval": 1.75,
+    "swingTime": 0.42,
+    "closeTime": 0.36,
+    "crushTime": 0.34,
+    "openTime": 0.6,
+    "minMotion": 0.6,
+    "homeGain": 4,
+    "homeMax": 650,
+    "spread": 0.9,
+    "bounce": 0.55,
+    "damping": 0.9995,
     "substeps": 8,
     "iterations": 2,
-    "cage": 150,
-    "armWidth": 18,
-    "hub": 30,
-    "start": 6,
-    "spawn": 3,
-    "immune": 0.5,
-    "hexSpin": -0.2,
-    "jawSpin": 1.0,
-    "open": 70,
-    "period": 1.7,
-    "minPeriod": 0.85,
-    "speedUp": 0.02,
-    "snap": 0.16,
-    "burstAt": 900,
-    "damping": 0.9995,
     "fall": 2400,
-    "burstSplit": 3
+    "burstSplit": 2,
+    "homeCore": 24
   },
   "audio": {
     "melody": {
@@ -144,8 +151,8 @@
         ],
         "base": 76,
         "octaves": 2,
-        "gain": -22,
-        "max": 22
+        "gain": -27,
+        "max": 12
       }
     ],
     "beds": [
