@@ -1,0 +1,182 @@
+{
+  "name": "quad-press",
+  "kind": "quad-press",
+  "about": "Four press plates in a round chamber slide out and slam shut. Every ball caught in a seam or against the wall is pressed flat and comes back as three of a new colour, until the chamber bursts.",
+  "seed": 3,
+  "fps": 30,
+  "maxDuration": 55,
+  "tail": 5,
+  "background": {
+    "stops": [
+      "#04070d",
+      "#0a1424",
+      "#04070d"
+    ],
+    "glow": "#123a4a",
+    "glowAt": [
+      0.5,
+      0.445
+    ],
+    "glowSize": 0.5,
+    "glowAlpha": 0.45,
+    "vignette": 0.6,
+    "grid": {
+      "size": 54,
+      "alpha": 0.05
+    }
+  },
+  "bloom": {
+    "strength": 0.4,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "EVERY PRESS MAKES 3",
+      "GUESS THE FINAL COUNT"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd166"
+    ],
+    "sizes": [
+      64,
+      96
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "BALLS",
+    "y": 0.765,
+    "size": 150,
+    "labelSize": 52,
+    "color": "#ffffff",
+    "labelColor": "#4cc9f0",
+    "glow": "#ffb703"
+  },
+  "end": {
+    "banner": [
+      "{n} BALLS",
+      "DID YOU GUESS IT?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd166"
+    ],
+    "sizes": [
+      84,
+      104
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "balls": [
+      "#ffd166",
+      "#2ee6a6",
+      "#4cc9f0",
+      "#9b7bff",
+      "#ff4fa3",
+      "#ff9e3d",
+      "#9ef01a",
+      "#ff4d4d"
+    ],
+    "plate": "#39415a",
+    "edge": "#ffb703",
+    "hot": "#ff5a3d",
+    "ring": "#2a3348",
+    "rim": "#4cc9f0",
+    "floor": "#0e1628"
+  },
+  "sim": {
+    "centerY": 0.445,
+    "ringRadius": 440,
+    "ringWidth": 24,
+    "ball": 12,
+    "plate": 0.6,
+    "seam": 1.5,
+    "capture": 1.25,
+    "start": 1,
+    "spawn": 3,
+    "burstAt": 900,
+    "firstClose": 1.2,
+    "interval": 3.2,
+    "speedUp": 0.97,
+    "minInterval": 2.5,
+    "closeTime": 0.6,
+    "holdTime": 0.26,
+    "openTime": 0.75,
+    "minMotion": 0.65,
+    "pull": 320,
+    "throwOut": 120,
+    "spread": 70,
+    "spreadIn": 40,
+    "throwIn": 160,
+    "bounce": 0.55,
+    "damping": 0.9995,
+    "substeps": 8,
+    "iterations": 2,
+    "fall": 2400,
+    "burstSplit": 1,
+    "tapSpeed": 2.5
+  },
+  "audio": {
+    "melody": {
+      "tune": "turkish-march",
+      "follow": "count",
+      "followRef": 10,
+      "followPow": 0.22,
+      "maxTempo": 2.4,
+      "instrument": "pluck",
+      "transpose": 0,
+      "gain": -5,
+      "pulseGain": -9,
+      "stopBefore": 0.6
+    },
+    "sfx": [
+      {
+        "on": "crush",
+        "sound": "crunch",
+        "pitch": 180,
+        "vary": 0.25,
+        "gain": -15,
+        "max": 18
+      },
+      {
+        "on": "bite",
+        "sound": "thud",
+        "pitch": 62,
+        "gain": -10
+      },
+      {
+        "on": "tap",
+        "sound": "tick",
+        "scale": [
+          0,
+          3,
+          5,
+          7,
+          10
+        ],
+        "base": 76,
+        "octaves": 2,
+        "gain": -27,
+        "max": 12
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          35,
+          42,
+          47
+        ],
+        "gain": -28
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.5
+    },
+    "reverb": 0.22
+  }
+}
