@@ -37,7 +37,7 @@ try {
   const overlay = makeOverlay(preset, W, H);
   let sim = null, simF = 0;
   const seek = (target) => { if (!sim || target < simF) { sim = make(); sim.plannedClimax = climax; simF = 0; } while (simF < target) { sim.step(); simF++; } };
-  const st = (fr) => ({ t: fr / fps, count: sim.count, countAt: sim.countAt, climax, duration: frames / fps });
+  const st = (fr) => ({ t: fr / fps, count: sim.count, countAt: sim.countAt, climax, duration: frames / fps, winner: sim.winner });
 
   window.renderFrame = (fr) => {
     seek(fr);

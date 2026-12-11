@@ -1,0 +1,196 @@
+{
+  "name": "flood-climb",
+  "kind": "flood-climb",
+  "about": "Four round climbers race up a staircase while rams punch out of the risers and the water rises behind them. First to the flag wins.",
+  "seed": 9,
+  "fps": 30,
+  "maxDuration": 58,
+  "tail": 4,
+  "background": {
+    "stops": [
+      "#0d1b2e",
+      "#16304f",
+      "#0d1b2e"
+    ],
+    "glow": "#2a5f9a",
+    "glowAt": [
+      0.5,
+      0.47
+    ],
+    "glowSize": 0.5,
+    "glowAlpha": 0.45,
+    "vignette": 0.6,
+    "grid": {
+      "size": 54,
+      "alpha": 0.05
+    }
+  },
+  "bloom": {
+    "strength": 0.15,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "PICK A COLOUR",
+      "WHO REACHES THE FLAG?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffcf3d"
+    ],
+    "sizes": [
+      72,
+      92
+    ],
+    "y": 0.075
+  },
+  "counter": {
+    "label": "STILL IN",
+    "y": 0.765,
+    "size": 150,
+    "labelSize": 52,
+    "color": "#ffffff",
+    "labelColor": "#2ed3e6",
+    "glow": "#1f7ae0",
+    "climaxColor": "#ffcf3d"
+  },
+  "end": {
+    "banner": [
+      "{winner} WINS!",
+      "DID YOU PICK IT?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffcf3d"
+    ],
+    "sizes": [
+      80,
+      96
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "climbers": [
+      "#ff8a3d",
+      "#2ed3e6",
+      "#9be62e",
+      "#c77bff"
+    ],
+    "wall": "#24324a",
+    "wallHi": "#3a4d6e",
+    "air": "#f3ead8",
+    "water": "#1f7ae0",
+    "ram": "#ffcf3d",
+    "edge": "#ffffff",
+    "frame": "#ffcf3d"
+  },
+  "sim": {
+    "steps": 7,
+    "size": 980,
+    "top": 0.205,
+    "headroom": 0.1,
+    "corridor": 2.1,
+    "gravity": 2600,
+    "climber": 0.27,
+    "ramHeight": 0.42,
+    "ramOut": 0.1,
+    "ramHold": 0.25,
+    "ramBack": 0.35,
+    "bigJump": 0.6,
+    "jumpUp": 1.4,
+    "jumpSide": 420,
+    "waitMin": 0.35,
+    "waitMax": 1.3,
+    "substeps": 6,
+    "names": [
+      "ORANGE",
+      "CYAN",
+      "LIME",
+      "VIOLET"
+    ],
+    "floor": 2,
+    "ramEvery": 2.4,
+    "waterAccel": 0.3,
+    "apexMin": 0.6,
+    "ramKick": 250,
+    "ramReach": 0.4,
+    "aimError": 0.15,
+    "waterStart": 40,
+    "waterSpeed": 2,
+    "bounce": 0.08,
+    "apexMax": 0.95,
+    "ramLift": 250,
+    "friction": 0.85
+  },
+  "audio": {
+    "melody": {
+      "tune": "ode-to-joy",
+      "followRef": 10,
+      "followPow": 0.22,
+      "maxTempo": 2.4,
+      "instrument": "pluck",
+      "transpose": 0,
+      "gain": -5,
+      "pulseGain": -9,
+      "stopBefore": 0.6
+    },
+    "sfx": [
+      {
+        "on": "jump",
+        "sound": "tick",
+        "scale": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "base": 72,
+        "octaves": 1,
+        "gain": -20,
+        "max": 8
+      },
+      {
+        "on": "ram",
+        "sound": "thud",
+        "pitch": 70,
+        "gain": -9
+      },
+      {
+        "on": "splash",
+        "sound": "crunch",
+        "pitch": 120,
+        "gain": -8
+      },
+      {
+        "on": "step",
+        "sound": "tick",
+        "base": 84,
+        "scale": [
+          0,
+          4,
+          7
+        ],
+        "octaves": 1,
+        "gain": -16,
+        "max": 6
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          35,
+          42,
+          47
+        ],
+        "gain": -28
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.5
+    },
+    "reverb": 0.22
+  }
+}

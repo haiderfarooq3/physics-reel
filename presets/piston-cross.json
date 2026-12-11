@@ -1,0 +1,183 @@
+{
+  "name": "piston-cross",
+  "kind": "piston-cross",
+  "about": "Four pistons on the walls of a round chamber strike in pairs. Every ball caught between two heads is pressed flat and comes back as two of a new colour, until the chamber bursts.",
+  "seed": 2,
+  "fps": 30,
+  "maxDuration": 55,
+  "tail": 5,
+  "background": {
+    "stops": [
+      "#020306",
+      "#070a14",
+      "#020306"
+    ],
+    "glow": "#0f2a3a",
+    "glowAt": [
+      0.5,
+      0.445
+    ],
+    "glowSize": 0.5,
+    "glowAlpha": 0.45,
+    "vignette": 0.6,
+    "grid": {
+      "size": 54,
+      "alpha": 0.05
+    }
+  },
+  "bloom": {
+    "strength": 0.4,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "EVERY HIT MAKES 2",
+      "GUESS THE FINAL COUNT"
+    ],
+    "colors": [
+      "#ffffff",
+      "#3df2c0"
+    ],
+    "sizes": [
+      64,
+      96
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "BALLS",
+    "y": 0.765,
+    "size": 150,
+    "labelSize": 52,
+    "color": "#ffffff",
+    "labelColor": "#3df2c0",
+    "glow": "#ff4d6d"
+  },
+  "end": {
+    "banner": [
+      "{n} BALLS",
+      "HOW CLOSE WERE YOU?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#3df2c0"
+    ],
+    "sizes": [
+      84,
+      104
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "balls": [
+      "#ff5d73",
+      "#ffb347",
+      "#ffe66d",
+      "#7bf1a8",
+      "#45d7f5",
+      "#7b8cff",
+      "#d77bff",
+      "#ff7bd5"
+    ],
+    "steel": "#8d97ad",
+    "stripe": "#3df2c0",
+    "hot": "#ff4d6d",
+    "ring": "#e9eefc",
+    "floor": "#0b0f1c",
+    "dark": "#141824"
+  },
+  "sim": {
+    "centerY": 0.445,
+    "ringRadius": 440,
+    "ringWidth": 12,
+    "ball": 7,
+    "headLength": 0.75,
+    "headThick": 34,
+    "rodWidth": 30,
+    "rest": 0.62,
+    "gap": 1.2,
+    "capture": 1.3,
+    "start": 2,
+    "spawn": 2,
+    "burstAt": 2600,
+    "firstStrike": 1.0,
+    "interval": 1.6,
+    "speedUp": 0.975,
+    "minInterval": 1.05,
+    "closeTime": 0.32,
+    "holdTime": 0.14,
+    "openTime": 0.45,
+    "minMotion": 0.7,
+    "pull": 420,
+    "throwOut": 260,
+    "spread": 90,
+    "bounce": 0.5,
+    "damping": 0.9993,
+    "substeps": 8,
+    "iterations": 2,
+    "maxBalls": 9000,
+    "tapSpeed": 30,
+    "captureAt": 0.12
+  },
+  "audio": {
+    "melody": {
+      "tune": "entertainer",
+      "follow": "count",
+      "followRef": 10,
+      "followPow": 0.22,
+      "maxTempo": 2.4,
+      "instrument": "pluck",
+      "transpose": 0,
+      "gain": -5,
+      "pulseGain": -9,
+      "stopBefore": 0.6
+    },
+    "sfx": [
+      {
+        "on": "crush",
+        "sound": "crunch",
+        "pitch": 180,
+        "vary": 0.25,
+        "gain": -15,
+        "max": 18
+      },
+      {
+        "on": "bite",
+        "sound": "thud",
+        "pitch": 62,
+        "gain": -10
+      },
+      {
+        "on": "tap",
+        "sound": "tick",
+        "scale": [
+          0,
+          3,
+          5,
+          7,
+          10
+        ],
+        "base": 76,
+        "octaves": 2,
+        "gain": -27,
+        "max": 12
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          35,
+          42,
+          47
+        ],
+        "gain": -28
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.5
+    },
+    "reverb": 0.22
+  }
+}

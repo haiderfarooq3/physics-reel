@@ -41,7 +41,7 @@ export function makeOverlay(preset, W, H) {
   }
 
   const bannerLines = (st) => (end.banner || []).map((text, i) => {
-    const t = fill(text, st.count, ctr.total);
+    const t = fill(text, st.count, ctr.total).replace('{winner}', st.winner || '');
     const size = (end.sizes || [92, 120])[i] ?? 100;
     const f = fitFont(meas, t, 'Lilita', 400, size * K, maxW, 0.02);
     return { text: t, size: f.size, w: f.w, color: (end.colors || ['#ffffff', '#ffd23f'])[i] ?? '#ffffff' };
