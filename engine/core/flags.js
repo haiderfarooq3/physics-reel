@@ -50,6 +50,32 @@ export const FLAGS = {
       for (const [x, y] of [[-0.16, -0.78], [0.0, -0.56], [0.0, -0.27], [-0.16, -0.06]]) star(ctx, x, y, 0.1, Math.atan2(-0.44 - y, -0.56 - x));
     },
   },
+  DEN: {
+    name: 'Denmark',
+    draw(ctx) { ctx.fillStyle = '#c8102e'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ffffff'; ctx.fillRect(-0.35, -1, 0.22, 2); ctx.fillRect(-1, -0.14, 2, 0.28); },
+  },
+  GRE: {
+    name: 'Greece',
+    draw(ctx) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#0d5eaf';
+      for (let i = 0; i < 9; i += 2) ctx.fillRect(-1, -1 + (i * 2) / 9, 2, 2 / 9);
+      ctx.fillRect(-1, -1, 0.74, 10 / 9);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-0.704, -1, 0.148, 10 / 9); ctx.fillRect(-1, -1 + 4 / 9, 0.74, 2 / 9);
+    },
+  },
+  NED: { name: 'Netherlands', draw(ctx) { H3(ctx, '#ae1c28', '#ffffff', '#21468b'); } },
+  POR: {
+    name: 'Portugal',
+    draw(ctx) {
+      ctx.fillStyle = '#da291c'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#046a38'; ctx.fillRect(-1, -1, 0.8, 2);
+      // the armillary sphere as a yellow ring with two bands, and the shield on top of it
+      ctx.strokeStyle = '#ffe000'; ctx.lineWidth = 0.05; ctx.beginPath(); ctx.arc(-0.2, 0, 0.3, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 0.03; ctx.beginPath(); ctx.ellipse(-0.2, 0, 0.3, 0.1, 0.35, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.ellipse(-0.2, 0, 0.3, 0.1, -0.35, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#da291c'; ctx.beginPath(); ctx.moveTo(-0.36, -0.2); ctx.lineTo(-0.04, -0.2); ctx.lineTo(-0.04, 0.06); ctx.quadraticCurveTo(-0.04, 0.2, -0.2, 0.24); ctx.quadraticCurveTo(-0.36, 0.2, -0.36, 0.06); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-0.3, -0.14); ctx.lineTo(-0.1, -0.14); ctx.lineTo(-0.1, 0.05); ctx.quadraticCurveTo(-0.1, 0.14, -0.2, 0.17); ctx.quadraticCurveTo(-0.3, 0.14, -0.3, 0.05); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#003399'; for (const [x, y] of [[-0.2, -0.08], [-0.2, 0.0], [-0.2, 0.08], [-0.26, 0.0], [-0.14, 0.0]]) { ctx.beginPath(); ctx.arc(x, y, 0.025, 0, Math.PI * 2); ctx.fill(); }
+    },
+  },
   COL: { name: 'Colombia', draw(ctx) { ctx.fillStyle = '#ce1126'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#003893'; ctx.fillRect(-1, -1, 2, 1.5); ctx.fillStyle = '#fcd116'; ctx.fillRect(-1, -1, 2, 1); } },
   ENG: { name: 'England', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ce1124'; ctx.fillRect(-0.2, -1, 0.4, 2); ctx.fillRect(-1, -0.2, 2, 0.4); } },
   ESP: { name: 'Spain', draw(ctx) { ctx.fillStyle = '#aa151b'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#f1bf00'; ctx.fillRect(-1, -0.5, 2, 1); } },
