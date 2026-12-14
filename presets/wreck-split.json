@@ -1,0 +1,201 @@
+{
+  "name": "wreck-split",
+  "kind": "wreck-split",
+  "about": "A wrecking ball on a chain swings through a steel bowl. Every ball it hits splits in two, the bowl fills up, spills over both sides and cracks open.",
+  "seed": 7,
+  "fps": 30,
+  "maxDuration": 55,
+  "tail": 4.5,
+  "background": {
+    "stops": [
+      "#04070d",
+      "#0a1424",
+      "#04070d"
+    ],
+    "glow": "#123a4a",
+    "glowAt": [
+      0.5,
+      0.42
+    ],
+    "glowSize": 0.5,
+    "glowAlpha": 0.45,
+    "vignette": 0.6,
+    "grid": {
+      "size": 54,
+      "alpha": 0.05
+    }
+  },
+  "bloom": {
+    "strength": 0.4,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "EVERY HIT MAKES 2",
+      "WILL THE BOWL HOLD?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd166"
+    ],
+    "sizes": [
+      64,
+      96
+    ],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "BALLS",
+    "y": 0.765,
+    "size": 150,
+    "labelSize": 52,
+    "color": "#ffffff",
+    "labelColor": "#4cc9f0",
+    "glow": "#ffb703"
+  },
+  "end": {
+    "banner": [
+      "{n} BALLS",
+      "IT OVERFLOWED!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd166"
+    ],
+    "sizes": [
+      84,
+      104
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "balls": [
+      "#ffd166",
+      "#2ee6a6",
+      "#4cc9f0",
+      "#9b7bff",
+      "#ff4fa3",
+      "#ff9e3d",
+      "#9ef01a",
+      "#ff4d4d"
+    ],
+    "steel": "#3a4560",
+    "bowl": "#2a3348",
+    "rim": "#4cc9f0",
+    "hot": "#ff5a3d",
+    "floor": "#0e1628",
+    "hazard": "#ffc23d",
+    "wreck": "#5a637a",
+    "chain": "#c3cad9",
+    "cable": "#8b97b5"
+  },
+  "sim": {
+    "beamY": 0.2,
+    "beamHeight": 40,
+    "headroom": 95,
+    "sides": 140,
+    "bowlRadius": 420,
+    "wallWidth": 26,
+    "ball": 10,
+    "wreck": 90,
+    "gap": 1.1,
+    "amplitude": 54,
+    "gravity": 2800,
+    "start": 1,
+    "burstAt": 1150,
+    "splitSpeed": 180,
+    "cooldown": 0.25,
+    "kick": 0.2,
+    "maxSpeed": 1100,
+    "spread": 150,
+    "bounce": 0.45,
+    "damping": 0.9995,
+    "substeps": 8,
+    "iterations": 2,
+    "maxBalls": 4000,
+    "tapSpeed": 3.2,
+    "rod": 16
+  },
+  "audio": {
+    "melody": {
+      "tune": "mountain-king",
+      "follow": "count",
+      "followRef": 10,
+      "followPow": 0.22,
+      "maxTempo": 2.4,
+      "instrument": "pluck",
+      "transpose": 0,
+      "gain": -5,
+      "pulseGain": -9,
+      "stopBefore": 0.6
+    },
+    "sfx": [
+      {
+        "on": "split",
+        "sound": "pop",
+        "scale": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "base": 72,
+        "octaves": 2,
+        "gain": -24,
+        "max": 16
+      },
+      {
+        "on": "pass",
+        "sound": "thud",
+        "pitch": 55,
+        "gain": -17
+      },
+      {
+        "on": "tap",
+        "sound": "tick",
+        "scale": [
+          0,
+          3,
+          5,
+          7,
+          10
+        ],
+        "base": 76,
+        "octaves": 2,
+        "gain": -31,
+        "max": 10
+      },
+      {
+        "on": "spill",
+        "sound": "tick",
+        "pitch": 1500,
+        "vary": 0.3,
+        "gain": -29,
+        "max": 10
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          35,
+          42,
+          47
+        ],
+        "gain": -28
+      },
+      {
+        "type": "whoosh",
+        "curve": "swing",
+        "ref": 800,
+        "gain": -27
+      }
+    ],
+    "climax": {
+      "gain": -4,
+      "rise": 1.5
+    },
+    "reverb": 0.22
+  }
+}
