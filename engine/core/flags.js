@@ -1,0 +1,125 @@
+// Country flags drawn in code, for flag balls (merge-drop with "flags"). Each flag is drawn in a square
+// [-1, 1] x [-1, 1] (y down), squeezed from its real ratio the way flag balls usually are, then clipped to the
+// ball. Designs are simplified: countries that have a civil flag without the coat of arms use it (Spain, Peru,
+// Bolivia), and emblems are reduced to simple shapes (Brazil's globe, the suns of Argentina and Uruguay,
+// Paraguay's seal). National flags are public domain; no image files are used.
+
+const H3 = (ctx, a, b, c) => { ctx.fillStyle = a; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = b; ctx.fillRect(-1, -1 / 3, 2, 4 / 3); ctx.fillStyle = c; ctx.fillRect(-1, 1 / 3, 2, 2 / 3); };
+const V3 = (ctx, a, b, c) => { ctx.fillStyle = a; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = b; ctx.fillRect(-1 / 3, -1, 4 / 3, 2); ctx.fillStyle = c; ctx.fillRect(1 / 3, -1, 2 / 3, 2); };
+
+export function star(ctx, x, y, R, rot = -Math.PI / 2, inner = 0.382) {
+  ctx.beginPath();
+  for (let k = 0; k < 10; k++) { const a = rot + (k * Math.PI) / 5, rr = k % 2 ? R * inner : R; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fill();
+}
+
+// a sun with alternating long and short rays (Argentina, Uruguay)
+function sun(ctx, x, y, r, col, edge) {
+  ctx.fillStyle = col; ctx.beginPath();
+  for (let k = 0; k < 32; k++) { const a = (k * Math.PI) / 16, rr = k % 2 ? r * 1.2 : r * 1.8; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fill();
+  if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = r * 0.1; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); if (edge) ctx.stroke();
+}
+
+const disc = (ctx, x, y, r, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+
+export const FLAGS = {
+  ARG: { name: 'Argentina', draw(ctx) { H3(ctx, '#74acdf', '#ffffff', '#74acdf'); sun(ctx, 0, 0, 0.12, '#f6b40e', '#85340a'); } },
+  BAN: { name: 'Bangladesh', draw(ctx) { ctx.fillStyle = '#006a4e'; ctx.fillRect(-1, -1, 2, 2); disc(ctx, -0.1, 0, 0.52, '#f42a41'); } },
+  BOL: { name: 'Bolivia', draw(ctx) { H3(ctx, '#d52b1e', '#f9e300', '#007934'); } },
+  BRA: {
+    name: 'Brazil',
+    draw(ctx) {
+      ctx.fillStyle = '#009c3b'; ctx.fillRect(-1, -1, 2, 2);
+      ctx.fillStyle = '#ffdf00'; ctx.beginPath(); ctx.moveTo(-0.86, 0); ctx.lineTo(0, -0.8); ctx.lineTo(0.86, 0); ctx.lineTo(0, 0.8); ctx.closePath(); ctx.fill();
+      disc(ctx, 0, 0, 0.42, '#002776');
+      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 0.42, 0, Math.PI * 2); ctx.clip();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.arc(0.23, 1.4, 1.47, -2.3, -1.2); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      for (const [x, y, s] of [[-0.2, 0.2, 0.035], [0.04, 0.26, 0.032], [0.2, 0.14, 0.03], [-0.04, 0.12, 0.024], [0.13, 0.32, 0.024], [-0.27, 0.06, 0.022], [0.29, 0.24, 0.02], [-0.1, 0.33, 0.02]]) { ctx.beginPath(); ctx.arc(x, y, s, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    },
+  },
+  CHI: { name: 'Chile', draw(ctx) { ctx.fillStyle = '#d52b1e'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 1); ctx.fillStyle = '#0039a6'; ctx.fillRect(-1, -1, 0.667, 1); ctx.fillStyle = '#ffffff'; star(ctx, -0.64, -0.46, 0.22); } },
+  CHN: {
+    name: 'China',
+    draw(ctx) {
+      ctx.fillStyle = '#ee1c25'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ffde00';
+      star(ctx, -0.56, -0.44, 0.3);
+      for (const [x, y] of [[-0.16, -0.78], [0.0, -0.56], [0.0, -0.27], [-0.16, -0.06]]) star(ctx, x, y, 0.1, Math.atan2(-0.44 - y, -0.56 - x));
+    },
+  },
+  COL: { name: 'Colombia', draw(ctx) { ctx.fillStyle = '#ce1126'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#003893'; ctx.fillRect(-1, -1, 2, 1.5); ctx.fillStyle = '#fcd116'; ctx.fillRect(-1, -1, 2, 1); } },
+  ENG: { name: 'England', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ce1124'; ctx.fillRect(-0.2, -1, 0.4, 2); ctx.fillRect(-1, -0.2, 2, 0.4); } },
+  ESP: { name: 'Spain', draw(ctx) { ctx.fillStyle = '#aa151b'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#f1bf00'; ctx.fillRect(-1, -0.5, 2, 1); } },
+  FRA: { name: 'France', draw(ctx) { V3(ctx, '#002395', '#ffffff', '#ed2939'); } },
+  GER: { name: 'Germany', draw(ctx) { H3(ctx, '#000000', '#dd0000', '#ffce00'); } },
+  IDN: { name: 'Indonesia', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ce1126'; ctx.fillRect(-1, -1, 2, 1); } },
+  IND: {
+    name: 'India',
+    draw(ctx) {
+      H3(ctx, '#ff9933', '#ffffff', '#138808');
+      ctx.strokeStyle = '#000080'; ctx.lineWidth = 0.035; ctx.beginPath(); ctx.arc(0, 0, 0.25, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 0.014; ctx.beginPath(); for (let k = 0; k < 24; k++) { const a = (k * Math.PI) / 12; ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 0.25, Math.sin(a) * 0.25); } ctx.stroke();
+      disc(ctx, 0, 0, 0.05, '#000080');
+    },
+  },
+  ITA: { name: 'Italy', draw(ctx) { V3(ctx, '#009246', '#f1f2f1', '#ce2b37'); } },
+  NGA: { name: 'Nigeria', draw(ctx) { V3(ctx, '#008751', '#ffffff', '#008751'); } },
+  PAK: {
+    name: 'Pakistan',
+    draw(ctx) {
+      ctx.fillStyle = '#01411c'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 0.5, 2);
+      // the crescent opens toward the upper right, with the star in the opening
+      disc(ctx, 0.22, 0.04, 0.5, '#ffffff'); disc(ctx, 0.34, -0.08, 0.44, '#01411c');
+      ctx.fillStyle = '#ffffff'; star(ctx, 0.5, -0.28, 0.14, -Math.PI / 2 + 0.6);
+    },
+  },
+  PAR: {
+    name: 'Paraguay',
+    draw(ctx) {
+      H3(ctx, '#d52b1e', '#ffffff', '#0038a8');
+      ctx.strokeStyle = '#2f7d32'; ctx.lineWidth = 0.035; ctx.beginPath(); ctx.arc(0, 0, 0.15, Math.PI * 0.55, Math.PI * 1.45); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, 0.15, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
+      ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 0.02; ctx.beginPath(); ctx.arc(0, 0, 0.22, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#f9d616'; star(ctx, 0, 0, 0.08);
+    },
+  },
+  PER: { name: 'Peru', draw(ctx) { V3(ctx, '#d91023', '#ffffff', '#d91023'); } },
+  URU: {
+    name: 'Uruguay',
+    draw(ctx) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#0038a8';
+      for (let i = 1; i < 9; i += 2) ctx.fillRect(-1, -1 + (i * 2) / 9, 2, 2 / 9);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 0.74, 10 / 9);
+      sun(ctx, -0.6, -0.44, 0.12, '#fcd116', '#7b3f00');
+    },
+  },
+  USA: {
+    name: 'United States',
+    draw(ctx) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#b22234';
+      for (let i = 0; i < 13; i += 2) ctx.fillRect(-1, -1 + (i * 2) / 13, 2, 2 / 13);
+      ctx.fillStyle = '#3c3b6e'; ctx.fillRect(-1, -1, 0.84, 14 / 13);
+      ctx.fillStyle = '#ffffff';
+      for (let row = 0; row < 9; row++) { const odd = row % 2, cols = odd ? 5 : 6; for (let c = 0; c < cols; c++) { const x = -1 + 0.84 * ((c * 2 + 1 + odd) / 12), y = -1 + (14 / 13) * ((row + 1) / 10); ctx.beginPath(); ctx.arc(x, y, 0.028, 0, Math.PI * 2); ctx.fill(); } }
+    },
+  },
+};
+
+// one flag ball: the flag clipped to a circle, a soft light from the upper left, a darker edge and a light rim
+// so dark flags still read on a dark background
+export function drawFlagBall(ctx, code, x, y, r, { rim = 'rgba(255,255,255,0.9)', alpha = 1 } = {}) {
+  const f = FLAGS[code];
+  ctx.save(); ctx.translate(x, y); if (alpha < 1) ctx.globalAlpha *= alpha;
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip();
+  ctx.save(); ctx.scale(r, r);
+  if (f) f.draw(ctx); else { ctx.fillStyle = '#777777'; ctx.fillRect(-1, -1, 2, 2); }
+  ctx.restore();
+  const g = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.04, 0, 0, r);
+  g.addColorStop(0, 'rgba(255,255,255,0.38)'); g.addColorStop(0.4, 'rgba(255,255,255,0.06)'); g.addColorStop(0.78, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.34)');
+  ctx.fillStyle = g; ctx.fillRect(-r, -r, 2 * r, 2 * r);
+  ctx.restore();
+  ctx.lineWidth = Math.max(2, r * 0.055); ctx.strokeStyle = rim; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}

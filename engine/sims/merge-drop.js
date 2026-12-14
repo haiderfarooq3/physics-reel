@@ -1,8 +1,13 @@
 // merge-drop: balls with drawn faces drop down a neck into a round flask. Two of the same size that touch merge into
 // the next, bigger character. Climax: the final form. Verlet circles of different sizes (mass by area), gravity,
 // a round flask with a neck, fixed substeps, seeded drops. Every face is drawn in code.
+// With `sim.flags` (a country code per level, see core/flags.js) the balls are flag balls instead of faces: the
+// levels become a ranking (lowest first), `sim.values` puts a number under each flag in a ladder below the flask
+// (unreached levels show '?'), `sim.names` (or the flag names) label the bigger balls and give the banner its
+// {winner}, and `sim.spotlight` fades the rest after the climax so the final flag stands alone.
 import { RNG } from '../core/rng.js';
 import { rgba, hex, shade, mix, clamp, ease } from '../core/gfx.js';
+import { FLAGS, drawFlagBall } from '../core/flags.js';
 
 export function create({ preset, W, H, fps }) {
   const P = preset.sim || {}, pal = preset.palette || {};
@@ -17,8 +22,12 @@ export function create({ preset, W, H, fps }) {
   const cols = pal.levels || ['#9be15d', '#ffcf5c', '#ff9a5c', '#ff6b8b', '#c86bff', '#6b8bff', '#4fd6e8', '#5cf2a0', '#ffd23f', '#ff5a3d', '#ffffff'];
   const MAX = 400;
   const X = new Float64Array(MAX), Y = new Float64Array(MAX), PX = new Float64Array(MAX), PY = new Float64Array(MAX), L = new Int32Array(MAX), BORN = new Float64Array(MAX);
+  const flagCodes = Array.isArray(P.flags) && P.flags.length ? P.flags : null;
+  const names = (P.names || (flagCodes ? flagCodes.map((c) => (FLAGS[c] ? FLAGS[c].name : c)) : [])).map((s) => String(s).toUpperCase());
+  const values = Array.isArray(P.values) ? P.values : null, LAD = P.ladder || (flagCodes ? {} : null);
+  const firstAt = new Float64Array(levels + 2).fill(NaN); // when each level first showed up (for the ladder)
   let n = 0;
-  const add = (x, y, vx, vy, l, t0) => { X[n] = x; Y[n] = y; PX[n] = x - vx * h; PY[n] = y - vy * h; L[n] = l; BORN[n] = t0; return n++; };
+  const add = (x, y, vx, vy, l, t0) => { X[n] = x; Y[n] = y; PX[n] = x - vx * h; PY[n] = y - vy * h; L[n] = l; BORN[n] = t0; if (!(firstAt[l] <= t0)) firstAt[l] = t0; return n++; };
   const kill = (i) => { n--; X[i] = X[n]; Y[i] = Y[n]; PX[i] = PX[n]; PY[i] = PY[n]; L[i] = L[n]; BORN[i] = BORN[n]; };
   const neckTop = H * (P.neckTop ?? 0.2), neckBottom = cy - Math.sqrt(Math.max(0, R * R - neck * neck));
 
@@ -77,6 +86,7 @@ export function create({ preset, W, H, fps }) {
 
   return {
     get t() { return t; }, get count() { return count; }, get countAt() { return countAt; }, get climax() { return climax; },
+    get winner() { return names[levels - 1] || ''; },
     events, curves,
     step() {
       if (t >= nextDrop && (climax == null || t < climax + 0.2) && n < MAX - 2) {
@@ -99,12 +109,65 @@ export function create({ preset, W, H, fps }) {
       ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2 + a0, -Math.PI / 2 - a0 + Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(cx - neck, neckTop - 30 * K); ctx.lineTo(cx - neck, neckBottom); ctx.moveTo(cx + neck, neckTop - 30 * K); ctx.lineTo(cx + neck, neckBottom); ctx.stroke();
       ctx.restore();
-      // balls with faces, smallest first so big ones sit on top
+      // balls with faces (or flags), smallest first so big ones sit on top
       const idx = Array.from({ length: n }, (_, i) => i).sort((a, b) => L[a] - L[b] || a - b);
-      for (const i of idx) drawFace(ctx, X[i], Y[i], rad(L[i]), L[i], now - BORN[i], now);
+      if (flagCodes) {
+        // after the climax the others fade so the final flag stands alone
+        const fade = P.spotlight && climax != null ? clamp((now - climax - 0.5) / 0.8) : 0;
+        for (const i of idx) { const top = L[i] === levels; if (top && fade > 0) continue; drawFlag(ctx, X[i], Y[i], rad(L[i]), L[i], now - BORN[i], fade > 0 ? 1 - fade : 1); }
+        if (fade > 0) for (const i of idx) if (L[i] === levels) { ctx.save(); ctx.shadowColor = 'rgba(255,210,63,0.85)'; ctx.shadowBlur = 60 * K * fade; drawFlag(ctx, X[i], Y[i], rad(L[i]), L[i], now - BORN[i], 1); ctx.restore(); }
+      } else for (const i of idx) drawFace(ctx, X[i], Y[i], rad(L[i]), L[i], now - BORN[i], now);
       for (const p of pops) { const k = (now - p.t0) / 0.5; ctx.strokeStyle = rgba(shade(p.c, 0.4), 1 - k); ctx.lineWidth = 5 * K * (1 - k) + 1; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + 0.7 * ease.out(k)), 0, Math.PI * 2); ctx.stroke(); }
+      if (flagCodes && LAD) drawLadder(ctx, now);
     },
   };
+
+  // a flag ball: the flag, its name across the lower half once the ball is big enough, a crown on the final one
+  function drawFlag(ctx, x, y, r, l, age, alpha) {
+    const s = age < 0.18 ? 0.55 + 0.45 * ease.back(age / 0.18) : 1, R2 = r * s;
+    drawFlagBall(ctx, flagCodes[(l - 1) % flagCodes.length], x, y, R2, { alpha });
+    const nm = names[l - 1];
+    if (nm && P.showNames !== false && l >= (P.nameFrom ?? 4)) {
+      const fs = clamp(R2 * 0.3, 15 * K, (P.nameMax ?? 40) * K);
+      ctx.save(); ctx.globalAlpha *= alpha; ctx.font = `400 ${fs}px Lilita`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      let f2 = fs; while (ctx.measureText(nm).width > R2 * 1.7 && f2 > 10) { f2 *= 0.92; ctx.font = `400 ${f2}px Lilita`; }
+      ctx.lineJoin = 'round'; ctx.lineWidth = f2 * 0.22; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(nm, x, y + R2 * 0.6); ctx.fillStyle = '#ffffff'; ctx.fillText(nm, x, y + R2 * 0.6);
+      ctx.restore();
+    }
+    if (l === levels) { ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); crown(ctx, R2); ctx.restore(); }
+  }
+
+  // the ranking under the flask: every level in order, '?' until it first shows up, its number below
+  function drawLadder(ctx, now) {
+    const y = H * (LAD.y ?? 0.755), rr = (LAD.r ?? 30) * K, gap = (LAD.gap ?? 104) * K, x0 = cx - (gap * (levels - 1)) / 2;
+    let top = 0; for (let l = 1; l <= levels; l++) if (firstAt[l] <= now) top = l;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 4 * K; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + gap * (levels - 1), y); ctx.stroke();
+    for (let l = 1; l <= levels; l++) {
+      const x = x0 + gap * (l - 1), fa = firstAt[l];
+      if (fa <= now) {
+        const age = now - fa, s = age < 0.3 ? 0.4 + 0.6 * ease.back(clamp(age / 0.3)) : 1;
+        if (l === top) { ctx.save(); ctx.shadowColor = 'rgba(255,210,63,0.9)'; ctx.shadowBlur = 24 * K; ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(x, y, rr * s + 5 * K, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+        drawFlagBall(ctx, flagCodes[(l - 1) % flagCodes.length], x, y, rr * s);
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 3 * K; ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = `400 ${rr * 1.15}px Lilita`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', x, y + rr * 0.06);
+      }
+      if (values && values[l - 1] != null) {
+        const fs = (LAD.valueSize ?? 32) * K, vy = y + rr + fs * 0.75;
+        ctx.font = `800 ${fs}px Rubik`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+        ctx.lineWidth = fs * 0.2; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(String(values[l - 1]), x, vy);
+        ctx.fillStyle = l === top ? '#ffd23f' : (fa <= now ? '#ffffff' : 'rgba(255,255,255,0.55)'); ctx.fillText(String(values[l - 1]), x, vy);
+      }
+    }
+    ctx.restore();
+  }
+
+  function crown(ctx, R2) {
+    ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#a8740a'; ctx.lineWidth = Math.max(2, R2 * 0.03); const cw = R2 * 0.7, ch = R2 * 0.42, cyy = -R2 * 0.92;
+    ctx.beginPath(); ctx.moveTo(-cw / 2, cyy + ch * 0.4); ctx.lineTo(-cw / 2, cyy - ch * 0.4); ctx.lineTo(-cw / 4, cyy); ctx.lineTo(0, cyy - ch * 0.6); ctx.lineTo(cw / 4, cyy); ctx.lineTo(cw / 2, cyy - ch * 0.4); ctx.lineTo(cw / 2, cyy + ch * 0.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
 
   // the characters: one face per form, drawn in code (no photos)
   function drawFace(ctx, x, y, r, l, age, now) {
@@ -142,10 +205,7 @@ export function create({ preset, W, H, fps }) {
     else eyes(eyeK);
     mouth(mouthK);
     ctx.fillStyle = 'rgba(255,90,120,0.35)'; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * R2 * 0.55, R2 * 0.18, R2 * 0.14, R2 * 0.09, 0, 0, Math.PI * 2); ctx.fill(); }
-    if (l === levels) { // the final form wears a crown
-      ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#a8740a'; ctx.lineWidth = Math.max(2, R2 * 0.03); const cw = R2 * 0.7, ch = R2 * 0.42, cyy = -R2 * 0.92;
-      ctx.beginPath(); ctx.moveTo(-cw / 2, cyy + ch * 0.4); ctx.lineTo(-cw / 2, cyy - ch * 0.4); ctx.lineTo(-cw / 4, cyy); ctx.lineTo(0, cyy - ch * 0.6); ctx.lineTo(cw / 4, cyy); ctx.lineTo(cw / 2, cyy - ch * 0.4); ctx.lineTo(cw / 2, cyy + ch * 0.4); ctx.closePath(); ctx.fill(); ctx.stroke();
-    }
+    if (l === levels) crown(ctx, R2); // the final form wears a crown
     ctx.restore();
   }
 }

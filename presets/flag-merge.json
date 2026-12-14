@@ -1,0 +1,170 @@
+{
+  "name": "flag-merge",
+  "kind": "merge-drop",
+  "about": "Flag balls drop into a round flask. Two of the same flag merge into the next country up the ranking (men's FIFA World Cup titles after the 2026 final), all the way to the top one. Ties are in order of their latest title.",
+  "seed": 6,
+  "fps": 30,
+  "maxDuration": 58,
+  "tail": 5,
+  "background": {
+    "stops": [
+      "#05110b",
+      "#0a2214",
+      "#05110b"
+    ],
+    "glow": "#1d6b3c",
+    "glowAt": [
+      0.5,
+      0.5
+    ],
+    "glowSize": 0.55,
+    "glowAlpha": 0.45,
+    "vignette": 0.55,
+    "dots": 40,
+    "dotAlpha": 0.08
+  },
+  "bloom": {
+    "strength": 0.22,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "MOST WORLD CUP TITLES",
+      "WHICH COUNTRY WINS?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      60,
+      100
+    ],
+    "y": 0.08
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": [
+      "5 WORLD CUP TITLES",
+      "{winner} WINS!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      66,
+      124
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "glass": "#7cffb2",
+    "levels": [
+      "#ffffff",
+      "#7fb3ff",
+      "#6b8bff",
+      "#ffd23f",
+      "#9fd8ff",
+      "#5cf2a0",
+      "#ff6b6b",
+      "#ffe14d"
+    ]
+  },
+  "sim": {
+    "centerY": 0.5,
+    "flask": 390,
+    "neck": 120,
+    "neckTop": 0.215,
+    "gravity": 1800,
+    "substeps": 8,
+    "iterations": 3,
+    "levels": 8,
+    "r0": 30,
+    "grow": 1.28,
+    "dropEvery": 0.4,
+    "dropWeights": [
+      5,
+      4,
+      3,
+      1.5
+    ],
+    "damping": 0.9993,
+    "firstDrop": 0.3,
+    "startBalls": 6,
+    "flags": [
+      "ENG",
+      "URU",
+      "FRA",
+      "ESP",
+      "ARG",
+      "ITA",
+      "GER",
+      "BRA"
+    ],
+    "values": [
+      1,
+      2,
+      2,
+      2,
+      3,
+      4,
+      4,
+      5
+    ],
+    "nameFrom": 4,
+    "ladder": {
+      "y": 0.752,
+      "r": 30,
+      "gap": 104,
+      "valueSize": 32
+    },
+    "spotlight": true
+  },
+  "audio": {
+    "melody": {
+      "tune": "ode-to-joy",
+      "on": "merge",
+      "instrument": "glock",
+      "transpose": 0,
+      "gain": -4,
+      "max": 9
+    },
+    "sfx": [
+      {
+        "on": "merge",
+        "sound": "pop",
+        "pitch": 700,
+        "vary": 0.1,
+        "gain": -11,
+        "max": 12
+      },
+      {
+        "on": "drop",
+        "sound": "tick",
+        "pitch": 1800,
+        "vary": 0.2,
+        "gain": -22,
+        "max": 4
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          48,
+          55,
+          60
+        ],
+        "gain": -28
+      }
+    ],
+    "climax": {
+      "gain": -4,
+      "rise": 1.2
+    },
+    "reverb": 0.25
+  }
+}
