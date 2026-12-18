@@ -2,7 +2,8 @@
 // [-1, 1] x [-1, 1] (y down), squeezed from its real ratio the way flag balls usually are, then clipped to the
 // ball. Designs are simplified: countries that have a civil flag without the coat of arms use it (Spain, Peru,
 // Bolivia), and emblems are reduced to simple shapes (Brazil's globe, the suns of Argentina and Uruguay,
-// Paraguay's seal). National flags are public domain; no image files are used.
+// Paraguay's seal). Canada's maple leaf and Australia's Union Jack and stars follow the official constructions.
+// National flags are public domain; no image files are used.
 
 const H3 = (ctx, a, b, c) => { ctx.fillStyle = a; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = b; ctx.fillRect(-1, -1 / 3, 2, 4 / 3); ctx.fillStyle = c; ctx.fillRect(-1, 1 / 3, 2, 2 / 3); };
 const V3 = (ctx, a, b, c) => { ctx.fillStyle = a; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = b; ctx.fillRect(-1 / 3, -1, 4 / 3, 2); ctx.fillStyle = c; ctx.fillRect(1 / 3, -1, 2 / 3, 2); };
@@ -24,8 +25,47 @@ function sun(ctx, x, y, r, col, edge) {
 
 const disc = (ctx, x, y, r, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
 
+// a star with n points (outer radius R, inner radius R * inner), the first point straight up (Australia's stars)
+function nstar(ctx, x, y, R, n, inner) {
+  ctx.beginPath();
+  for (let k = 0; k < 2 * n; k++) { const a = -Math.PI / 2 + (k * Math.PI) / n, rr = k % 2 ? R * inner : R; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fill();
+}
+
+// the Union Jack in a w x h box at (x, y), from the usual 60 x 30 construction: a white saltire with a
+// counterchanged red one inside it, then the red cross with its white edge
+function unionJack(ctx, x, y, w, h) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(w / 60, h / 30);
+  ctx.beginPath(); ctx.rect(0, 0, 60, 30); ctx.clip();
+  ctx.fillStyle = '#012169'; ctx.fillRect(0, 0, 60, 30);
+  const diagonals = () => { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(60, 30); ctx.moveTo(60, 0); ctx.lineTo(0, 30); };
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6; diagonals(); ctx.stroke();
+  ctx.save(); ctx.beginPath();
+  for (const [b, c] of [[[60, 15], [60, 30]], [[30, 30], [0, 30]], [[0, 15], [0, 0]], [[30, 0], [60, 0]]]) { ctx.moveTo(30, 15); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath(); }
+  ctx.clip(); ctx.strokeStyle = '#c8102e'; ctx.lineWidth = 4; diagonals(); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(25, 0, 10, 30); ctx.fillRect(0, 10, 60, 10);
+  ctx.fillStyle = '#c8102e'; ctx.fillRect(27, 0, 6, 30); ctx.fillRect(0, 12, 60, 6);
+  ctx.restore();
+}
+
+// Canada's maple leaf (11 points) in the flag's own 9600 x 4800 units, the leaf centred on x = 4800
+const MAPLE_LEAF = 'm4890 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z';
+let mapleLeaf = null; // a Path2D, made on first use (drawing only happens in the browser)
+
 export const FLAGS = {
   ARG: { name: 'Argentina', draw(ctx) { H3(ctx, '#74acdf', '#ffffff', '#74acdf'); sun(ctx, 0, 0, 0.12, '#f6b40e', '#85340a'); } },
+  AUS: {
+    name: 'Australia',
+    draw(ctx) {
+      ctx.fillStyle = '#012169'; ctx.fillRect(-1, -1, 2, 2);
+      unionJack(ctx, -1, -1, 1, 1);
+      ctx.fillStyle = '#ffffff';
+      nstar(ctx, -0.5, 0.5, 0.28, 7, 4 / 9); // the Commonwealth Star, under the Union Jack
+      // the Southern Cross on the fly: Gamma (top), Beta (left), Delta (right), Alpha (bottom), small Epsilon
+      for (const [x, y] of [[0.5, -0.667], [0.25, -0.125], [0.722, -0.258], [0.5, 0.667]]) nstar(ctx, x, y, 0.14, 7, 4 / 9);
+      nstar(ctx, 0.6, 0.083, 0.08, 5, 4 / 9);
+    },
+  },
   BAN: { name: 'Bangladesh', draw(ctx) { ctx.fillStyle = '#006a4e'; ctx.fillRect(-1, -1, 2, 2); disc(ctx, -0.1, 0, 0.52, '#f42a41'); } },
   BOL: { name: 'Bolivia', draw(ctx) { H3(ctx, '#d52b1e', '#f9e300', '#007934'); } },
   BRA: {
@@ -39,6 +79,15 @@ export const FLAGS = {
       ctx.fillStyle = '#ffffff';
       for (const [x, y, s] of [[-0.2, 0.2, 0.035], [0.04, 0.26, 0.032], [0.2, 0.14, 0.03], [-0.04, 0.12, 0.024], [0.13, 0.32, 0.024], [-0.27, 0.06, 0.022], [0.29, 0.24, 0.02], [-0.1, 0.33, 0.02]]) { ctx.beginPath(); ctx.arc(x, y, s, 0, Math.PI * 2); ctx.fill(); }
       ctx.restore();
+    },
+  },
+  CAN: {
+    name: 'Canada',
+    draw(ctx) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2);
+      ctx.fillStyle = '#d52b1e'; ctx.fillRect(-1, -1, 0.5, 2); ctx.fillRect(0.5, -1, 0.5, 2);
+      if (!mapleLeaf && typeof Path2D !== 'undefined') mapleLeaf = new Path2D(MAPLE_LEAF);
+      if (mapleLeaf) { ctx.save(); ctx.scale(1 / 4800, 1 / 4800); ctx.translate(-4800, -2415); ctx.fill(mapleLeaf); ctx.restore(); }
     },
   },
   CHI: { name: 'Chile', draw(ctx) { ctx.fillStyle = '#d52b1e'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 1); ctx.fillStyle = '#0039a6'; ctx.fillRect(-1, -1, 0.667, 1); ctx.fillStyle = '#ffffff'; star(ctx, -0.64, -0.46, 0.22); } },
@@ -112,6 +161,7 @@ export const FLAGS = {
     },
   },
   PER: { name: 'Peru', draw(ctx) { V3(ctx, '#d91023', '#ffffff', '#d91023'); } },
+  RUS: { name: 'Russia', draw(ctx) { H3(ctx, '#ffffff', '#0039a6', '#d52b1e'); } },
   URU: {
     name: 'Uruguay',
     draw(ctx) {
