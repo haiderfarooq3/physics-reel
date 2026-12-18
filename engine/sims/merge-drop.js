@@ -5,9 +5,12 @@
 // levels become a ranking (lowest first), `sim.values` puts a number under each flag in a ladder below the flask
 // (unreached levels show '?'), `sim.names` (or the flag names) label the bigger balls and give the banner its
 // {winner}, and `sim.spotlight` fades the rest after the climax so the final flag stands alone.
+// With `sim.clubs` (one { name, tag, colors, pattern } per level, lowest first) the balls are football club balls:
+// the club's colours as a shirt pattern (see clubBall in core/flags.js; never a crest or logo), the short `tag` on
+// the small balls and the ladder, the `name` across the middle of the bigger ones.
 import { RNG } from '../core/rng.js';
 import { rgba, hex, shade, mix, clamp, ease } from '../core/gfx.js';
-import { FLAGS, drawFlagBall } from '../core/flags.js';
+import { FLAGS, drawFlagBall, clubBall } from '../core/flags.js';
 
 export function create({ preset, W, H, fps }) {
   const P = preset.sim || {}, pal = preset.palette || {};
@@ -22,8 +25,11 @@ export function create({ preset, W, H, fps }) {
   const cols = pal.levels || ['#9be15d', '#ffcf5c', '#ff9a5c', '#ff6b8b', '#c86bff', '#6b8bff', '#4fd6e8', '#5cf2a0', '#ffd23f', '#ff5a3d', '#ffffff'];
   const MAX = 400;
   const X = new Float64Array(MAX), Y = new Float64Array(MAX), PX = new Float64Array(MAX), PY = new Float64Array(MAX), L = new Int32Array(MAX), BORN = new Float64Array(MAX);
-  const flagCodes = Array.isArray(P.flags) && P.flags.length ? P.flags : null;
-  const names = (P.names || (flagCodes ? flagCodes.map((c) => (FLAGS[c] ? FLAGS[c].name : c)) : [])).map((s) => String(s).toUpperCase());
+  const clubs = Array.isArray(P.clubs) && P.clubs.length ? P.clubs : null;
+  const flagCodes = clubs ? clubs.map((c) => clubBall(c)) : Array.isArray(P.flags) && P.flags.length ? P.flags : null;
+  const names = (P.names || (clubs ? clubs.map((c) => c.name || '') : flagCodes ? flagCodes.map((c) => (FLAGS[c] ? FLAGS[c].name : c)) : [])).map((s) => String(s).toUpperCase());
+  const tags = (clubs ? clubs.map((c) => c.tag || '') : Array.isArray(P.tags) ? P.tags : []).map((s) => String(s).toUpperCase());
+  const nameY = P.nameY ?? (clubs ? 0.04 : 0.6);
   const values = Array.isArray(P.values) ? P.values : null, LAD = P.ladder || (flagCodes ? {} : null);
   const firstAt = new Float64Array(levels + 2).fill(NaN); // when each level first showed up (for the ladder)
   let n = 0;
@@ -131,9 +137,9 @@ export function create({ preset, W, H, fps }) {
       const fs = clamp(R2 * 0.3, 15 * K, (P.nameMax ?? 40) * K);
       ctx.save(); ctx.globalAlpha *= alpha; ctx.font = `400 ${fs}px Lilita`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       let f2 = fs; while (ctx.measureText(nm).width > R2 * 1.7 && f2 > 10) { f2 *= 0.92; ctx.font = `400 ${f2}px Lilita`; }
-      ctx.lineJoin = 'round'; ctx.lineWidth = f2 * 0.22; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(nm, x, y + R2 * 0.6); ctx.fillStyle = '#ffffff'; ctx.fillText(nm, x, y + R2 * 0.6);
+      ctx.lineJoin = 'round'; ctx.lineWidth = f2 * 0.22; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(nm, x, y + R2 * nameY); ctx.fillStyle = '#ffffff'; ctx.fillText(nm, x, y + R2 * nameY);
       ctx.restore();
-    }
+    } else if (tags[l - 1]) tagText(ctx, tags[l - 1], x, y, R2, alpha);
     if (l === levels) { ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); crown(ctx, R2); ctx.restore(); }
   }
 
@@ -149,6 +155,7 @@ export function create({ preset, W, H, fps }) {
         const age = now - fa, s = age < 0.3 ? 0.4 + 0.6 * ease.back(clamp(age / 0.3)) : 1;
         if (l === top) { ctx.save(); ctx.shadowColor = 'rgba(255,210,63,0.9)'; ctx.shadowBlur = 24 * K; ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(x, y, rr * s + 5 * K, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
         drawFlagBall(ctx, flagCodes[(l - 1) % flagCodes.length], x, y, rr * s);
+        if (tags[l - 1]) tagText(ctx, tags[l - 1], x, y, rr * s, 1);
       } else {
         ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 3 * K; ctx.stroke();
@@ -161,6 +168,15 @@ export function create({ preset, W, H, fps }) {
         ctx.fillStyle = l === top ? '#ffd23f' : (fa <= now ? '#ffffff' : 'rgba(255,255,255,0.55)'); ctx.fillText(String(values[l - 1]), x, vy);
       }
     }
+    ctx.restore();
+  }
+
+  // a short tag (a club's 3 letters) across the middle of a small ball
+  function tagText(ctx, tag, x, y, R2, alpha) {
+    let fs = clamp(R2 * 0.62, 10 * K, (P.tagMax ?? 34) * K);
+    ctx.save(); ctx.globalAlpha *= alpha; ctx.font = `400 ${fs}px Lilita`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    while (ctx.measureText(tag).width > R2 * 1.55 && fs > 8) { fs *= 0.92; ctx.font = `400 ${fs}px Lilita`; }
+    ctx.lineJoin = 'round'; ctx.lineWidth = fs * 0.24; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(tag, x, y + R2 * 0.04); ctx.fillStyle = '#ffffff'; ctx.fillText(tag, x, y + R2 * 0.04);
     ctx.restore();
   }
 

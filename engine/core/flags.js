@@ -135,8 +135,29 @@ export const FLAGS = {
 
 // one flag ball: the flag clipped to a circle, a soft light from the upper left, a darker edge and a light rim
 // so dark flags still read on a dark background
+// Club balls (merge-drop with "clubs"): a football club's colours drawn as a shirt pattern on the ball. No crest,
+// badge, logo or sponsor, only the colours and the club's name as text (see merge-drop). spec = { colors: [main,
+// second], pattern: 'plain' | 'stripes' | 'pinstripes' | 'hoops' | 'band' | 'halves' | 'sash', n: stripe count,
+// w: band half-width }. Returns an object drawFlagBall can draw like a flag.
+export function clubBall(spec = {}) {
+  const cs = Array.isArray(spec.colors) && spec.colors.length ? spec.colors : ['#888888'];
+  const a = cs[0], b = cs[1] || '#ffffff', pat = spec.pattern || 'plain';
+  return {
+    name: spec.name || '',
+    draw(ctx) {
+      ctx.fillStyle = a; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = b;
+      if (pat === 'stripes') { const k = spec.n ?? 5, w = 2 / k; for (let i = 1; i < k; i += 2) ctx.fillRect(-1 + i * w, -1, w, 2); }
+      else if (pat === 'pinstripes') { const k = spec.n ?? 8, w = 2 / k, pw = w * (spec.w ?? 0.2); for (let i = 1; i < k; i++) ctx.fillRect(-1 + i * w - pw / 2, -1, pw, 2); }
+      else if (pat === 'hoops') { const k = spec.n ?? 5, w = 2 / k; for (let i = 1; i < k; i += 2) ctx.fillRect(-1, -1 + i * w, 2, w); }
+      else if (pat === 'band') { const w = spec.w ?? 0.36; ctx.fillRect(-w, -1, 2 * w, 2); }
+      else if (pat === 'halves') ctx.fillRect(0, -1, 1, 2);
+      else if (pat === 'sash') { const w = spec.w ?? 0.28; ctx.save(); ctx.rotate(Math.PI / 4); ctx.fillRect(-2, -w, 4, 2 * w); ctx.restore(); }
+    },
+  };
+}
+
 export function drawFlagBall(ctx, code, x, y, r, { rim = 'rgba(255,255,255,0.9)', alpha = 1 } = {}) {
-  const f = FLAGS[code];
+  const f = code && typeof code === 'object' ? code : FLAGS[code];
   ctx.save(); ctx.translate(x, y); if (alpha < 1) ctx.globalAlpha *= alpha;
   ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip();
   ctx.save(); ctx.scale(r, r);

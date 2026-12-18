@@ -1,0 +1,238 @@
+{
+  "name": "club-merge",
+  "kind": "merge-drop",
+  "about": "Club balls drop into a round flask. Two of the same club merge into the next club up a ranking (here European Cup and Champions League titles after the 2026 final, ties in order of their latest title), all the way to the club with the most. Each ball is the club's colours drawn in code as a shirt pattern, with its name as text: no crests, badges, logos or sponsors.",
+  "seed": 36,
+  "fps": 30,
+  "maxDuration": 58,
+  "tail": 5,
+  "background": {
+    "stops": [
+      "#070b1c",
+      "#121b3d",
+      "#070b1c"
+    ],
+    "glow": "#2f4fc9",
+    "glowAt": [
+      0.5,
+      0.5
+    ],
+    "glowSize": 0.55,
+    "glowAlpha": 0.4,
+    "vignette": 0.55,
+    "dots": 40,
+    "dotAlpha": 0.08
+  },
+  "bloom": {
+    "strength": 0.22,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "MOST EUROPEAN CUPS",
+      "WHICH CLUB WINS?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffc94a"
+    ],
+    "sizes": [
+      60,
+      100
+    ],
+    "y": 0.08
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": [
+      "15 EUROPEAN CUPS",
+      "{winner} WINS!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffc94a"
+    ],
+    "sizes": [
+      66,
+      124
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "glass": "#dfe8f2",
+    "levels": [
+      "#da291c",
+      "#0068a8",
+      "#d2122e",
+      "#a50044",
+      "#c8102e",
+      "#dc052d",
+      "#e30613",
+      "#ffffff"
+    ]
+  },
+  "sim": {
+    "centerY": 0.5,
+    "flask": 390,
+    "neck": 120,
+    "neckTop": 0.215,
+    "gravity": 1800,
+    "substeps": 8,
+    "iterations": 3,
+    "levels": 8,
+    "r0": 30,
+    "grow": 1.28,
+    "dropEvery": 0.4,
+    "dropWeights": [
+      5,
+      4,
+      3,
+      1.5
+    ],
+    "damping": 0.9993,
+    "firstDrop": 0.3,
+    "startBalls": 6,
+    "values": [
+      "3",
+      "3",
+      "4",
+      "5",
+      "6",
+      "6",
+      "7",
+      "15"
+    ],
+    "nameFrom": 4,
+    "ladder": {
+      "y": 0.752,
+      "r": 30,
+      "gap": 104,
+      "valueSize": 30
+    },
+    "spotlight": true,
+    "clubs": [
+      {
+        "name": "MAN UTD",
+        "tag": "MUN",
+        "colors": [
+          "#da291c"
+        ],
+        "pattern": "plain"
+      },
+      {
+        "name": "INTER",
+        "tag": "INT",
+        "colors": [
+          "#0068a8",
+          "#111111"
+        ],
+        "pattern": "stripes",
+        "n": 5
+      },
+      {
+        "name": "AJAX",
+        "tag": "AJX",
+        "colors": [
+          "#ffffff",
+          "#d2122e"
+        ],
+        "pattern": "band",
+        "w": 0.42
+      },
+      {
+        "name": "BARCELONA",
+        "tag": "BAR",
+        "colors": [
+          "#a50044",
+          "#004d98"
+        ],
+        "pattern": "stripes",
+        "n": 5
+      },
+      {
+        "name": "LIVERPOOL",
+        "tag": "LIV",
+        "colors": [
+          "#c8102e"
+        ],
+        "pattern": "plain"
+      },
+      {
+        "name": "BAYERN",
+        "tag": "BAY",
+        "colors": [
+          "#dc052d",
+          "#ffffff"
+        ],
+        "pattern": "pinstripes",
+        "n": 8,
+        "w": 0.16
+      },
+      {
+        "name": "AC MILAN",
+        "tag": "MIL",
+        "colors": [
+          "#e30613",
+          "#111111"
+        ],
+        "pattern": "stripes",
+        "n": 7
+      },
+      {
+        "name": "REAL MADRID",
+        "tag": "RMA",
+        "colors": [
+          "#f4f4f4"
+        ],
+        "pattern": "plain"
+      }
+    ],
+    "nameMax": 56
+  },
+  "audio": {
+    "melody": {
+      "tune": "deck-the-halls",
+      "on": "merge",
+      "instrument": "glock",
+      "transpose": 12,
+      "gain": -4,
+      "max": 9
+    },
+    "sfx": [
+      {
+        "on": "merge",
+        "sound": "pop",
+        "pitch": 700,
+        "vary": 0.1,
+        "gain": -11,
+        "max": 12
+      },
+      {
+        "on": "drop",
+        "sound": "tick",
+        "pitch": 1800,
+        "vary": 0.2,
+        "gain": -22,
+        "max": 4
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          48,
+          55,
+          60
+        ],
+        "gain": -28
+      }
+    ],
+    "climax": {
+      "gain": -4,
+      "rise": 1.2
+    },
+    "reverb": 0.25
+  }
+}
