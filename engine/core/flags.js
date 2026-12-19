@@ -141,7 +141,18 @@ export const FLAGS = {
     },
   },
   ITA: { name: 'Italy', draw(ctx) { V3(ctx, '#009246', '#f1f2f1', '#ce2b37'); } },
+  // Japan: the red disc is 3/5 of the height across, in the centre (an emblem, so it stays round)
+  JPN: { name: 'Japan', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); disc(ctx, 0, 0, 0.6, '#bc002d'); } },
   NGA: { name: 'Nigeria', draw(ctx) { V3(ctx, '#008751', '#ffffff', '#008751'); } },
+  NOR: {
+    name: 'Norway',
+    // 22 x 16: red 6, white 1, blue 2, white 1, red 12 across; 6, 1, 2, 1, 6 down (squeezed like the other crosses)
+    draw(ctx) {
+      ctx.fillStyle = '#ba0c2f'; ctx.fillRect(-1, -1, 2, 2);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-1 + 12 / 22, -1, 8 / 22, 2); ctx.fillRect(-1, -0.25, 2, 0.5);
+      ctx.fillStyle = '#00205b'; ctx.fillRect(-1 + 14 / 22, -1, 4 / 22, 2); ctx.fillRect(-1, -0.125, 2, 0.25);
+    },
+  },
   PAK: {
     name: 'Pakistan',
     draw(ctx) {
@@ -162,6 +173,14 @@ export const FLAGS = {
   },
   PER: { name: 'Peru', draw(ctx) { V3(ctx, '#d91023', '#ffffff', '#d91023'); } },
   RUS: { name: 'Russia', draw(ctx) { H3(ctx, '#ffffff', '#0039a6', '#d52b1e'); } },
+  SUI: {
+    name: 'Switzerland',
+    // a square flag: the white cross is 20/32 across, its arms 6/32 wide (each arm 1/6 longer than it is wide)
+    draw(ctx) {
+      ctx.fillStyle = '#da291c'; ctx.fillRect(-1, -1, 2, 2);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-0.1875, -0.625, 0.375, 1.25); ctx.fillRect(-0.625, -0.1875, 1.25, 0.375);
+    },
+  },
   URU: {
     name: 'Uruguay',
     draw(ctx) {
