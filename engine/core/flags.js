@@ -129,6 +129,8 @@ export const FLAGS = {
   ENG: { name: 'England', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ce1124'; ctx.fillRect(-0.2, -1, 0.4, 2); ctx.fillRect(-1, -0.2, 2, 0.4); } },
   ESP: { name: 'Spain', draw(ctx) { ctx.fillStyle = '#aa151b'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#f1bf00'; ctx.fillRect(-1, -0.5, 2, 1); } },
   FRA: { name: 'France', draw(ctx) { V3(ctx, '#002395', '#ffffff', '#ed2939'); } },
+  // the whole Union Jack, squeezed into the square like the striped flags
+  GBR: { name: 'Great Britain', draw(ctx) { unionJack(ctx, -1, -1, 2, 2); } },
   GER: { name: 'Germany', draw(ctx) { H3(ctx, '#000000', '#dd0000', '#ffce00'); } },
   IDN: { name: 'Indonesia', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ce1126'; ctx.fillRect(-1, -1, 2, 1); } },
   IND: {
