@@ -1,0 +1,227 @@
+{
+  "name": "fill-split",
+  "kind": "fill-split",
+  "about": "A ball in every box grows each time it bounces. When the balls fill their boxes, every box splits in four: 4, 16, 64, 256, then 1,024 mirrored balls and a colour wave.",
+  "seed": 4,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 5,
+  "background": {
+    "stops": [
+      "#05060d",
+      "#0b1022",
+      "#05060d"
+    ],
+    "glow": "#1b2a5e",
+    "glowAt": [
+      0.5,
+      0.47
+    ],
+    "glowSize": 0.55,
+    "glowAlpha": 0.5,
+    "vignette": 0.6
+  },
+  "bloom": {
+    "strength": 0.55,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "IT GROWS ON EVERY BOUNCE",
+      "FULL? IT SPLITS IN 4"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd166"
+    ],
+    "sizes": [
+      62,
+      96
+    ],
+    "y": 0.085
+  },
+  "counter": {
+    "label": "BALLS",
+    "y": 0.765,
+    "size": 130,
+    "labelSize": 46,
+    "color": "#ffffff",
+    "labelColor": "#5ad1ff",
+    "glow": "#7b5cff",
+    "climaxColor": "#ffd166"
+  },
+  "end": {
+    "banner": [
+      "FROM 4 BALLS",
+      "TO {n}!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd166"
+    ],
+    "sizes": [
+      84,
+      124
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "stages": [
+      [
+        "#ffd166",
+        "#ff9e3d"
+      ],
+      [
+        "#ff8fab",
+        "#ff4f8b"
+      ],
+      [
+        "#c77dff",
+        "#7b5cff"
+      ],
+      [
+        "#5ad1ff",
+        "#3a86ff"
+      ],
+      [
+        "#5dffb5",
+        "#21d4a8"
+      ]
+    ],
+    "wave": [
+      "#ff4d6d",
+      "#ffb703",
+      "#ffe14d",
+      "#5dffb5",
+      "#3a86ff",
+      "#9b5cff",
+      "#ff4fd8",
+      "#ff4d6d"
+    ],
+    "board": "#070b16",
+    "frame": "#e8f0ff",
+    "frameGlow": "#7aa2ff",
+    "grid": "#8fa6d8",
+    "gridAlpha": 0.42,
+    "ghostFill": 0.1,
+    "ghostRing": 0.32,
+    "ballStyle": "glossy"
+  },
+  "sim": {
+    "board": 840,
+    "centerY": 0.47,
+    "start": 2,
+    "stages": 5,
+    "r0": 0.12,
+    "grow": 0.018,
+    "times": [
+      5.5,
+      5.5,
+      6,
+      6,
+      6.5
+    ],
+    "lead": 0.5,
+    "splitPause": 0.42,
+    "squash": 0.2,
+    "line": 4.5,
+    "lineFade": 0.74,
+    "frame": 6,
+    "waveSpeed": 0.55,
+    "angleMin": 22,
+    "angleMax": 38
+  },
+  "audio": {
+    "melody": {
+      "tune": "mountain-king",
+      "on": "bounce",
+      "instrument": "marimba",
+      "transpose": 12,
+      "gain": -4,
+      "max": 11,
+      "velFrom": "fill",
+      "velRef": 1,
+      "velMin": 0.55
+    },
+    "sfx": [
+      {
+        "on": "split",
+        "sound": "pop",
+        "scale": [
+          0,
+          3,
+          7,
+          10,
+          12
+        ],
+        "walk": "count",
+        "base": 71,
+        "gain": -8
+      },
+      {
+        "on": "split",
+        "sound": "thud",
+        "pitch": 60,
+        "gain": -9
+      },
+      {
+        "on": "bounce",
+        "sound": "tick",
+        "pitch": 2400,
+        "vary": 0.1,
+        "gain": -26,
+        "max": 16
+      },
+      {
+        "on": "ring",
+        "sound": "glock",
+        "scale": [
+          -2,
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12,
+          14,
+          15,
+          17,
+          19,
+          20,
+          22,
+          24
+        ],
+        "walk": "count",
+        "base": 59,
+        "octaves": 1,
+        "gain": -12,
+        "max": 24
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          47,
+          54,
+          59
+        ],
+        "gain": -28
+      },
+      {
+        "type": "whoosh",
+        "curve": "fill",
+        "ref": 1,
+        "gain": -30,
+        "pow": 2
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.2
+    },
+    "reverb": 0.24
+  }
+}
