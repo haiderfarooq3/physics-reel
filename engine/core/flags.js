@@ -128,6 +128,14 @@ export const FLAGS = {
   COL: { name: 'Colombia', draw(ctx) { ctx.fillStyle = '#ce1126'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#003893'; ctx.fillRect(-1, -1, 2, 1.5); ctx.fillStyle = '#fcd116'; ctx.fillRect(-1, -1, 2, 1); } },
   ENG: { name: 'England', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ce1124'; ctx.fillRect(-0.2, -1, 0.4, 2); ctx.fillRect(-1, -0.2, 2, 0.4); } },
   ESP: { name: 'Spain', draw(ctx) { ctx.fillStyle = '#aa151b'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#f1bf00'; ctx.fillRect(-1, -0.5, 2, 1); } },
+  FIN: {
+    name: 'Finland',
+    // 18 x 11: white 5, blue 3, white 10 across; 4, 3, 4 down (squeezed like the other crosses)
+    draw(ctx) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2);
+      ctx.fillStyle = '#002f6c'; ctx.fillRect(-1 + 10 / 18, -1, 6 / 18, 2); ctx.fillRect(-1, -1 + 8 / 11, 2, 6 / 11);
+    },
+  },
   FRA: { name: 'France', draw(ctx) { V3(ctx, '#002395', '#ffffff', '#ed2939'); } },
   // the whole Union Jack, squeezed into the square like the striped flags
   GBR: { name: 'Great Britain', draw(ctx) { unionJack(ctx, -1, -1, 2, 2); } },
@@ -181,6 +189,14 @@ export const FLAGS = {
     draw(ctx) {
       ctx.fillStyle = '#da291c'; ctx.fillRect(-1, -1, 2, 2);
       ctx.fillStyle = '#ffffff'; ctx.fillRect(-0.1875, -0.625, 0.375, 1.25); ctx.fillRect(-0.625, -0.1875, 1.25, 0.375);
+    },
+  },
+  SWE: {
+    name: 'Sweden',
+    // 16 x 10: blue 5, yellow 2, blue 9 across; 4, 2, 4 down (squeezed like the other crosses)
+    draw(ctx) {
+      ctx.fillStyle = '#006aa7'; ctx.fillRect(-1, -1, 2, 2);
+      ctx.fillStyle = '#fecc02'; ctx.fillRect(-1 + 10 / 16, -1, 4 / 16, 2); ctx.fillRect(-1, -0.2, 2, 0.4);
     },
   },
   URU: {
