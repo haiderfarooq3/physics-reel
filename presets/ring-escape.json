@@ -1,0 +1,205 @@
+{
+  "name": "ring-escape",
+  "kind": "ring-escape",
+  "about": "A ball bounces inside 16 spinning rings, each with a gap. When it slips through a gap, that ring shatters and the next one out becomes the wall. How many bounces until it is free?",
+  "seed": 255,
+  "fps": 30,
+  "maxDuration": 60,
+  "tail": 4.5,
+  "background": {
+    "stops": [
+      "#07061a",
+      "#0e0b2e",
+      "#07061a"
+    ],
+    "glow": "#2b1f6e",
+    "glowAt": [
+      0.5,
+      0.46
+    ],
+    "glowSize": 0.6,
+    "glowAlpha": 0.35,
+    "vignette": 0.55,
+    "dots": 60,
+    "dotAlpha": 0.08
+  },
+  "bloom": {
+    "strength": 0.7,
+    "radius": 1.1
+  },
+  "hook": {
+    "lines": [
+      "HOW MANY BOUNCES TO",
+      "ESCAPE 16 RINGS?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      62,
+      100
+    ],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "BOUNCES",
+    "y": 0.77,
+    "size": 130,
+    "labelSize": 46,
+    "color": "#ffffff",
+    "labelColor": "#5cf2ff",
+    "glow": "#ff3d7f",
+    "climaxColor": "#ffd23f"
+  },
+  "end": {
+    "banner": [
+      "{n} BOUNCES",
+      "IT'S FREE!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      84,
+      128
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "rings": [
+      "#ff3d7f",
+      "#ff8a3d",
+      "#ffd23f",
+      "#5cff9d",
+      "#3dd6ff",
+      "#7b5cff",
+      "#ff5cf0"
+    ],
+    "ball": "#ffffff",
+    "ballFree": "#ffffff",
+    "core": "#3a2a7a",
+    "ballStyle": "glossy"
+  },
+  "sim": {
+    "rings": 16,
+    "rMin": 100,
+    "rMax": 455,
+    "centerY": 0.462,
+    "ball": 12,
+    "line": 7,
+    "activeWidth": 1.35,
+    "idleAlpha": 0.72,
+    "gap": 64,
+    "gapOuter": 64,
+    "spin": [
+      1,
+      1.5
+    ],
+    "gravity": 2600,
+    "lift": 0.95,
+    "boost": 0.02,
+    "friction": 0.25,
+    "jitter": 4,
+    "trail": 9,
+    "pieces": 12
+  },
+  "audio": {
+    "melody": {
+      "tune": "jingle-bells",
+      "on": "bounce",
+      "instrument": "glock",
+      "transpose": 12,
+      "gain": -5,
+      "max": 10,
+      "velFrom": "v",
+      "velRef": 2200,
+      "velMin": 0.55
+    },
+    "sfx": [
+      {
+        "on": "break",
+        "sound": "pop",
+        "scale": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          12,
+          14,
+          16
+        ],
+        "walk": "count",
+        "base": 72,
+        "gain": -7
+      },
+      {
+        "on": "break",
+        "sound": "crunch",
+        "pitch": 900,
+        "vary": 0.1,
+        "gain": -13
+      },
+      {
+        "on": "bounce",
+        "sound": "tick",
+        "pitch": 2200,
+        "vary": 0.12,
+        "gain": -25,
+        "max": 14
+      },
+      {
+        "on": "ring",
+        "sound": "glock",
+        "scale": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          12,
+          14,
+          16,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26
+        ],
+        "walk": "count",
+        "base": 60,
+        "octaves": 1,
+        "gain": -12,
+        "max": 24
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          48,
+          55,
+          60
+        ],
+        "gain": -28
+      },
+      {
+        "type": "whoosh",
+        "curve": "speed",
+        "ref": 2600,
+        "gain": -32,
+        "pow": 1.5
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.2
+    },
+    "reverb": 0.22
+  }
+}
