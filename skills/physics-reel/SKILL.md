@@ -56,7 +56,7 @@ The 3D ball-grid wave is on the roadmap (see README). A new kind is a file in `e
 - `background`: `stops` (top to bottom colours), `glow`, `glowAt` [x, y], `glowSize`, `glowAlpha`, `vignette`, `dots`, `dotAlpha`, `grid` { size, alpha }.
 - `bloom`: { `strength` 0-1, `radius` }. Neon looks 0.6-0.9, solid looks 0-0.3.
 - `hook`: `lines` [small, big], `colors`, `sizes` (px at 1080 wide), `y` (top of the first line, fraction of the height).
-- `counter`: `label` (may use `{n}`), `y` (baseline, fraction), `size`, `labelSize`, `color`, `labelColor`, `glow`, `climaxColor`, `format` ("int" or "percent").
+- `counter`: `label` (may use `{n}`), `labelOne` (the label while the count is 1, e.g. "BALL" next to "BALLS"), `y` (baseline, fraction), `size`, `labelSize`, `color`, `labelColor`, `glow`, `climaxColor`, `format` ("int" or "percent").
 - `end`: `banner` [small, big] with `{n}`, `colors`, `sizes`, `delay`, `fadeOut`.
 - `palette`: colours used by the kind (see the preset files).
 - `audio.melody`: `tune` (below), `on` (event type: one note per event) or `follow` (a curve name: continuous playback whose tempo follows it, with `followRef`, `followPow`, `maxTempo`), `instrument` (`bell`, `glock`, `marimba`, `pluck`, `bass`), `transpose` (semitones), `gain` (dB), `velFrom` + `velRef` (loudness from an event field), `max` (notes per second), `harmony` (second pass adds the lower octave).

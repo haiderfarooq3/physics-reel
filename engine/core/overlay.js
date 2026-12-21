@@ -34,7 +34,7 @@ export function makeOverlay(preset, W, H) {
     const ws = [...txt].map((ch) => (ch >= '0' && ch <= '9' ? cell : ch === ',' ? comma : ch === '%' ? pct : meas.measureText(ch).width));
     const tw = ws.reduce((a, b) => a + b, 0);
     meas.font = `400 ${labelSize}px Lilita`;
-    const label = ctr.label ? fill(ctr.label, value, ctr.total) : '';
+    const label = ctr.label ? fill(Math.round(value) === 1 && ctr.labelOne ? ctr.labelOne : ctr.label, value, ctr.total) : '';
     const lw = label ? meas.measureText(label).width * (1 + 0.08) : 0;
     const top = cY - cSize * 0.74, bottom = cY + (label ? labelSize * 1.15 : cSize * 0.06);
     return { txt, ws, tw, label, lw, top, bottom, box: { x: W / 2 - Math.max(tw, lw) / 2, y: top, w: Math.max(tw, lw), h: bottom - top } };
