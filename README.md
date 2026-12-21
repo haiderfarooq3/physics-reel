@@ -8,7 +8,7 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage, no s
 
 A 20 second clip of all six presets is in [docs/demo.mp4](docs/demo.mp4).
 
-Demo Shorts: [pendulum-weld](https://youtube.com/shorts/zIBuFKERNY8) (public from December 5, 2026), [triangle-wheel](https://youtube.com/shorts/b1vU0fVqcNo) (December 6), [speed-lines](https://youtube.com/shorts/n4cR5WGysfM) (December 7), [maze-flood](https://youtube.com/shorts/ohU-crHSxCY) (December 8), [merge-drop](https://youtube.com/shorts/8i8THGK31JI) (December 9), [hex-jaws](https://youtube.com/shorts/3Erg7aIekmE) (December 10), [quad-press](https://youtube.com/shorts/hNTxS_11Jh8) (December 13), [wreck-split](https://youtube.com/shorts/9NRYyvPyrCc) (December 15) [fill-split](https://youtube.com/shorts/nQqUIJ_5hb0) (December 19) and [ring-escape](https://youtube.com/shorts/8L8HpBcAMuA) (December 22, 2026).
+Demo Shorts: [pendulum-weld](https://youtube.com/shorts/zIBuFKERNY8) (public from December 5, 2026), [triangle-wheel](https://youtube.com/shorts/b1vU0fVqcNo) (December 6), [speed-lines](https://youtube.com/shorts/n4cR5WGysfM) (December 7), [maze-flood](https://youtube.com/shorts/ohU-crHSxCY) (December 8), [merge-drop](https://youtube.com/shorts/8i8THGK31JI) (December 9), [hex-jaws](https://youtube.com/shorts/3Erg7aIekmE) (December 10), [quad-press](https://youtube.com/shorts/hNTxS_11Jh8) (December 13), [wreck-split](https://youtube.com/shorts/9NRYyvPyrCc) (December 15) [fill-split](https://youtube.com/shorts/nQqUIJ_5hb0) (December 19), [ring-escape](https://youtube.com/shorts/8L8HpBcAMuA) (December 22) and [escape-double](https://youtube.com/shorts/wUGR8SBly6c) (December 24, 2026).
 
 Write-up: https://haiderfarooq.dev/blog/physics-reel-satisfying-physics-shorts-in-code
 
