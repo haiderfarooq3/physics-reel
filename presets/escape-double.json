@@ -1,0 +1,206 @@
+{
+  "name": "escape-double",
+  "kind": "escape-double",
+  "about": "Balls bounce inside a spinning ring with one gap. Every ball that gets out brings back two new ones at the centre, so each escape adds a ball. How many balls until the ring is full?",
+  "seed": 24,
+  "fps": 30,
+  "maxDuration": 60,
+  "tail": 5.2,
+  "background": {
+    "stops": [
+      "#04101a",
+      "#0a2233",
+      "#04101a"
+    ],
+    "glow": "#124a6e",
+    "glowAt": [
+      0.5,
+      0.455
+    ],
+    "glowSize": 0.62,
+    "glowAlpha": 0.38,
+    "vignette": 0.55,
+    "dots": 60,
+    "dotAlpha": 0.07
+  },
+  "bloom": {
+    "strength": 0.65,
+    "radius": 1.1
+  },
+  "hook": {
+    "lines": [
+      "EVERY ESCAPE ADDS 2 BALLS",
+      "HOW MANY FILL IT?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd166"
+    ],
+    "sizes": [
+      58,
+      100
+    ],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "BALLS",
+    "y": 0.76,
+    "size": 130,
+    "labelSize": 46,
+    "color": "#ffffff",
+    "labelColor": "#5cf2ff",
+    "glow": "#ff4d6d",
+    "climaxColor": "#ffd166"
+  },
+  "end": {
+    "banner": [
+      "{n} BALLS",
+      "IT'S FULL!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd166"
+    ],
+    "sizes": [
+      84,
+      128
+    ],
+    "fadeOut": 0.8
+  },
+  "palette": {
+    "ring": "#5cf2ff",
+    "hot": "#ff4d6d",
+    "core": "#1c3a6e",
+    "glass": "#050b18",
+    "ballStyle": "glossy",
+    "balls": [
+      "#ff4d6d",
+      "#ff9e3d",
+      "#ffd166",
+      "#9ef01a",
+      "#2ee6a6",
+      "#4cc9f0",
+      "#7b6cff",
+      "#ff5cf0"
+    ]
+  },
+  "sim": {
+    "ring": 370,
+    "line": 12,
+    "ball": 12,
+    "centerY": 0.455,
+    "gap": 40,
+    "spin": 1.1,
+    "gravity": 2400,
+    "lift": 0.9,
+    "crowdCalm": 0.35,
+    "friction": 0.2,
+    "jitter": 5,
+    "keepCooldown": 0.06,
+    "spawnSpeed": 380,
+    "growTime": 0.3,
+    "fullPack": 0.76,
+    "substeps": 8,
+    "iterations": 2,
+    "pieces": 26,
+    "hold": 1,
+    "burstGravity": 0.5
+  },
+  "audio": {
+    "melody": {
+      "tune": "canon",
+      "on": "escape",
+      "instrument": "glock",
+      "transpose": 12,
+      "gain": -5,
+      "max": 10
+    },
+    "sfx": [
+      {
+        "on": "escape",
+        "sound": "pop",
+        "scale": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          12,
+          14,
+          16
+        ],
+        "walk": "count",
+        "base": 74,
+        "gain": -9,
+        "max": 12
+      },
+      {
+        "on": "bounce",
+        "sound": "tick",
+        "pitch": 2200,
+        "vary": 0.12,
+        "gain": -26,
+        "max": 14
+      },
+      {
+        "on": "ring",
+        "sound": "glock",
+        "scale": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          12,
+          14,
+          16,
+          17,
+          19
+        ],
+        "walk": "count",
+        "base": 62,
+        "octaves": 1,
+        "gain": -12,
+        "max": 24
+      },
+      {
+        "on": "burst",
+        "sound": "crunch",
+        "pitch": 520,
+        "vary": 0.05,
+        "gain": -5
+      },
+      {
+        "on": "burst",
+        "sound": "thud",
+        "pitch": 70,
+        "gain": -6
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          50,
+          57,
+          62
+        ],
+        "gain": -28
+      },
+      {
+        "type": "whoosh",
+        "curve": "fill",
+        "ref": 1,
+        "gain": -31,
+        "pow": 2
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.2
+    },
+    "reverb": 0.22
+  }
+}
