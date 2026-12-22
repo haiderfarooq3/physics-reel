@@ -94,7 +94,7 @@ export function makeOverlay(preset, W, H) {
         }
       }
       // fade out at the very end
-      const fo = end.fadeOut ?? 0.7;
+      const fo = end.loop === false ? end.fadeOut ?? 0.7 : 0; // a looping Short blends into its first frame instead (main.js)
       if (st.duration && st.t > st.duration - fo) { ctx.fillStyle = `rgba(0,0,0,${clamp((st.t - (st.duration - fo)) / fo).toFixed(3)})`; ctx.fillRect(0, 0, W, H); }
       ctx.restore();
     },

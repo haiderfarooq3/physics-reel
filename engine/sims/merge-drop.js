@@ -137,6 +137,7 @@ export function create({ preset, W, H, fps }) {
       const fs = clamp(R2 * 0.3, 15 * K, (P.nameMax ?? 40) * K);
       ctx.save(); ctx.globalAlpha *= alpha; ctx.font = `400 ${fs}px Lilita`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       let f2 = fs; while (ctx.measureText(nm).width > R2 * 1.7 && f2 > 10) { f2 *= 0.92; ctx.font = `400 ${f2}px Lilita`; }
+      plate(ctx, ctx.measureText(nm).width, f2, x, y + R2 * nameY - f2 * 0.03);
       ctx.lineJoin = 'round'; ctx.lineWidth = f2 * 0.22; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(nm, x, y + R2 * nameY); ctx.fillStyle = '#ffffff'; ctx.fillText(nm, x, y + R2 * nameY);
       ctx.restore();
     } else if (tags[l - 1]) tagText(ctx, tags[l - 1], x, y, R2, alpha);
@@ -171,11 +172,15 @@ export function create({ preset, W, H, fps }) {
     ctx.restore();
   }
 
+  // a dark rounded plate behind a name on a patterned club ball
+  function plate(ctx, w, fs, x, y) { if (!clubs || P.plate === false) return; const pw = w + fs * 0.7, ph = fs * 1.32; ctx.save(); ctx.fillStyle = 'rgba(8,10,20,0.78)'; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = Math.max(1, fs * 0.06); ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, ph / 2); else ctx.rect(x - pw / 2, y - ph / 2, pw, ph); ctx.fill(); if (fs > 13 * K) ctx.stroke(); ctx.restore(); }
+
   // a short tag (a club's 3 letters) across the middle of a small ball
   function tagText(ctx, tag, x, y, R2, alpha) {
     let fs = clamp(R2 * 0.62, 10 * K, (P.tagMax ?? 34) * K);
     ctx.save(); ctx.globalAlpha *= alpha; ctx.font = `400 ${fs}px Lilita`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     while (ctx.measureText(tag).width > R2 * 1.55 && fs > 8) { fs *= 0.92; ctx.font = `400 ${fs}px Lilita`; }
+    plate(ctx, ctx.measureText(tag).width, fs, x, y + R2 * 0.01);
     ctx.lineJoin = 'round'; ctx.lineWidth = fs * 0.24; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.strokeText(tag, x, y + R2 * 0.04); ctx.fillStyle = '#ffffff'; ctx.fillText(tag, x, y + R2 * 0.04);
     ctx.restore();
   }

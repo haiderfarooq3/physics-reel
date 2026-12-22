@@ -37,7 +37,7 @@ Every look is a JSON file in `presets/`: palette, hook text, counter, banner, tu
 
 ## What you get
 
-- 1080x1920 at 30 fps, H.264 (yuv420p) + AAC 48 kHz, normalised to -14 LUFS with a two-pass loudnorm, checked by a `verify` step
+- 1080x1920 at 30 fps, H.264 (yuv420p) + AAC 48 kHz, normalised to -14 LUFS with a two-pass loudnorm. One `check` command on the finished file gives PASS or FAIL: size, frame rate, length, black or frozen frames, loudness, true peak, clicks, text inside the safe zone, sources for rankings, plus a contact sheet of stills
 - A hook line at the top, a live counter with fixed-width digits (no jitter) and a payoff banner at the climax, all inside the Shorts safe zone
 - Deterministic runs: fixed timestep, seeded random streams, a `check` that re-runs the whole simulation in a fresh page and compares every event and three frames
 - Sound from the run: bells, glockenspiel, marimba, plucks, ticks, pops, thuds, chips, noise beds that follow the motion, a riser into the climax and a final chord, plus reverb, all synthesized in about 300 lines of JavaScript
@@ -67,8 +67,9 @@ PR="node ~/.claude/skills/physics-reel/bin/physics-reel.mjs"
 $PR list                                      # the shipped presets
 $PR plan triangle-wheel                       # length, climax time, final count (no drawing, a few ms)
 $PR still triangle-wheel auto sheet.png       # 8 frames on one sheet
-$PR check triangle-wheel                      # text: PASS, deterministic: true
-$PR export triangle-wheel wheel.mp4           # the Short, then verify
+$PR check triangle-wheel                      # the look: text in the safe zone, same run twice
+$PR export triangle-wheel wheel.mp4           # the Short, then the check: ends in CHECK: PASS, saves wheel-sheet.jpg
+$PR check triangle-wheel wheel.mp4            # the same check again on a finished file
 ```
 
 Make your own look:
@@ -116,7 +117,7 @@ See [SKILL.md](SKILL.md) for every key, and `engine/sims/` for the simulations.
 
 ## Tested on
 
-- Windows 11, Intel Iris Xe, Node 26: 19-28 ms a frame with two workers. A 35-37 s Short exports in 40-55 seconds, audio and encode included. `export ... --audio-only` re-mixes the sound onto an existing render in a few seconds.
+- Windows 11, Node 26, GeForce GTX 1650 or Intel Iris Xe: 15-28 ms a frame with two workers. A 35-38 s Short exports in 40-55 seconds, audio, encode and check included. `export ... --audio-only` re-mixes the sound onto an existing render in a few seconds.
 - macOS: should work the same (Chromium uses Metal); `doctor` tells you whether the GPU is used.
 
 ## Roadmap

@@ -2,8 +2,8 @@
 // physics-reel renderer: plan, stills, checks and the final export, all through headless Chromium (GPU when available).
 //   node tools/render.mjs plan   <preset> [--seeds 1-20] [--format F]
 //   node tools/render.mjs still  <preset> <t1,t2,..|auto> <out.png> [--format 9:16|16:9] [--scale 0.3] [--cols 5]
-//   node tools/render.mjs check  <preset> [--format F]
-//   node tools/render.mjs export <preset> <out.mp4> [--format F] [--workers 2] [--crf 18] [--keep-frames]
+//   node tools/render.mjs check  <preset> [out.mp4] [--sources sources.md] [--format F]   one PASS or FAIL for the look and the file
+//   node tools/render.mjs export <preset> <out.mp4> [--format F] [--workers 2] [--crf 18] [--keep-frames] [--no-check]   runs check at the end
 //   node tools/render.mjs verify <file.mp4>
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
@@ -13,16 +13,17 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { serve } from './server.mjs';
 import { renderAudio, writeWav } from './audio.mjs';
+import { qaVideo, printRows, findSources } from './qa.mjs';
 
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(SKILL, 'package.json'));
-const GPU_ARGS = process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist']
+const GPU_ARGS = process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu']
   : process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=vulkan', '--enable-features=Vulkan', '--enable-gpu', '--ignore-gpu-blocklist'];
 
 const argv = process.argv.slice(2), cmd = argv[0];
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const flag = (k) => argv.includes('--' + k);
-const VALUED = new Set(['--format', '--scale', '--workers', '--cols', '--crf', '--seeds', '--seed']);
+const VALUED = new Set(['--sources', '--format', '--scale', '--workers', '--cols', '--crf', '--seeds', '--seed']);
 const pos = []; for (let i = 0; i < argv.length; i++) { if (VALUED.has(argv[i])) { i++; continue; } if (!argv[i].startsWith('--')) pos.push(argv[i]); }
 
 export function resolvePreset(p) {
@@ -66,7 +67,7 @@ async function open(E, seed) {
   const [w, h] = FORMAT === '16:9' ? [1920, 1080] : [1080, 1920];
   const ctx = await E.browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log(`  [page ${m.type()}] ${m.text()}`); });
+  page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/willReadFrequently/.test(m.text())) console.log(`  [page ${m.type()}] ${m.text()}`); });
   page.on('pageerror', (e) => console.log('  [page error]', e.message));
   const q = new URLSearchParams({ preset: `/preset/${path.basename(PRESET_FILE)}`, format: FORMAT }); if (seed != null) q.set('seed', String(seed));
   await page.goto(`http://127.0.0.1:${E.srv.port}/engine/page.html?${q}`);
@@ -137,13 +138,27 @@ if (cmd === 'plan') {
   let worst = 0; h1.forEach((a, i) => a.forEach((v, j) => { worst = Math.max(worst, Math.abs(v - h2[i][j])); }));
   const det = sameSim && worst < 0.75;
   const uniq = [...new Set(issues)];
+  // the hook must be on the very first frame, and something must happen in the first 3 seconds
+  const start0 = await page.evaluate(() => window.textBoxes(0).some((b) => b.kind === 'hook')), acts = JSON.parse(p.eventsJson).filter((e) => e.type !== 'climax').map((e) => e.t), act = acts.length ? Math.min(...acts) : null;
   console.log(`text: ${uniq.length ? 'FAIL' : 'PASS'} (${n} samples)`);
   for (const u of uniq.slice(0, 20)) console.log('  -', u);
   if (uniq.length > 20) console.log(`  ... ${uniq.length - 20} more`);
   for (const w of warn) console.log('  warning:', w);
   console.log(`deterministic: ${det} (same run: ${sameSim}, checksum ${crypto.createHash('sha1').update(p.checksum + p.eventsJson).digest('hex').slice(0, 12)}, largest block difference ${worst.toFixed(3)}/255)`);
   await E.done();
-  process.exit(uniq.length || !det ? 1 : 0);
+  const rows = [{ name: 'text on screen', ok: !uniq.length, detail: uniq.length ? `${uniq.length} problem(s), see above` : 'inside the safe zone, no overlaps' }, { name: 'same run twice', ok: det, detail: det ? 'yes' : 'no: the second run was different' }];
+  if (PRESET.hook?.lines?.length) rows.push({ name: 'hook on frame 1', ok: start0, detail: start0 ? 'yes' : 'the hook is not on the first frame (hook.from?)' });
+  rows.push({ name: 'fast start', ok: act != null && act <= 3, detail: act == null ? 'nothing ever happens' : `the first hit or merge comes at ${act.toFixed(2)} s${act <= 3 ? '' : ' (make it 3 s or sooner)'}` });
+  rows.push({ name: 'payoff', ok: p.climax != null, detail: p.climax == null ? 'no climax: the run hit maxDuration' : `at ${p.climax.toFixed(1)} s` });
+  // the finished file: size, fps, length, black and frozen frames, loudness, clicks, sources, a contact sheet next to it
+  const file = pos[2] ? path.resolve(pos[2]) : null, needFacts = PRESET.facts ?? !!(PRESET.kind === 'merge-drop' && (PRESET.sim?.flags || PRESET.sim?.clubs));
+  if (file) {
+    const v = qaVideo(file, { w: W, h: H, fps: p.fps, minDur: 12, maxDur: 60, freeze: 3, startSilence: 0.3, facts: needFacts ? true : false, noFacts: 'no facts to check (a simulation)', sources: opt('sources') ? path.resolve(opt('sources')) : findSources(path.dirname(file), path.dirname(PRESET_FILE)), sheet: file.replace(/\.mp4$/i, '-sheet.jpg') });
+    rows.push(...v.rows); if (v.dur != null) { const same = Math.abs(v.dur - p.duration) < 0.25; rows.push({ name: 'right file', ok: same, detail: same ? 'its length matches this preset' : `the video is ${v.dur.toFixed(2)} s, this preset makes ${p.duration.toFixed(2)} s: export it again` }); }
+  }
+  printRows(rows); const bad = rows.filter((q) => !q.ok).map((q) => q.name);
+  console.log(bad.length ? `CHECK: FAIL (${bad.join(', ')})` : `CHECK: PASS${file ? '' : ' (the look only: add the exported .mp4 to check the file too)'}`);
+  process.exit(bad.length ? 1 : 0);
 } else if (cmd === 'export') {
   const outMp4 = path.resolve(pos[2] || `${PRESET.name || PRESET.kind}.mp4`), workers = Math.max(1, Number(opt('workers', '2')));
   const FR = outMp4.replace(/\.mp4$/i, '') + `.frames-${FORMAT.replace(':', 'x')}`;
@@ -188,7 +203,10 @@ if (cmd === 'plan') {
   if (r2.status !== 0) { console.error('ffmpeg encode failed'); process.exit(1); }
   if (!flag('keep-frames')) fs.rmSync(FR, { recursive: true, force: true });
   console.log(`wrote ${outMp4} (${(fs.statSync(outMp4).size / 1e6).toFixed(1)} MB) in ${((Date.now() - T0) / 1000).toFixed(0)} s total`);
-  process.exit(verify(outMp4) ? 0 : 1);
+  // the whole check straight away, so one command ends in CHECK: PASS or CHECK: FAIL (--no-check: only the old verify line)
+  if (flag('no-check')) process.exit(verify(outMp4) ? 0 : 1);
+  const keep = ['format', 'seed', 'sources'].flatMap((k) => (opt(k) != null ? ['--' + k, String(opt(k))] : []));
+  process.exit(spawnSync(process.execPath, [fileURLToPath(import.meta.url), 'check', pos[1], outMp4, ...keep, ...(flag('no-gpu') ? ['--no-gpu'] : [])], { stdio: 'inherit' }).status ?? 1);
 } else {
   console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 7).join('\n'));
 }

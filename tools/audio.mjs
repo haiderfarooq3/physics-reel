@@ -158,6 +158,15 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
     [0, minor ? 3 : 4, 7, 12, minor ? 15 : 16, 19, 24].forEach((iv, j) => play(tc + 0.03 + j * 0.065, C.instrument || 'bell', hz(root + iv), 0.75, (C.gain ?? -4) - 2, (j % 2 ? 0.35 : -0.35), 0.45));
   }
 
+  // 5) the start: a soft breath of air on the very first frame, so the Short never opens on silence (audio.intro: false turns it off)
+  if (A.intro !== false) {
+    const n0 = Math.floor((A.introLen ?? 0.6) * SR), g = db(A.introGain ?? -18); let low = 0, band = 0;
+    for (let i = 0; i < n0; i++) {
+      const k0 = i / n0, k = 2 * Math.sin(Math.PI * Math.min(0.45, (400 + 2400 * k0) / SR)), hi = rnd() - low - 0.6 * band; band += k * hi; low += k * band;
+      const o = band * Math.min(1, i / (0.012 * SR)) * Math.pow(1 - k0, 1.3) * g; mix.L[i] += o; mix.R[i] += o; mix.wL[i] += o * 0.5; mix.wR[i] += o * 0.5;
+    }
+  }
+
   // master: reverb, glue compression, fade out, peak normalise
   const size = A.reverbSize ?? 0.84, damp = 0.28, wet = A.reverb ?? 0.25;
   const rL = reverb(mix.wL, size, damp, 0), rR = reverb(mix.wR, size, damp, 23);
@@ -169,7 +178,7 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
     const x = Math.max(Math.abs(L[i]), Math.abs(R[i])) / peak0; envv = x > envv ? atk * envv + (1 - atk) * x : rel * envv + (1 - rel) * x;
     const gr = envv > thr ? Math.pow(thr / envv, 1 - 1 / ratio) : 1; L[i] *= gr; R[i] *= gr;
   }
-  const fo = preset.end?.fadeOut ?? 0.7;
+  const fo = preset.end?.loop === false ? preset.end?.fadeOut ?? 0.7 : Math.min(preset.end?.fadeOut ?? 0.5, 0.5);
   for (let i = Math.max(0, Math.floor((duration - fo - 0.1) * SR)); i < n; i++) { const k = clamp((duration - i / SR) / (fo + 0.1), 0, 1); L[i] *= k; R[i] *= k; }
   let peak = 1e-9; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
   const norm = 0.89 / peak; for (let i = 0; i < n; i++) { L[i] *= norm; R[i] *= norm; }

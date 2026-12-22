@@ -111,7 +111,7 @@ export function create({ preset, W, H, fps }) {
     if (spriteCache.has(k)) return spriteCache.get(k);
     const n = cellsAt(k), cell = side / n, R = Math.max(2, cell * 0.5);
     const list = [];
-    for (let d = 0; d < Math.max(1, n / 2); d++) { const c = bandColor(k, d); list.push({ img: ballSprite(R, c, style), white: ballSprite(R, shade(c, 0.8), 'flat'), R }); }
+    for (let d = 0; d < Math.max(1, n / 2); d++) { const c = bandColor(k, d); list.push({ img: ballSprite(R, c, style), white: ballSprite(R, shade(c, 0.8), 'flat'), lite: ballSprite(R, shade(c, 0.1), 'flat'), R }); }
     spriteCache.set(k, list); return list;
   }
   let waveSprites = null;
@@ -128,13 +128,13 @@ export function create({ preset, W, H, fps }) {
     ghostKey = done;
     if (done <= 0) { ghostCanvas = null; return null; }
     const c = canvas(W, H), x = c.getContext('2d');
-    for (let k = 0; k < done; k++) {
-      const n = cellsAt(k), cell = side / n, R = cell * 0.5 - lineW(k) * 0.5;
+    for (let k = Math.max(0, done - (P.ghosts ?? 2)); k < done; k++) {
+      const n = cellsAt(k), old = k < done - 1 ? 0.5 : 1, cell = side / n, R = cell * 0.5 - lineW(k) * 0.5;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const col = bandColor(k, ring(i, j, n)), px = bx + (i + 0.5) * cell, py = by + (j + 0.5) * cell;
         x.beginPath(); x.arc(px, py, R, 0, Math.PI * 2);
-        x.fillStyle = rgba(col, pal.ghostFill ?? 0.1); x.fill();
-        x.lineWidth = Math.max(1, 2.2 * K * Math.pow(0.8, k)); x.strokeStyle = rgba(col, pal.ghostRing ?? 0.32); x.stroke();
+        x.fillStyle = rgba(col, (pal.ghostFill ?? 0.1) * old); x.fill();
+        x.lineWidth = Math.max(1, 2.2 * K * Math.pow(0.8, k)); x.strokeStyle = rgba(col, (pal.ghostRing ?? 0.32) * old); x.stroke();
       }
     }
     ghostCanvas = c; return c;
@@ -160,7 +160,8 @@ export function create({ preset, W, H, fps }) {
   function drawBalls(ctx, k, st, opt = {}) {
     // st = { u, v, r } of the one simulated ball; every box draws it mirrored
     const n = cellsAt(k), cell = side / n, sp = sprites(k);
-    const R = Math.max(0.6, st.r * cell - lineW(k) * 0.5) * (opt.scale ?? 1);
+    let R = Math.max(0.6, st.r * cell - lineW(k) * 0.5) * (opt.scale ?? 1);
+    const small = R < 5 * K && (opt.scale ?? 1) >= 1; if (small) R = Math.max(R, 2.7 * K); // tiny balls: a bright dot, so thousands of them still read as light
     if (R <= 0.3 || (opt.alpha != null && opt.alpha <= 0)) return;
     const sqA = opt.squash || 0, axis = opt.axis || 0, sideHit = opt.side || 0;
     for (let i = 0; i < n; i++) {
@@ -176,7 +177,7 @@ export function create({ preset, W, H, fps }) {
         const k2 = R / s.R, size = s.img.width * k2;
         ctx.setTransform(sx, 0, 0, sy, px, py);
         if (opt.alpha != null && opt.alpha < 1) ctx.globalAlpha = opt.alpha;
-        ctx.drawImage(s.img, -size / 2, -size / 2, size, size);
+        ctx.drawImage(small ? s.lite : s.img, -size / 2, -size / 2, size, size);
         if (opt.flash > 0) { ctx.globalAlpha = Math.min(1, opt.flash) * (opt.alpha ?? 1); ctx.drawImage(s.white, -size / 2, -size / 2, size, size); }
         ctx.globalAlpha = 1;
       }

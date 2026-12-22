@@ -5,9 +5,10 @@
 //   physics-reel new <file.json> [--from pendulum-weld]   copy a preset to make your own look (palette, hook, tune, sim)
 //   physics-reel plan <preset> [--seeds 1-20]             run the sim only: length, climax time, final count (fast)
 //   physics-reel still <preset> <t1,t2,..|auto> <out.png> [--scale 0.3] [--seed N]
-//   physics-reel check <preset> [--seed N]                text inside the Shorts safe zone, no overlaps, same run twice
+//   physics-reel check <preset> [out.mp4]                 one PASS or FAIL: text safe zone, same run twice, and with the export
+//                                                         size, fps, length, black or frozen frames, loudness, sources, contact sheet
 //   physics-reel export <preset> <out.mp4> [--workers 2] [--seed N]
-//                                                         1080x1920 30 fps H.264 + AAC at -14 LUFS, then verify
+//                                                         1080x1920 30 fps H.264 + AAC at -14 LUFS, then the check (--no-check skips it)
 //   physics-reel verify <file.mp4>                        size, fps, codecs, loudness of any finished file
 // <preset> is a name from presets/ (e.g. triangle-wheel) or a path to your own .json.
 import { spawnSync } from 'node:child_process';
@@ -36,7 +37,7 @@ switch (cmd) {
     line(!!pw && exists(pw.chromium.executablePath()), 'chromium for playwright', `cd "${SKILL}" && npx playwright install chromium`);
     for (const f of ['LilitaOne-Regular.ttf', 'Rubik-Variable.ttf']) line(exists(path.join(SKILL, 'engine', 'fonts', f)), `font ${f}`, 'restore engine/fonts from the repo');
     if (pw && exists(pw.chromium.executablePath())) {
-      const args = WIN ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=vulkan', '--enable-features=Vulkan', '--enable-gpu', '--ignore-gpu-blocklist'];
+      const args = WIN ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu'] : process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=vulkan', '--enable-features=Vulkan', '--enable-gpu', '--ignore-gpu-blocklist'];
       const b = await pw.chromium.launch({ args }); const p = await b.newPage();
       const r = await p.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return 'none'; const e = gl.getExtension('WEBGL_debug_renderer_info'); return String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); });
       await b.close();

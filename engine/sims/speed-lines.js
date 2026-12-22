@@ -64,6 +64,9 @@ export function create({ preset, W, H, fps }) {
   }
   const ballXY = () => { const [x, y, tx, ty] = at(bs); return [x - ty * d, y + tx * d]; };
 
+  // the finished track as one picture: every line in its colour (drawn once, then scaled with the camera)
+  let map = null; const mapPic = () => { if (map) return map; const s = (W * 1.9) / (bbox.x1 - bbox.x0), c = document.createElement('canvas'); c.width = Math.ceil((bbox.x1 - bbox.x0) * s); c.height = Math.ceil((bbox.y1 - bbox.y0) * s); const x = c.getContext('2d'), half = width / 2 - 4 * K; x.lineWidth = Math.max(0.6, pitch * 0.62 * s); for (const ln of lines) { x.strokeStyle = rgba(ln.c); x.beginPath(); x.moveTo((ln.x + ln.nx * half - bbox.x0) * s, (ln.y + ln.ny * half - bbox.y0) * s); x.lineTo((ln.x - ln.nx * half - bbox.x0) * s, (ln.y - ln.ny * half - bbox.y0) * s); x.stroke(); } return (map = c); };
+
   // camera state
   let camX = 0, camY = 0, zoom = P.zoom ?? 1;
   { const [x, y] = ballXY(); camX = x; camY = y; }
@@ -94,6 +97,8 @@ export function create({ preset, W, H, fps }) {
       // speed streaks in the background
       const sp = clamp((v / v0 - 1) / 18, 0, 1);
       if (sp > 0.02) { ctx.save(); ctx.strokeStyle = rgba(pal.streak || '#8fa0ff', 0.1 * sp); ctx.lineWidth = 2 * K; for (let i = 0; i < 40; i++) { const x = ((i * 0.6180339 + now * 0.07 * (1 + 6 * sp)) % 1) * W, y = ((i * 0.3819 * 7) % 1) * H, l = (60 + 260 * sp) * K; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - l * 0.3, y + l); ctx.stroke(); } ctx.restore(); }
+      // after the finish: the track in full colour, lit up from its start to its end
+      if (done && P.map !== false) { const p = ease.inOut(clamp((now - doneAt - 0.5) / (P.mapTime ?? 2.0))); if (p > 0) { const [mx0, my0] = S(bbox.x0, bbox.y0), [mx1, my1] = S(bbox.x1, bbox.y1), m = mapPic(), w = (mx1 - mx0) * p; ctx.drawImage(m, 0, 0, m.width * p, m.height, mx0, my0, w, my1 - my0); } }
       // walls
       const wallC = hex(pal.wall || '#c9d2ff');
       const drawWall = (off) => { ctx.beginPath(); let first = true; for (let i = 0; i < nP; i += 2) { if (i * ds > endS + 80 * K) break; const a = pts[i], b = pts[Math.min(nP - 1, i + 1)], tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1; const x = a[0] - (ty / tl) * off, y = a[1] + (tx / tl) * off; if (x < vx0 - width || x > vx1 + width || y < vy0 - width || y > vy1 + width) { first = true; continue; } const [X, Y] = S(x, y); if (first) { ctx.moveTo(X, Y); first = false; } else ctx.lineTo(X, Y); } ctx.stroke(); };

@@ -39,7 +39,13 @@ try {
   const seek = (target) => { if (!sim || target < simF) { sim = make(); sim.plannedClimax = climax; simF = 0; } while (simF < target) { sim.step(); simF++; } };
   const st = (fr) => ({ t: fr / fps, count: sim.count, countAt: sim.countAt, climax, duration: frames / fps, winner: sim.winner });
 
-  window.renderFrame = (fr) => {
+  // the loop: over the last `end.loop` seconds (0.6 unless the preset says otherwise; false = fade to black) the
+  // picture blends into the first frame, so the Short starts again without a jump
+  const LOOP = preset.end?.loop === false ? 0 : Math.max(0, Number(preset.end?.loop ?? 0.6)) || 0, loopN = Math.round(LOOP * fps);
+  const loopMix = (fr) => { const f0 = frames - loopN; if (loopN < 2 || frames < loopN * 3 || fr < f0) return 0; const k = Math.min(1, (fr - f0 + 1) / (loopN + 1)); return k * k * (3 - 2 * k); };
+  const sheet = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; return k; };
+  let first = null, firstWords = null, words = null;
+  const paint = (fr, text = true) => {
     seek(fr);
     if (ctx.reset) ctx.reset(); // same canvas state at the start of every frame, whatever was drawn before
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'none';
@@ -47,11 +53,28 @@ try {
     sim.draw(ctx, { t: fr / fps, frame: fr, W, H, climax });
     const bl = preset.bloom || {};
     if (bl.strength) bloom(ctx, c, bl.strength, bl.radius ?? 1);
-    overlay.draw(ctx, st(fr));
+    if (text) overlay.draw(ctx, st(fr));
+  };
+  // the words don't cross-dissolve (two titles on top of each other read as a smear): the old ones leave in the first
+  // half of the blend, the new ones arrive in the second
+  const lay = (pic, a) => { if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none'; ctx.shadowBlur = 0; ctx.globalAlpha = a; ctx.drawImage(pic, 0, 0); ctx.restore(); };
+  const ss = (k) => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
+  window.renderFrame = (fr) => {
+    const a = loopMix(fr);
+    if (!a) return paint(fr);
+    if (!first) { // the first frame, once: its picture and its words
+      paint(0, false); first = sheet(); first.getContext('2d', { alpha: false }).drawImage(c, 0, 0);
+      firstWords = sheet(); overlay.draw(firstWords.getContext('2d'), st(0));
+    }
+    paint(fr, false);
+    lay(first, a);
+    const k = (fr - (frames - loopN) + 1) / (loopN + 1), out = 1 - ss(k * 2);
+    if (out > 0) { words = words || sheet(); const g = words.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); overlay.draw(g, st(fr)); lay(words, out); }
+    lay(firstWords, ss(k * 2 - 1));
   };
   window.textBoxes = (fr) => { seek(fr); return overlay.boxes(st(fr)); };
   window.simState = (fr) => { seek(fr); return sim.checksum(); };
-  window.TIMELINE = { width: W, height: H, fps, frames, duration: frames / fps, climax, planMs: window.PLAN.planMs };
+  window.TIMELINE = { width: W, height: H, fps, frames, duration: frames / fps, climax, planMs: window.PLAN.planMs, loop: loopN / fps };
   window.READY = true;
 } catch (e) {
   window.LOAD_ERROR = String((e && e.stack) || e);
