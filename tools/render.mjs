@@ -58,7 +58,7 @@ const FORMAT = opt('format', (PRESET.formats || ['9:16'])[0]);
 
 async function start() {
   const { chromium } = require('playwright');
-  const srv = await serve({ '/engine/': path.join(SKILL, 'engine'), '/preset/': path.dirname(PRESET_FILE) });
+  const srv = await serve({ '/engine/': path.join(SKILL, 'engine'), '/tools/': path.join(SKILL, 'tools'), '/preset/': path.dirname(PRESET_FILE) });
   const browser = await chromium.launch({ args: flag('no-gpu') ? [] : GPU_ARGS });
   return { srv, browser, done: async () => { await browser.close(); await srv.close(); } };
 }

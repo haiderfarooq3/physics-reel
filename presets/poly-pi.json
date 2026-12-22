@@ -1,0 +1,275 @@
+{
+  "name": "poly-pi",
+  "kind": "poly-pi",
+  "about": "A ball bounces inside a triangle and every bounce adds a side. The number under it is the distance around the shape divided by the width of the dotted circle: it climbs from 2.598 to 3.141 at 96 sides, closing in on pi.",
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 60,
+  "tail": 5.2,
+  "background": {
+    "stops": [
+      "#070510",
+      "#0c0a1d",
+      "#06050e"
+    ],
+    "glow": "#2a1f5c",
+    "glowAt": [
+      0.5,
+      0.458
+    ],
+    "glowSize": 0.55,
+    "glowAlpha": 0.32,
+    "vignette": 0.5,
+    "dots": 70,
+    "dotAlpha": 0.1
+  },
+  "bloom": {
+    "strength": 0.55,
+    "radius": 1.1
+  },
+  "hook": {
+    "lines": [
+      "EVERY BOUNCE ADDS A SIDE",
+      "WATCH THE NUMBER"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      66,
+      104
+    ],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "AROUND ÷ ACROSS",
+    "decimals": 3,
+    "y": 0.766,
+    "size": 158,
+    "labelSize": 52,
+    "color": "#ffffff",
+    "labelColor": "#5cf2ff",
+    "glow": "#8b7bff",
+    "climaxColor": "#ffd23f",
+    "pop": 0.05
+  },
+  "end": {
+    "banner": [
+      "96 SIDES LATER",
+      "HELLO, PI!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      80,
+      140
+    ],
+    "delay": 0.3,
+    "fadeOut": 0.3
+  },
+  "palette": {
+    "sides": [
+      "#ff3d7f",
+      "#ff8a3d",
+      "#ffd23f",
+      "#5cff9d",
+      "#3dd6ff",
+      "#8b7bff",
+      "#ff5cf0"
+    ],
+    "ball": "#ffffff",
+    "ballStyle": "glossy",
+    "inside": "#0a0818",
+    "guide": "#ffffff",
+    "pi": "#ffd23f",
+    "piDepth": "#7a4a00"
+  },
+  "sim": {
+    "from": 3,
+    "to": 96,
+    "radius": 440,
+    "centerY": 0.458,
+    "ball": 17,
+    "line": 10,
+    "turn": -90,
+    "spin": 0.2,
+    "bpm": [
+      80,
+      300
+    ],
+    "first": 0.28,
+    "stride": 600,
+    "unit": 0.5,
+    "clear": 0.36,
+    "settle": 0.15,
+    "bulge": 0.06,
+    "hold": 2.9,
+    "unwind": 1.4,
+    "unwindPow": 2.4,
+    "piSize": 470,
+    "string": 3,
+    "stringAlpha": 0.4
+  },
+  "audio": {
+    "melody": {
+      "tune": "mountain-king",
+      "on": "bounce",
+      "instrument": "marimba",
+      "transpose": 12,
+      "gain": -4,
+      "max": 16,
+      "velFrom": "v",
+      "velRef": 2600,
+      "velMin": 0.55,
+      "order": [
+        [
+          1,
+          76
+        ],
+        [
+          40,
+          43
+        ],
+        [
+          40,
+          52
+        ]
+      ],
+      "harmonyFrom": 53
+    },
+    "sfx": [
+      {
+        "on": "beat",
+        "sound": "bass",
+        "scale": [
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          0,
+          7,
+          -5,
+          2,
+          -5,
+          2,
+          -5,
+          2,
+          -5,
+          2,
+          -5,
+          2,
+          -5,
+          2,
+          -5,
+          2,
+          -5,
+          2
+        ],
+        "walk": "count",
+        "octaves": 1,
+        "base": 47,
+        "gain": -9
+      },
+      {
+        "on": "beat",
+        "sound": "thud",
+        "pitch": 70,
+        "every": 2,
+        "gain": -16
+      },
+      {
+        "on": "bounce",
+        "sound": "tick",
+        "pitch": 2300,
+        "vary": 0.1,
+        "gain": -24,
+        "max": 16
+      },
+      {
+        "on": "unwind",
+        "sound": "glock",
+        "scale": [
+          43,
+          40,
+          38,
+          36,
+          33,
+          31,
+          28,
+          26,
+          24,
+          21,
+          19,
+          16,
+          14,
+          12,
+          9,
+          7,
+          4,
+          2,
+          0
+        ],
+        "walk": "count",
+        "octaves": 1,
+        "base": 59,
+        "gain": -12,
+        "max": 20
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          42,
+          54,
+          66
+        ],
+        "gain": -27,
+        "start": -1.2
+      },
+      {
+        "type": "whoosh",
+        "curve": "speed",
+        "ref": 3600,
+        "gain": -31,
+        "pow": 1.5
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.4,
+      "chord": "major",
+      "transpose": 0
+    },
+    "reverb": 0.22
+  }
+}

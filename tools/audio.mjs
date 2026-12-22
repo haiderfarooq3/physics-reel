@@ -2,7 +2,7 @@
 // Melodies come from tools/melodies.mjs (public-domain tunes written out by hand). Output: 48 kHz stereo float,
 // then render.mjs runs a two-pass ffmpeg loudnorm to -14 LUFS.
 import fs from 'node:fs';
-import { TUNES, parse, hz } from './melodies.mjs';
+import { TUNES, parse, hz, sequence } from './melodies.mjs';
 
 const TAU = Math.PI * 2, SR = 48000;
 const db = (x) => Math.pow(10, x / 20);
@@ -61,7 +61,7 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
   const M = A.melody;
   if (M) {
     const tune = TUNES[M.tune]; if (!tune) throw new Error(`unknown tune ${M.tune} (see tools/melodies.mjs)`);
-    const notes = parse(tune.notes).filter((n) => n.midi != null), tr = M.transpose ?? 0, inst = M.instrument || 'bell';
+    const notes = sequence(M), tr = M.transpose ?? 0, inst = M.instrument || 'bell';
     if (M.on) {
       // one note per event: the run plays the tune at its own rhythm
       let k = 0;
@@ -69,7 +69,7 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
       for (const e of list) {
         const n = notes[k % notes.length], pass = Math.floor(k / notes.length), vel = M.velFrom ? clamp((e[M.velFrom] || 0) / (M.velRef || 1), M.velMin ?? 0.45, 1) : 0.85;
         play(e.t, inst, hz(n.midi + tr), vel, M.gain ?? -4, panOf(e) * 0.5);
-        if (pass >= 1 && M.harmony !== false) { play(e.t, inst, hz(n.midi + tr - 12), vel * 0.6, (M.gain ?? -4) - 5, -panOf(e) * 0.5); }
+        if ((pass >= 1 || (M.harmonyFrom && k + 1 >= M.harmonyFrom)) && M.harmony !== false) { play(e.t, inst, hz(n.midi + tr - 12), vel * 0.6, (M.gain ?? -4) - 5, -panOf(e) * 0.5); }
         k++;
       }
     } else {
@@ -153,8 +153,8 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
       mix.L[i] += o; mix.R[i] += o; mix.wL[i] += o * 0.5; mix.wR[i] += o * 0.5;
     }
     play(tc, 'thud', 48, 1, (C.gain ?? -4) + 2, 0, 0.5);
-    const tune = TUNES[A.melody?.tune] || { root: 48, key: 'C' }, minor = /m$/.test(tune.key || '');
-    const root = (tune.root ?? 48) + 24 + (A.melody?.transpose ?? 0);
+    const tune = TUNES[A.melody?.tune] || { root: 48, key: 'C' }, minor = C.chord ? C.chord === 'minor' : /m$/.test(tune.key || '');
+    const root = (tune.root ?? 48) + 24 + (C.transpose ?? A.melody?.transpose ?? 0);
     [0, minor ? 3 : 4, 7, 12, minor ? 15 : 16, 19, 24].forEach((iv, j) => play(tc + 0.03 + j * 0.065, C.instrument || 'bell', hz(root + iv), 0.75, (C.gain ?? -4) - 2, (j % 2 ? 0.35 : -0.35), 0.45));
   }
 

@@ -84,4 +84,11 @@ export function parse(str) {
   }
   return out;
 }
+// The notes a run plays, one per event. order: [[1, 52], [40, 52]] plays those notes of the tune in that order (counted
+// from 1), so a run with a known number of hits can end on the home note. A rest is added to the note before it.
+export function sequence(M) {
+  const tune = TUNES[M && M.tune]; if (!tune) return [];
+  const all = []; for (const n of parse(tune.notes)) { if (n.midi != null) all.push({ midi: n.midi, beats: n.beats }); else if (all.length) all[all.length - 1].beats += n.beats; }
+  return M.order ? M.order.flatMap(([a, b]) => all.slice(a - 1, b)) : all;
+}
 export const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);

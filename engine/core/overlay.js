@@ -28,7 +28,7 @@ export function makeOverlay(preset, W, H) {
 
   const cSize = (ctr.size ?? 150) * K, cY = H * (L.counterY ?? ctr.y ?? 0.765), labelSize = (ctr.labelSize ?? 46) * K;
   function counterLayout(value) {
-    const txt = ctr.format === 'percent' ? `${Math.round(value)}%` : Math.round(value).toLocaleString('en-US');
+    const txt = ctr.format === 'percent' ? `${Math.round(value)}%` : ctr.decimals ? value.toFixed(ctr.decimals) : Math.round(value).toLocaleString('en-US');
     meas.font = `800 ${cSize}px Rubik`;
     const cell = meas.measureText('0').width * 1.02, comma = meas.measureText(',').width, pct = meas.measureText('%').width;
     const ws = [...txt].map((ch) => (ch >= '0' && ch <= '9' ? cell : ch === ',' ? comma : ch === '%' ? pct : meas.measureText(ch).width));
