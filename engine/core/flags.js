@@ -2,7 +2,7 @@
 // [-1, 1] x [-1, 1] (y down), squeezed from its real ratio the way flag balls usually are, then clipped to the
 // ball. Designs are simplified: countries that have a civil flag without the coat of arms use it (Spain, Peru,
 // Bolivia), and emblems are reduced to simple shapes (Brazil's globe, the suns of Argentina and Uruguay,
-// Paraguay's seal). Canada's maple leaf and Australia's Union Jack and stars follow the official constructions.
+// Paraguay's seal, Mexico's coat of arms). Canada's maple leaf and Australia's Union Jack and stars follow the official constructions.
 // National flags are public domain; no image files are used.
 
 const H3 = (ctx, a, b, c) => { ctx.fillStyle = a; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = b; ctx.fillRect(-1, -1 / 3, 2, 4 / 3); ctx.fillStyle = c; ctx.fillRect(-1, 1 / 3, 2, 2 / 3); };
@@ -153,6 +153,28 @@ export const FLAGS = {
   ITA: { name: 'Italy', draw(ctx) { V3(ctx, '#009246', '#f1f2f1', '#ce2b37'); } },
   // Japan: the red disc is 3/5 of the height across, in the centre (an emblem, so it stays round)
   JPN: { name: 'Japan', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); disc(ctx, 0, 0, 0.6, '#bc002d'); } },
+  MEX: {
+    name: 'Mexico',
+    draw(ctx) {
+      V3(ctx, '#006847', '#ffffff', '#ce1126');
+      // the coat of arms reduced to simple shapes (so it never reads as Italy's plain white band): the oak and
+      // laurel wreath, the lake and rock, the cactus, and the brown eagle on it with its wings up and the snake
+      const oval = (x, y, rx, ry, rot, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); ctx.fill(); };
+      ctx.save(); ctx.lineCap = 'round';
+      ctx.strokeStyle = '#2e7d32'; ctx.lineWidth = 0.045;
+      ctx.beginPath(); ctx.arc(0, -0.03, 0.27, Math.PI * 0.1, Math.PI * 0.46); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -0.03, 0.27, Math.PI * 0.54, Math.PI * 0.9); ctx.stroke();
+      oval(0, 0.215, 0.11, 0.032, 0, '#4f86b8');
+      oval(0, 0.135, 0.058, 0.075, 0, '#4c8c2b'); oval(-0.075, 0.085, 0.042, 0.056, -0.55, '#4c8c2b'); oval(0.078, 0.09, 0.042, 0.056, 0.55, '#4c8c2b');
+      ctx.fillStyle = '#5e3714'; ctx.beginPath(); ctx.moveTo(-0.01, -0.09); ctx.lineTo(0.05, -0.27); ctx.lineTo(0.2, -0.22); ctx.lineTo(0.17, -0.07); ctx.lineTo(0.08, 0.0); ctx.closePath(); ctx.fill();
+      oval(0.015, -0.04, 0.078, 0.112, -0.35, '#7b4a1e');
+      ctx.fillStyle = '#7b4a1e'; ctx.beginPath(); ctx.moveTo(0.05, 0.03); ctx.lineTo(0.12, 0.08); ctx.lineTo(0.06, 0.09); ctx.closePath(); ctx.fill();
+      disc(ctx, -0.07, -0.14, 0.045, '#7b4a1e');
+      ctx.fillStyle = '#e0a526'; ctx.beginPath(); ctx.moveTo(-0.105, -0.155); ctx.lineTo(-0.15, -0.13); ctx.lineTo(-0.105, -0.12); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#3f8a2a'; ctx.lineWidth = 0.02; ctx.beginPath(); ctx.moveTo(-0.14, -0.125); ctx.bezierCurveTo(-0.2, -0.06, -0.08, -0.04, -0.13, 0.03); ctx.stroke();
+      ctx.restore();
+    },
+  },
   NGA: { name: 'Nigeria', draw(ctx) { V3(ctx, '#008751', '#ffffff', '#008751'); } },
   NOR: {
     name: 'Norway',
