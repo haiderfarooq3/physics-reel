@@ -188,6 +188,11 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
     const x = Math.max(Math.abs(L[i]), Math.abs(R[i])) / peak0; envv = x > envv ? atk * envv + (1 - atk) * x : rel * envv + (1 - rel) * x;
     const gr = envv > thr ? Math.pow(thr / envv, 1 - 1 / ratio) : 1; L[i] *= gr; R[i] *= gr;
   }
+  if (A.limit > 0) { // optional: the highest peaks give way by up to this many dB (3 ms ahead, 80 ms back), so that a loud payoff stays louder than the rest instead of being evened out by the loudness pass
+    let top = 1e-9; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(L[i]), Math.abs(R[i])); top *= db(-A.limit);
+    const g = new Float32Array(n), up = 1 / (0.003 * SR), back = 1 - Math.exp(-1 / (0.08 * SR)); for (let i = n - 1, a = 1; i >= 0; i--) { a = Math.min(1, a + up, top / Math.max(1e-9, Math.abs(L[i]), Math.abs(R[i]))); g[i] = a; }
+    for (let i = 0, a = 1; i < n; i++) { a = Math.min(g[i], a + (1 - a) * back); L[i] *= a; R[i] *= a; }
+  }
   const fo = preset.end?.loop === false ? preset.end?.fadeOut ?? 0.7 : Math.min(preset.end?.fadeOut ?? 0.5, 0.5);
   for (let i = Math.max(0, Math.floor((duration - fo - 0.1) * SR)); i < n; i++) { const k = clamp((duration - i / SR) / (fo + 0.1), 0, 1); L[i] *= k; R[i] *= k; }
   let peak = 1e-9; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));

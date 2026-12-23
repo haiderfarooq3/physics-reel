@@ -28,24 +28,25 @@
   },
   "audio": {
     "sfx": [
-      { "on": "tune", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -9, "send": 0.55 },
-      { "on": "chord", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -15, "send": 0.5 },
-      { "on": "low", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -10, "send": 0.4 },
-      { "on": "tick", "sound": "tick", "pitch": 2300, "vary": 0.35, "velFrom": "v", "velRef": 1, "velMin": 0.04, "gain": -13, "send": 0.16 },
-      { "on": "drop", "sound": "tap", "pitch": 900, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -12, "send": 0.4 },
-      { "on": "stroke", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -10, "send": 0.6 },
-      { "on": "boom", "sound": "thud", "pitch": 66, "vary": 0.25, "velFrom": "v", "velRef": 1, "velMin": 0.2, "gain": -4, "send": 0.6 },
-      { "on": "crackle", "sound": "tick", "pitch": 4600, "vary": 0.6, "velFrom": "v", "velRef": 1, "velMin": 0.04, "gain": -10, "send": 0.5 },
-      { "on": "shut", "sound": "thud", "pitch": 92, "gain": -3, "send": 0.5 },
-      { "on": "open", "sound": "thud", "pitch": 74, "gain": -3, "send": 0.5 }
+      { "on": "tune", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -15, "send": 0.55 },
+      { "on": "chord", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -22, "send": 0.5 },
+      { "on": "low", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -16, "send": 0.4 },
+      { "on": "tick", "sound": "tick", "pitch": 2300, "vary": 0.35, "velFrom": "v", "velRef": 1, "velMin": 0.04, "gain": -19, "send": 0.16 },
+      { "on": "drop", "sound": "tap", "pitch": 900, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -17, "send": 0.4 },
+      { "on": "stroke", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -17, "send": 0.6 },
+      { "on": "boom", "sound": "thud", "pitch": 66, "vary": 0.25, "velFrom": "v", "velRef": 1, "velMin": 0.2, "gain": -14, "send": 0.6 },
+      { "on": "crackle", "sound": "tick", "pitch": 4600, "vary": 0.6, "velFrom": "v", "velRef": 1, "velMin": 0.04, "gain": -9, "send": 0.5 },
+      { "on": "shut", "sound": "thud", "pitch": 92, "gain": -9, "send": 0.5 },
+      { "on": "open", "sound": "thud", "pitch": 74, "gain": -8, "send": 0.5 }
     ],
     "beds": [
-      { "type": "pad", "notes": [53, 57, 60], "gain": -20, "in": 1.5, "out": 1.2, "cut": 0.04 },
-      { "type": "whoosh", "curve": "leave", "ref": 1.4, "gain": -12, "pow": 1.4 },
-      { "type": "whoosh", "curve": "zoom", "ref": 1.2, "gain": -20, "pow": 1.4 },
-      { "type": "whoosh", "curve": "drain", "ref": 1.5, "gain": -9, "pow": 1.2 }
+      { "type": "pad", "notes": [53, 57, 60], "gain": -25, "in": 1.5, "out": 1.2, "cut": 0.04 },
+      { "type": "whoosh", "curve": "leave", "ref": 1.4, "gain": -15, "pow": 1.4 },
+      { "type": "whoosh", "curve": "zoom", "ref": 1.2, "gain": -25, "pow": 1.4 },
+      { "type": "whoosh", "curve": "drain", "ref": 1.5, "gain": -13, "pow": 1.2 }
     ],
-    "climax": { "gain": 1, "rise": 0.6, "riseGain": -34, "chord": "major", "transpose": -7, "instrument": "bell" },
+    "climax": { "gain": -4, "rise": 0.6, "riseGain": -34, "chord": "major", "transpose": -7, "instrument": "bell" },
+    "limit": 7,
     "reverb": 0.3,
     "reverbSize": 0.87
   }
