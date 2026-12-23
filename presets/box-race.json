@@ -1,0 +1,182 @@
+{
+  "name": "box-race",
+  "kind": "box-race",
+  "about": "The same ball starts in four boxes, and every box has its own rule: the ball grows, one more ball joins, the walls close in, or the ball paints. The first full box wins.",
+  "seed": 125,
+  "fps": 30,
+  "maxDuration": 45,
+  "tail": 4.2,
+  "background": {
+    "stops": ["#080b1c", "#131a3a", "#080b1c"],
+    "glow": "#3b4fd0",
+    "glowAt": [0.5, 0.48],
+    "glowSize": 0.55,
+    "glowAlpha": 0.32,
+    "vignette": 0.5
+  },
+  "bloom": {
+    "strength": 0.16,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["SAME BALL, 4 RULES", "WHICH BOX FILLS FIRST?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [70, 100],
+    "y": 0.08
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": ["{note}", "{winner} WINS!"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [70, 124],
+    "loop": 0.5
+  },
+  "palette": {
+    "boxes": ["#ff4d6d", "#38a3ff", "#ffb627", "#2ee08a"],
+    "floor": "#070b18"
+  },
+  "sim": {
+    "rules": ["grow", "add", "shrink", "paint"],
+    "names": ["GROWS", "+1 BALL", "SHRINKS", "PAINTS"],
+    "letters": ["A", "B", "C", "D"],
+    "ball": 0.06,
+    "speed": 1.6,
+    "grow": 0.004,
+    "step": 0.014,
+    "brush": 0.058,
+    "blot": 0.075,
+    "angleMin": 27,
+    "angleMax": 40,
+    "box": 452,
+    "gap": 36,
+    "head": 80,
+    "rowGap": 28,
+    "top": 0.192,
+    "hold": 2.9,
+    "unwind": 0.8,
+    "aimFor": 22.5
+  },
+  "audio": {
+    "melody": {
+      "tune": "mountain-king",
+      "follow": "heat",
+      "followRef": 1,
+      "followPow": 1,
+      "minTempo": 1,
+      "maxTempo": 2.6,
+      "instrument": "pizz",
+      "transpose": 12,
+      "gain": -4,
+      "pulseGain": -9,
+      "stopBefore": 0.5,
+      "stopAtClimax": true
+    },
+    "sfx": [
+      {
+        "on": "grow",
+        "sound": "pop",
+        "pitch": 260,
+        "pitchFrom": "f",
+        "pitchRef": 260,
+        "pitchPow": 1,
+        "pitchMax": 5,
+        "velFrom": "v",
+        "velRef": 1,
+        "gain": -13,
+        "max": 40
+      },
+      {
+        "on": "add",
+        "sound": "pop",
+        "pitch": 500,
+        "pitchFrom": "f",
+        "pitchRef": 500,
+        "pitchPow": 1,
+        "pitchMax": 5,
+        "gain": -20,
+        "max": 14
+      },
+      {
+        "on": "shrink",
+        "sound": "thud",
+        "pitch": 150,
+        "pitchFrom": "f",
+        "pitchRef": 150,
+        "pitchPow": 1,
+        "pitchMax": 3,
+        "gain": -17,
+        "max": 16
+      },
+      {
+        "on": "paint",
+        "sound": "marimba",
+        "pitch": 500,
+        "pitchFrom": "f",
+        "pitchRef": 500,
+        "pitchPow": 1,
+        "pitchMax": 3,
+        "gain": -18,
+        "max": 12
+      },
+      {
+        "on": "lead",
+        "sound": "glock",
+        "pitch": 1480,
+        "gain": -11
+      },
+      {
+        "on": "squeeze",
+        "sound": "splash",
+        "pitch": 380,
+        "gain": -7
+      },
+      {
+        "on": "squeeze",
+        "sound": "crunch",
+        "pitch": 150,
+        "gain": -9
+      },
+      {
+        "on": "ring",
+        "sound": "pop",
+        "scale": [0, 2, 4, 7, 9],
+        "walk": "count",
+        "base": 71,
+        "gain": -18
+      },
+      {
+        "on": "cheer",
+        "sound": "glock",
+        "pitch": 493.88,
+        "pitchFrom": "f",
+        "pitchRef": 493.88,
+        "pitchPow": 1,
+        "pitchMax": 5,
+        "gain": -10
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [35, 42, 47],
+        "gain": -28
+      },
+      {
+        "type": "whoosh",
+        "curve": "grow",
+        "ref": 1,
+        "gain": -27,
+        "pow": 2
+      }
+    ],
+    "climax": {
+      "gain": -3,
+      "rise": 1.6,
+      "chord": "major",
+      "instrument": "bell"
+    },
+    "reverb": 0.2
+  }
+}

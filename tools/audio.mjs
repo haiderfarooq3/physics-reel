@@ -16,6 +16,8 @@ const I = {
   glock(f, v) { const n = Math.floor(1.4 * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR, a = Math.min(1, t / 0.001); o[i] = v * a * (Math.sin(TAU * f * t) * Math.exp(-t / 0.45) + 0.25 * Math.sin(TAU * f * 2.76 * t) * Math.exp(-t / 0.12) + 0.12 * Math.sin(TAU * f * 5.4 * t) * Math.exp(-t / 0.04)); } return o; },
   marimba(f, v) { const n = Math.floor(1.0 * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR; o[i] = v * Math.min(1, t / 0.001) * (Math.sin(TAU * f * t) * Math.exp(-t / 0.32) + 0.35 * Math.sin(TAU * f * 3.93 * t) * Math.exp(-t / 0.05) + 0.1 * Math.sin(TAU * f * 9.2 * t) * Math.exp(-t / 0.012)); } return o; },
   pluck(f, v, rnd) { const n = Math.floor(1.5 * SR), o = new Float32Array(n), p = Math.max(2, Math.round(SR / f)), buf = new Float32Array(p); for (let i = 0; i < p; i++) buf[i] = rnd(); let k = 0; for (let i = 0; i < n; i++) { const a = buf[k], b = buf[(k + 1) % p]; buf[k] = 0.997 * 0.5 * (a + b); o[i] = a * v * 0.8; k = (k + 1) % p; } return o; },
+  // a plucked string with a soft start (pizzicato): the noise it starts from is smoothed all the way round, so fast loud runs don't click
+  pizz(f, v, rnd) { const n = Math.floor(0.8 * SR), o = new Float32Array(n), p = Math.max(2, Math.round(SR / f)), buf = new Float32Array(p); for (let i = 0; i < p; i++) buf[i] = rnd(); let lp = 0, mean = 0, top = 1e-6; for (let i = 0; i < 2 * p; i++) { lp += 0.3 * (buf[i % p] - lp); if (i >= p) o[i - p] = lp; } for (let i = 0; i < p; i++) mean += o[i] / p; for (let i = 0; i < p; i++) { buf[i] = o[i] - mean; top = Math.max(top, Math.abs(buf[i])); } let k = 0; for (let i = 0; i < n; i++) { const t = i / SR, a = buf[k] / top, b = buf[(k + 1) % p] / top; buf[k] = 0.996 * 0.5 * (a + b) * top; o[i] = v * 0.8 * a * Math.min(1, t / 0.0012) * Math.exp(-t / 0.45); k = (k + 1) % p; } return o; },
   // a xylophone bar: short and clear, for fast runs
   xylo(f, v) { const n = Math.floor(0.7 * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR; o[i] = v * Math.min(1, t / 0.0008) * (Math.sin(TAU * f * t) * Math.exp(-t / 0.17) + 0.42 * Math.sin(TAU * f * 3 * t) * Math.exp(-t / 0.055) + 0.14 * Math.sin(TAU * f * 6.1 * t) * Math.exp(-t / 0.014)); } return o; },
   // one tap, the same every time: 100 or more a second melt into a buzz whose pitch is the number of taps a second
@@ -82,7 +84,7 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
     } else {
       // continuous: tempo follows a curve (e.g. speed or ball count), loops the tune
       const all = parse(tune.notes), span = all.reduce((s, n) => s + n.beats, 0);
-      const curve = M.follow ? curves[M.follow] : null, start = M.start ?? 0, stop = Math.min(duration - (M.stopBefore ?? 0.8), M.stop ?? 1e9);
+      const curve = M.follow ? curves[M.follow] : null, start = M.start ?? 0, won = M.stopAtClimax ? evs.find((e) => e.type === 'climax') : null, stop = Math.min(duration - (M.stopBefore ?? 0.8), M.stop ?? 1e9, won ? won.t - 0.02 : 1e9);
       let beat = 0, prevBeat = 0; const dt = 1 / 200; let idx = 0, loop = 0;
       const pulse = tune.pulse || [tune.root - 12, tune.root - 5];
       for (let t = start; t < stop; t += dt) {
