@@ -2,7 +2,7 @@
 // [-1, 1] x [-1, 1] (y down), squeezed from its real ratio the way flag balls usually are, then clipped to the
 // ball. Designs are simplified: countries that have a civil flag without the coat of arms use it (Spain, Peru,
 // Bolivia), and emblems are reduced to simple shapes (Brazil's globe, the suns of Argentina and Uruguay,
-// Paraguay's seal, Mexico's coat of arms). Canada's maple leaf, Papua New Guinea's bird and Australia's Union Jack and stars follow the official constructions.
+// Paraguay's seal, the coats of arms of Mexico and Ecuador). Canada's maple leaf, Papua New Guinea's bird and Australia's Union Jack and stars follow the official constructions.
 // National flags are public domain; no image files are used.
 
 const H3 = (ctx, a, b, c) => { ctx.fillStyle = a; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = b; ctx.fillRect(-1, -1 / 3, 2, 4 / 3); ctx.fillStyle = c; ctx.fillRect(-1, 1 / 3, 2, 2 / 3); };
@@ -145,6 +145,40 @@ export const FLAGS = {
   COL: { name: 'Colombia', draw(ctx) { ctx.fillStyle = '#ce1126'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#003893'; ctx.fillRect(-1, -1, 2, 1.5); ctx.fillStyle = '#fcd116'; ctx.fillRect(-1, -1, 2, 1); } },
   ENG: { name: 'England', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ce1124'; ctx.fillRect(-0.2, -1, 0.4, 2); ctx.fillRect(-1, -0.2, 2, 0.4); } },
   ESP: { name: 'Spain', draw(ctx) { ctx.fillStyle = '#aa151b'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#f1bf00'; ctx.fillRect(-1, -0.5, 2, 1); } },
+  ECU: {
+    name: 'Ecuador',
+    // Colombia's bands with the coat of arms, reduced to simple shapes: the condor, the oval shield with the sun, the
+    // white Chimborazo, the land and the river, and the draped flags on both sides (drawn a little larger for the ball)
+    draw(ctx) {
+      ctx.fillStyle = '#ed1c24'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#034ea2'; ctx.fillRect(-1, -1, 2, 1.5); ctx.fillStyle = '#ffdd00'; ctx.fillRect(-1, -1, 2, 1);
+      ctx.save(); ctx.scale(1.25, 1.25); ctx.lineCap = 'butt';
+      const drape = (x, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(-x, -0.13); ctx.lineTo(-x, 0.12); ctx.quadraticCurveTo(-x, 0.36, 0, 0.36); ctx.quadraticCurveTo(x, 0.36, x, 0.12); ctx.lineTo(x, -0.13); ctx.stroke(); };
+      drape(0.262, 0.215, '#2b2118'); drape(0.318, 0.085, '#ffdd00'); drape(0.245, 0.065, '#034ea2'); drape(0.19, 0.06, '#ed1c24');
+      const wing = (s) => { ctx.beginPath(); ctx.moveTo(0, -0.24); ctx.lineTo(0, -0.37); ctx.quadraticCurveTo(s * 0.2, -0.5, s * 0.46, -0.36); ctx.quadraticCurveTo(s * 0.36, -0.36, s * 0.34, -0.3); ctx.quadraticCurveTo(s * 0.27, -0.31, s * 0.24, -0.25); ctx.quadraticCurveTo(s * 0.16, -0.28, s * 0.13, -0.22); ctx.closePath(); ctx.fill(); };
+      ctx.fillStyle = '#3f2b25'; wing(-1); wing(1); disc(ctx, 0, -0.39, 0.035, '#f4f1ea'); disc(ctx, 0.012, -0.425, 0.03, '#3f2b25');
+      ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0.05, 0.165, 0.24, 0, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = '#8fd0ea'; ctx.fillRect(-0.2, -0.25, 0.4, 0.6); disc(ctx, 0, -0.115, 0.045, '#ffd200');
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-0.19, 0.08); ctx.lineTo(-0.02, -0.07); ctx.lineTo(0.05, -0.03); ctx.lineTo(0.19, 0.08); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#58ab3a'; ctx.fillRect(-0.2, 0.06, 0.4, 0.13); ctx.fillStyle = '#1b75bc'; ctx.fillRect(-0.2, 0.15, 0.4, 0.2); ctx.restore();
+      ctx.strokeStyle = '#aab2b6'; ctx.lineWidth = 0.04; ctx.beginPath(); ctx.ellipse(0, 0.05, 0.165, 0.24, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#9a6a2c'; ctx.fillRect(-0.09, 0.33, 0.18, 0.075); ctx.restore();
+    },
+  },
+  ETH: {
+    name: 'Ethiopia',
+    // the disc is 2/3 of the height across; the star is five open rays round a pentagon, with a line between each pair
+    draw(ctx) {
+      H3(ctx, '#078930', '#fcdd09', '#da121a');
+      disc(ctx, 0, 0, 2 / 3, '#0f47af');
+      ctx.save(); ctx.scale(1 / 180, 1 / 180); ctx.fillStyle = '#fcdd09'; ctx.strokeStyle = '#fcdd09'; ctx.lineWidth = 4;
+      for (let k = 0; k < 5; k++) {
+        ctx.save(); ctx.rotate((k * 2 * Math.PI) / 5);
+        ctx.beginPath(); for (const [x, y] of [[0, -96], [-4.206, -83.056], [13.142, -29.666], [-9.987, -29.666], [-12.587, -21.666], [61.576, -21.666], [72.587, -29.666], [21.553, -29.666]]) ctx.lineTo(x, y); ctx.closePath(); ctx.fill();
+        ctx.rotate(Math.PI / 5); ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(0, -96); ctx.stroke(); ctx.restore();
+      }
+      ctx.restore();
+    },
+  },
   FIN: {
     name: 'Finland',
     // 18 x 11: white 5, blue 3, white 10 across; 4, 3, 4 down (squeezed like the other crosses)
