@@ -1,0 +1,82 @@
+{
+  "name": "same-grey",
+  "kind": "same-grey",
+  "about": "Is the cat changing color? A flat grey cat walks from a night street into bright sun and seems to turn from light to dark. A mouse pulls the street up like a roller blind and both cats are the same grey. Then a chess floor with a shadow: a tile that looks black and a tile that looks white are that same grey too, and the cat proves it by stretching from one to the other.",
+  "facts": true,
+  "seed": 3,
+  "fps": 30,
+  "maxDuration": 30,
+  "tail": 4.0,
+  "background": { "stops": ["#58bfe8", "#58bfe8"], "vignette": 0, "dots": 0 },
+  "bloom": { "strength": 0 },
+  "hook": {
+    "lines": ["IS THE CAT", "CHANGING COLOR?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [96, 176],
+    "y": 0.08,
+    "until": 2.7,
+    "back": 0.5
+  },
+  "counter": { "show": false },
+  "end": { "loop": 0, "fadeOut": 0.2 },
+  "palette": {
+    "grey": "#808080",
+    "plain": "#58bfe8",
+    "cat": "#ff9b3d",
+    "mouse": "#d9a06a",
+    "tileLight": "#fffdf6",
+    "tileDark": "#36373f"
+  },
+  "sim": {
+    "step": 0.25,
+    "cat": 1.08,
+    "texts": {
+      "again": ["LOOK AGAIN"],
+      "same": ["SAME GREY!"],
+      "now": ["AND NOW?"],
+      "tiles": ["THESE TWO TILES:", "SAME COLOR?"],
+      "end": ["SAME GREY", "EVERY TIME"]
+    }
+  },
+  "audio": {
+    "sfx": [
+      { "on": "note", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchPow": 1, "pitchMin": 1, "pitchMax": 9999, "velFrom": "v", "gain": -9, "send": 0.12 },
+      { "on": "note", "sound": "marimba", "pitch": 0.5, "pitchFrom": "f", "pitchPow": 1, "pitchMin": 1, "pitchMax": 9999, "velFrom": "v", "gain": -8, "send": 0.1 },
+      { "on": "pluck", "sound": "pizz", "pitch": 2, "pitchFrom": "f", "pitchPow": 1, "pitchMin": 1, "pitchMax": 9999, "velFrom": "v", "gain": -7, "send": 0.1 },
+      { "on": "step", "sound": "thud", "pitch": 170, "velFrom": "v", "gain": -13 },
+      { "on": "flip", "sound": "splash", "pitch": 900, "gain": -6 },
+      { "on": "cord", "sound": "pop", "pitch": 620, "pitchFrom": "p", "pitchPow": 1, "gain": -9 },
+      { "on": "click", "sound": "tick", "pitch": 1500, "gain": -1 },
+      { "on": "click", "sound": "pop", "pitch": 300, "gain": -5 },
+      { "on": "zip", "sound": "tick", "pitch": 800, "pitchFrom": "p", "pitchPow": 1, "velFrom": "v", "gain": -3 },
+      { "on": "flap", "sound": "crunch", "pitch": 240, "velFrom": "v", "gain": -8 },
+      { "on": "thump", "sound": "thud", "pitch": 95, "velFrom": "v", "gain": -1 },
+      { "on": "thump", "sound": "crunch", "pitch": 160, "velFrom": "v", "gain": -8 },
+      { "on": "same", "sound": "marimba", "pitch": 329.63, "velFrom": "v", "gain": -2, "send": 0.05 },
+      { "on": "same", "sound": "pop", "pitch": 330, "velFrom": "v", "gain": -3, "send": 0.03 },
+      { "on": "giggle", "sound": "chip", "pitch": 2100, "pitchFrom": "p", "pitchPow": 1, "gain": -7, "send": 0.05 },
+      { "on": "huh", "sound": "pop", "pitch": 520, "gain": -5 },
+      { "on": "bump", "sound": "thud", "pitch": 68, "gain": 2 },
+      { "on": "bump", "sound": "crunch", "pitch": 120, "gain": -5 },
+      { "on": "boing", "sound": "pop", "pitch": 300, "pitchFrom": "p", "pitchPow": 1, "velFrom": "v", "gain": -8 },
+      { "on": "stamp", "sound": "thud", "pitch": 150, "pitchFrom": "p", "pitchPow": 1, "gain": 1 },
+      { "on": "stamp", "sound": "marimba", "pitch": 493.88, "pitchFrom": "p", "pitchPow": 1, "gain": -5 },
+      { "on": "tock", "sound": "chip", "pitch": 740, "pitchFrom": "p", "pitchPow": 1, "gain": -4, "send": 0.05 },
+      { "on": "hop", "sound": "pop", "pitch": 560, "gain": -3 },
+      { "on": "stretch", "sound": "pop", "pitch": 360, "pitchFrom": "p", "pitchPow": 1, "velFrom": "v", "gain": -12 },
+      { "on": "blink", "sound": "chip", "pitch": 1975.5, "gain": -8, "send": 0.05 },
+      { "on": "pop", "sound": "pop", "pitch": 560, "pitchFrom": "p", "pitchPow": 1, "gain": -1 },
+      { "on": "fall", "sound": "glock", "pitch": 880, "pitchFrom": "p", "pitchPow": 1, "velFrom": "v", "gain": -10, "send": 0.1 },
+      { "on": "crash", "sound": "thud", "pitch": 62, "gain": 4 },
+      { "on": "crash", "sound": "crunch", "pitch": 150, "gain": -1 },
+      { "on": "crash", "sound": "chip", "pitch": 420, "gain": -7 },
+      { "on": "clack", "sound": "chip", "pitch": 620, "gain": -2 },
+      { "on": "clack", "sound": "thud", "pitch": 180, "gain": 0 }
+    ],
+    "beds": [{ "type": "whoosh", "curve": "air", "ref": 1, "gain": -14, "pow": 1 }],
+    "climax": { "gain": 5, "rise": 0.4, "riseGain": -26, "chord": "major", "transpose": 4 },
+    "reverb": 0.12,
+    "limit": 6.5,
+    "compRatio": 1.6
+  }
+}

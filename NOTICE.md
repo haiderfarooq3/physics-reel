@@ -36,6 +36,7 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - The Blue Danube, Johann Strauss II (1825-1899), 1867 (the notes are in `engine/sims/balloon-cat.js`)
 - Moonlight Sonata (Piano Sonata No. 14, first movement), Ludwig van Beethoven (1770-1827), 1801 (the notes are in `presets/fold-moon.json`)
 - The prelude from Carmen, Georges Bizet (1838-1875), 1875 (the notes are in `engine/sims/earth-hole.js`)
+- Dance of the Sugar Plum Fairy from The Nutcracker, Pyotr Ilyich Tchaikovsky (1840-1893), 1892 (the notes are in `engine/sims/same-grey.js`)
 - The falling scale from the Pas de deux in The Nutcracker, Pyotr Ilyich Tchaikovsky (1840-1893), 1892 (the notes are in `engine/sims/domino-chain.js`, the chords in `presets/domino-chain.json`)
 
 The looks (palettes, hook style, counter, banners, shapes) are original to this project. The genre of satisfying physics clips was the inspiration; no footage, images, logos or names from any channel are used.
