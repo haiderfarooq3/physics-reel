@@ -1,0 +1,75 @@
+{
+  "name": "planet-drop",
+  "kind": "planet-drop",
+  "about": "The same ball is let go from 100 metres on nine worlds and a hidden one at the same moment, in real time and with no air. Each landing time is worked out from that world's gravity.",
+  "seed": 7,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 7.7,
+  "background": {
+    "stops": ["#070b1e", "#121b3f", "#0a1029"],
+    "glow": "#3b55c8",
+    "glowAt": [0.46, 0.5],
+    "glowSize": 0.6,
+    "glowAlpha": 0.3,
+    "vignette": 0.45,
+    "dots": 190,
+    "dotAlpha": 0.5
+  },
+  "bloom": { "strength": 0.16, "radius": 1 },
+  "hook": {
+    "lines": ["SAME BALL, 100 METERS", "WHICH WORLD IS SLOWEST?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [62, 96],
+    "y": 0.0765
+  },
+  "counter": { "show": false },
+  "end": {
+    "banner": ["A COMET! THE BALL LANDS IN", "ABOUT {winner}"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [62, 104],
+    "delay": 1.85,
+    "loop": 0.45
+  },
+  "palette": { "ball": "#ff3f6c", "accent": "#ffd23f" },
+  "sim": {
+    "height": 100,
+    "bounce": 0.3,
+    "rows": [["VEN", "EAR", "JUP", "SAT", "NEP"], ["MER", "MAR", "MOO", "PLU", "COM"]],
+    "worlds": {
+      "MER": { "name": "MERCURY", "g": 3.7 },
+      "VEN": { "name": "VENUS", "g": 8.87 },
+      "EAR": { "name": "EARTH", "g": 9.8 },
+      "MOO": { "name": "MOON", "g": 1.62 },
+      "MAR": { "name": "MARS", "g": 3.71 },
+      "JUP": { "name": "JUPITER", "g": 23.12, "gas": true },
+      "SAT": { "name": "SATURN", "g": 8.96, "gas": true },
+      "NEP": { "name": "NEPTUNE", "g": 11, "gas": true },
+      "PLU": { "name": "PLUTO", "g": 0.62 },
+      "COM": { "name": "COMET 67P", "g": 0.0002, "hidden": true }
+    },
+    "calls": [[8.2, 11.4, "THIS ONE IS FALLING TOO"], [13.2, 16.2, "NO, REALLY"]]
+  },
+  "audio": {
+    "melody": { "tune": "twinkle", "instrument": "glock", "tempo": 1.604, "gain": -15.5, "pulseGain": -18, "stopAtClimax": true },
+    "sfx": [
+      { "on": "release", "sound": "chip", "pitch": 1300, "gain": -9 },
+      { "on": "land", "sound": "thud", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 900, "velFrom": "v", "velRef": 1, "velMin": 0.35, "gain": 0 },
+      { "on": "rock", "sound": "crunch", "pitch": 2, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 900, "velFrom": "v", "velRef": 1, "velMin": 0.3, "gain": -6 },
+      { "on": "cloud", "sound": "splash", "pitch": 620, "velFrom": "v", "velRef": 1, "velMin": 0.3, "gain": -3 },
+      { "on": "bounce", "sound": "thud", "pitch": 1.3, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 900, "velFrom": "v", "velRef": 0.4, "velMin": 0.15, "gain": -12 },
+      { "on": "tick", "sound": "tick", "pitch": 1700, "gain": -17 },
+      { "on": "tock", "sound": "tick", "pitch": 1150, "gain": -9 },
+      { "on": "slow", "sound": "glock", "scale": [0, 0, 7, 7, 9, 9, 7], "base": 72, "octaves": 1, "walk": "count", "gain": -7, "send": 0.4 },
+      { "on": "slide", "sound": "splash", "pitch": 900, "gain": -13 },
+      { "on": "rewind", "sound": "splash", "pitch": 1500, "gain": -9 },
+      { "on": "open", "sound": "pop", "pitch": 430, "gain": -4 }
+    ],
+    "beds": [
+      { "type": "pad", "notes": [48, 55, 60, 64], "gain": -21 },
+      { "type": "whoosh", "curve": "fall", "ref": 1, "gain": -30, "pow": 1.6 }
+    ],
+    "climax": { "gain": -4, "rise": 1.4, "chord": "major" },
+    "reverb": 0.3
+  }
+}
