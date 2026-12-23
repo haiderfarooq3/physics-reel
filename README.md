@@ -37,7 +37,7 @@ Every look is a JSON file in `presets/`: palette, hook text, counter, banner, tu
 
 ## What you get
 
-- 1080x1920 at 30 fps, H.264 (yuv420p) + AAC 48 kHz, normalised to -14 LUFS with a two-pass loudnorm. One `check` command on the finished file gives PASS or FAIL: size, frame rate, length, black or frozen frames, loudness, true peak, clicks, text inside the safe zone, sources for rankings, plus a contact sheet of stills
+- 1080x1920 at 30 fps, H.264 (yuv420p) + AAC 48 kHz, normalised to -14 LUFS with a two-pass loudnorm. One `check` command on the finished file gives PASS or FAIL: size, frame rate, length, black or frozen frames, loudness, true peak, clicks, text inside the safe zone, sources for rankings, no gambling, betting or crypto words in the preset or the post texts, plus a contact sheet of stills
 - A hook line at the top, a live counter with fixed-width digits (no jitter) and a payoff banner at the climax, all inside the Shorts safe zone
 - Deterministic runs: fixed timestep, seeded random streams, a `check` that re-runs the whole simulation in a fresh page and compares every event and three frames
 - Sound from the run: bells, glockenspiel, marimba, plucks, ticks, pops, thuds, chips, noise beds that follow the motion, a riser into the climax and a final chord, plus reverb, all synthesized in about 300 lines of JavaScript

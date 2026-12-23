@@ -35,7 +35,9 @@ export function checkCaptions(srtText, scriptLines, dur) {
 export function contactSheet(file, out, o = {}) {
   const n = o.frames, fps = o.fps, T = o.times?.length ? [0, ...o.times, (n - 1) / fps] : Array.from({ length: 24 }, (_, i) => (i * (n - 1)) / 23 / fps), F = [...new Set(T.map((t) => Math.max(0, Math.min(n - 1, Math.round(t * fps)))))].sort((a, b) => a - b), cols = o.cols ?? Math.min(8, Math.ceil(Math.sqrt(F.length * 1.9))), rows = Math.ceil(F.length / cols), w = o.width ?? 240;
   const font = ['../engine/fonts/Poppins-Bold.ttf', '../fonts/Poppins-Bold.ttf', '../engine/fonts/Inter-Bold.ttf'].map((f) => path.resolve(HERE, f)).find((f) => fs.existsSync(f)), label = font ? `,drawtext=fontfile=${path.basename(font)}:text='%{pts\\:hms}':x=6:y=h-24:fontsize=15:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=4` : '';
-  const r = spawnSync(FF, ['-y', '-v', 'error', '-i', path.resolve(file), '-vf', `select='${F.map((f) => `eq(n,${f})`).join('+')}',scale=${w}:-2${label},tile=${cols}x${rows}:padding=6:margin=6:color=white`, '-fps_mode', 'passthrough', '-frames:v', '1', '-q:v', '3', path.resolve(out)], { encoding: 'utf8', cwd: font ? path.dirname(font) : undefined });
+  const go = (label) => spawnSync(FF, ['-y', '-v', 'error', '-i', path.resolve(file), '-vf', `select='${F.map((f) => `eq(n,${f})`).join('+')}',scale=${w}:-2${label},tile=${cols}x${rows}:padding=6:margin=6:color=white`, '-fps_mode', 'passthrough', '-frames:v', '1', '-q:v', '3', path.resolve(out)], { encoding: 'utf8', cwd: font ? path.dirname(font) : undefined });
+  // some ffmpeg builds (Homebrew's) can't draw text: then the sheet comes without the times
+  let r = go(label); if (r.status !== 0 && label) r = go('');
   return r.status === 0 ? { ok: true, detail: out } : { ok: false, detail: (r.stderr || 'ffmpeg failed').trim().split('\n').pop() };
 }
 

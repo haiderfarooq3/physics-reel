@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { serve } from './server.mjs';
 import { renderAudio, writeWav } from './audio.mjs';
 import { qaVideo, printRows, findSources } from './qa.mjs';
+import { checkWords, strings, postTexts } from './words.mjs';
 
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(SKILL, 'package.json'));
@@ -150,11 +151,13 @@ if (cmd === 'plan') {
   if (PRESET.hook?.lines?.length) rows.push({ name: 'hook on frame 1', ok: start0, detail: start0 ? 'yes' : 'the hook is not on the first frame (hook.from?)' });
   rows.push({ name: 'fast start', ok: act != null && act <= 3, detail: act == null ? 'nothing ever happens' : `the first hit or merge comes at ${act.toFixed(2)} s${act <= 3 ? '' : ' (make it 3 s or sooner)'}` });
   rows.push({ name: 'payoff', ok: p.climax != null, detail: p.climax == null ? 'no climax: the run hit maxDuration' : `at ${p.climax.toFixed(1)} s` });
+  // words: nothing about gambling, betting or crypto and no game's name in the preset (tools/words.mjs)
+  rows.push({ name: 'words', ...checkWords(strings(PRESET), PRESET.allow) });
   // the finished file: size, fps, length, black and frozen frames, loudness, clicks, sources, a contact sheet next to it
   const file = pos[2] ? path.resolve(pos[2]) : null, needFacts = PRESET.facts ?? !!(PRESET.kind === 'merge-drop' && (PRESET.sim?.flags || PRESET.sim?.clubs));
   if (file) {
     const v = qaVideo(file, { w: W, h: H, fps: p.fps, minDur: 12, maxDur: 60, freeze: 3, startSilence: 0.3, facts: needFacts ? true : false, noFacts: 'no facts to check (a simulation)', sources: opt('sources') ? path.resolve(opt('sources')) : findSources(path.dirname(file), path.dirname(PRESET_FILE)), sheet: file.replace(/\.mp4$/i, '-sheet.jpg') });
-    rows.push(...v.rows); if (v.dur != null) { const same = Math.abs(v.dur - p.duration) < 0.25; rows.push({ name: 'right file', ok: same, detail: same ? 'its length matches this preset' : `the video is ${v.dur.toFixed(2)} s, this preset makes ${p.duration.toFixed(2)} s: export it again` }); }
+    rows.push(...v.rows); const posts = postTexts(path.dirname(file)); if (posts.length) rows.push({ name: 'post texts', ...checkWords(posts, PRESET.allow) }); if (v.dur != null) { const same = Math.abs(v.dur - p.duration) < 0.25; rows.push({ name: 'right file', ok: same, detail: same ? 'its length matches this preset' : `the video is ${v.dur.toFixed(2)} s, this preset makes ${p.duration.toFixed(2)} s: export it again` }); }
   }
   printRows(rows); const bad = rows.filter((q) => !q.ok).map((q) => q.name);
   console.log(bad.length ? `CHECK: FAIL (${bad.join(', ')})` : `CHECK: PASS${file ? '' : ' (the look only: add the exported .mp4 to check the file too)'}`);
