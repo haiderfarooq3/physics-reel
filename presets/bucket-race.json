@@ -1,0 +1,98 @@
+{
+  "name": "bucket-race",
+  "kind": "bucket-race",
+  "about": "Which bucket fills first? A tap runs into six numbered buckets that are joined by clear pipes. One pipe has a plug in it, one has to go uphill, one starts at the top of a standpipe. The water is worked out from the drawing, so the answer is whatever the layout says. A cat is asleep in the bucket most people pick, right under the spout of the winner.",
+  "seed": 5,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 6.8,
+  "background": {
+    "stops": ["#2f9dfb", "#d3f3ff", "#4db93f"],
+    "vignette": 0,
+    "dots": 0
+  },
+  "bloom": {
+    "strength": 0.12,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["WHICH BUCKET", "FILLS FIRST?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [78, 124],
+    "y": 0.08,
+    "until": 9.5
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": ["NUMBER {winner}", "FILLS FIRST!"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [84, 124],
+    "delay": 0.12,
+    "loop": 0.5
+  },
+  "palette": {
+    "buckets": ["#ff4d4d", "#ffc21f", "#38c961", "#ff74bd", "#8f5cf7", "#ff8b24"],
+    "cat": "#ff9d2f",
+    "fence": "#ffe2b4"
+  },
+  "sim": {
+    "tap": 1.2,
+    "tapOpen": 2.4,
+    "birdAt": 10,
+    "start": 0.25,
+    "mouths": [47, 47, 8, 34, 80, 20],
+    "plug": 1128,
+    "crest": 832,
+    "beats": 64,
+    "bpm": 226
+  },
+  "audio": {
+    "melody": {
+      "tune": "sailors-hornpipe",
+      "instrument": "marimba",
+      "follow": "tempo",
+      "followRef": 1,
+      "followPow": 1,
+      "minTempo": 0.5,
+      "maxTempo": 3,
+      "transpose": 12,
+      "gain": -13,
+      "pulseGain": -14,
+      "pulseTranspose": 12,
+      "stopAtClimax": true
+    },
+    "sfx": [
+      { "on": "glug", "sound": "pop", "pitch": 440, "pitchFrom": "f", "pitchRef": 440, "pitchPow": 1, "pitchMin": 0.2, "pitchMax": 6, "velFrom": "v", "velRef": 1, "gain": -6 },
+      { "on": "front", "sound": "splash", "pitch": 900, "gain": 0 },
+      { "on": "plop", "sound": "splash", "pitch": 560, "gain": 1 },
+      { "on": "plop", "sound": "pop", "pitch": 210, "gain": 2 },
+      { "on": "block", "sound": "thud", "pitch": 105, "gain": 1 },
+      { "on": "block", "sound": "chip", "pitch": 233, "gain": -3 },
+      { "on": "stop", "sound": "pop", "pitch": 280, "gain": 4 },
+      { "on": "flap", "sound": "tick", "pitch": 520, "gain": -11 },
+      { "on": "squeak", "sound": "chip", "pitch": 1240, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -11 },
+      { "on": "chirp", "sound": "glock", "pitch": 2350, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -15 },
+      { "on": "peek", "sound": "pop", "pitch": 700, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -2 },
+      { "on": "wet", "sound": "splash", "pitch": 700, "gain": 6 },
+      { "on": "boing", "sound": "thud", "pitch": 150, "gain": 1 },
+      { "on": "slide", "sound": "pop", "pitch": 900, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.2, "velFrom": "v", "velRef": 1, "gain": -5 },
+      { "on": "splash", "sound": "splash", "pitch": 480, "gain": 5 },
+      { "on": "splash", "sound": "thud", "pitch": 72, "gain": 0 },
+      { "on": "shake", "sound": "crunch", "pitch": 190, "velFrom": "v", "velRef": 1, "gain": -9 },
+      { "on": "shake", "sound": "splash", "pitch": 1500, "velFrom": "v", "velRef": 1, "gain": -7 },
+      { "on": "drip", "sound": "pop", "pitch": 980, "gain": 0 },
+      { "on": "gurgle", "sound": "pop", "pitch": 230, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -7 },
+      { "on": "note", "sound": "marimba", "pitch": 880, "pitchFrom": "f", "pitchRef": 440, "pitchPow": 1, "pitchMin": 0.2, "pitchMax": 6, "gain": -13 }
+    ],
+    "beds": [
+      { "type": "water", "curve": "tap", "ref": 1, "gain": -14, "pow": 0.6 },
+      { "type": "water", "curve": "run", "ref": 1, "gain": -18, "pow": 0.8 },
+      { "type": "whoosh", "curve": "drain", "ref": 1.6, "gain": -17, "pow": 1 }
+    ],
+    "climax": { "gain": -8, "rise": 1.1, "riseGain": -22, "chord": "major", "transpose": 0 },
+    "reverb": 0.18,
+    "limit": 5
+  }
+}
