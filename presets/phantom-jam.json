@@ -1,0 +1,97 @@
+{
+  "name": "phantom-jam",
+  "kind": "phantom-jam",
+  "about": "22 cars on a round road, no accident and no red light. One car brakes for a second, the dip grows into a jam and the jam rolls backwards around the ring. Then one car holds the average speed and leaves a gap, and the jam runs dry. Every car that crosses the line plays the next note, so the tune gets stuck when the traffic does.",
+  "facts": true,
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 9,
+  "background": {
+    "stops": ["#070a14", "#121a30", "#070a14"],
+    "glow": "#3a63c8",
+    "glowAt": [0.5, 0.486],
+    "glowSize": 0.5,
+    "glowAlpha": 0.22,
+    "vignette": 0.5
+  },
+  "bloom": {
+    "strength": 0.2,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["22 CARS, NO ACCIDENT", "WHY DO THEY STOP?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [70, 110],
+    "y": 0.078,
+    "until": 6.2,
+    "back": 0.32
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": [],
+    "delay": 0.12,
+    "loop": 0,
+    "fadeOut": 0.12
+  },
+  "palette": {
+    "speed": ["#ff1f38", "#ff7a1f", "#b4e234", "#25dd7c", "#2db4ff"],
+    "gold": "#ffcb2b",
+    "jam": "#ff3b4e",
+    "free": "#3be98c",
+    "asphalt": "#1a1926",
+    "note": "#a9a3c9"
+  },
+  "sim": {
+    "cars": 22,
+    "ring": 230,
+    "carLength": 4.5,
+    "driver": { "v0": 40, "T": 0.8, "a": 1.3, "b": 4, "s0": 1.5 },
+    "tap": { "at": 6, "car": 0, "for": 1, "brake": 4 },
+    "gold": { "at": 126, "avg": 60, "hold": 6, "ramp": 42 },
+    "speed": 7.8,
+    "length": 300,
+    "tapFrom": -58,
+    "line": -90,
+    "words": {
+      "tap": ["1 CAR", "BRAKES FOR", "1 SECOND"],
+      "grow": { "lines": ["1 SHORT BRAKE", "BECAME A JAM"], "colors": ["#ffffff", "#ff5a68"], "sizes": [70, 110] },
+      "back": { "lines": ["THE CARS GO FORWARD", "THE JAM GOES BACKWARD"], "colors": ["#3be98c", "#ff5a68"], "sizes": [70, 92] },
+      "real": { "lines": ["22 REAL CARS DID THIS TOO", "IN A STUDY FROM 2008"], "colors": ["#ffffff", "#ffd23f"], "sizes": [70, 92] },
+      "gold": { "lines": ["NOW 1 CAR STAYS CALM", "AND LEAVES A GAP"], "colors": ["#ffffff", "#ffcb2b"], "sizes": [70, 110] },
+      "gone": { "lines": ["THE JAM IS GONE", "1 CALM CAR WAS ENOUGH"], "colors": ["#ffcb2b", "#ffffff"], "sizes": [108, 66], "flash": true },
+      "faster": { "lines": ["EVERYONE IS FASTER", "IN THE JAM IT WAS {slow} KM/H"], "colors": ["#3be98c", "#ffffff"], "sizes": [104, 62] },
+      "speed": "KM/H ON AVERAGE",
+      "under": "SIMULATION, {speed} TIMES AS FAST"
+    }
+  },
+  "audio": {
+    "melody": {
+      "tune": "prelude-in-c",
+      "on": "pass",
+      "instrument": "marimba",
+      "transpose": 0,
+      "gain": -4,
+      "harmony": false
+    },
+    "sfx": [
+      { "on": "tap", "sound": "pop", "pitch": 300, "gain": -9 },
+      { "on": "stop", "sound": "tick", "pitch": 760, "gain": -9, "vary": 0.06 },
+      { "on": "gold", "sound": "bell", "pitch": 783.99, "gain": -13, "send": 0.4 }
+    ],
+    "beds": [
+      { "type": "pad", "notes": [48, 55, 60, 67], "gain": -8, "cut": 0.08, "curve": "speed", "ref": 1, "pow": 0.773, "in": 0.4, "out": 0.4 }
+    ],
+    "climax": {
+      "gain": -7,
+      "rise": 1,
+      "riseGain": -26,
+      "chord": "major",
+      "instrument": "bell",
+      "transpose": -12
+    },
+    "reverb": 0.24
+  }
+}

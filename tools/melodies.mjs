@@ -73,6 +73,20 @@ export const TUNES = {
     notes: `F#5/2 E5/2 D5/2 C#5/2 | B4/2 A4/2 B4/2 C#5/2 | D5/2 C#5/2 B4/2 A4/2 | G4/2 F#4/2 G4/2 E4/2`,
     bass: `D3/2 A2/2 B2/2 F#2/2 | G2/2 D2/2 G2/2 A2/2`,
   },
+  'prelude-in-c': {
+    title: 'Prelude in C major, BWV 846 (bars 1 to 19, each figure once)', by: 'Johann Sebastian Bach (1685-1750), The Well-Tempered Clavier, 1722', bpm: 66, key: 'C', root: 48,
+    // all notes are equally long, 8 per chord: good for a run whose hits come evenly and get out of step
+    notes: `C4/0.25 E4/0.25 G4/0.25 C5/0.25 E5/0.25 G4/0.25 C5/0.25 E5/0.25 | C4/0.25 D4/0.25 A4/0.25 D5/0.25 F5/0.25 A4/0.25 D5/0.25 F5/0.25 |
+            B3/0.25 D4/0.25 G4/0.25 D5/0.25 F5/0.25 G4/0.25 D5/0.25 F5/0.25 | C4/0.25 E4/0.25 G4/0.25 C5/0.25 E5/0.25 G4/0.25 C5/0.25 E5/0.25 |
+            C4/0.25 E4/0.25 A4/0.25 E5/0.25 A5/0.25 A4/0.25 E5/0.25 A5/0.25 | C4/0.25 D4/0.25 F#4/0.25 A4/0.25 D5/0.25 F#4/0.25 A4/0.25 D5/0.25 |
+            B3/0.25 D4/0.25 G4/0.25 D5/0.25 G5/0.25 G4/0.25 D5/0.25 G5/0.25 | B3/0.25 C4/0.25 E4/0.25 G4/0.25 C5/0.25 E4/0.25 G4/0.25 C5/0.25 |
+            A3/0.25 C4/0.25 E4/0.25 G4/0.25 C5/0.25 E4/0.25 G4/0.25 C5/0.25 | D3/0.25 A3/0.25 D4/0.25 F#4/0.25 C5/0.25 D4/0.25 F#4/0.25 C5/0.25 |
+            G3/0.25 B3/0.25 D4/0.25 G4/0.25 B4/0.25 D4/0.25 G4/0.25 B4/0.25 | G3/0.25 Bb3/0.25 E4/0.25 G4/0.25 C#5/0.25 E4/0.25 G4/0.25 C#5/0.25 |
+            F3/0.25 A3/0.25 D4/0.25 A4/0.25 D5/0.25 D4/0.25 A4/0.25 D5/0.25 | F3/0.25 Ab3/0.25 D4/0.25 F4/0.25 B4/0.25 D4/0.25 F4/0.25 B4/0.25 |
+            E3/0.25 G3/0.25 C4/0.25 G4/0.25 C5/0.25 C4/0.25 G4/0.25 C5/0.25 | E3/0.25 F3/0.25 A3/0.25 C4/0.25 F4/0.25 A3/0.25 C4/0.25 F4/0.25 |
+            D3/0.25 F3/0.25 A3/0.25 C4/0.25 F4/0.25 A3/0.25 C4/0.25 F4/0.25 | G2/0.25 D3/0.25 G3/0.25 B3/0.25 F4/0.25 G3/0.25 B3/0.25 F4/0.25 |
+            C3/0.25 E3/0.25 G3/0.25 C4/0.25 E4/0.25 G3/0.25 C4/0.25 E4/0.25`,
+  },
   'bumblebee': {
     title: 'Flight of the Bumblebee (opening)', by: 'Nikolai Rimsky-Korsakov (1844-1908), The Tale of Tsar Saltan, 1900', bpm: 144, key: 'Am', root: 45,
     // bars 1 to 22 of the piano reduction printed in 1900, then the main part once more an octave higher, the way it comes back later in the piece

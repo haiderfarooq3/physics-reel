@@ -128,11 +128,11 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
     const t0 = B.start ?? 0, t1 = Math.min(duration, B.stop ?? duration), i0 = Math.floor(t0 * SR), i1 = Math.floor(t1 * SR), g = db(B.gain ?? -24);
     if (B.type === 'pad') {
       const oscs = (B.notes || [48, 55]).flatMap((m) => [0.997, 1.003].map((d) => ({ f: hz(m) * d, ph: rnd() * 0.5 + 0.5 })));
-      let lp = 0;
+      const bend = B.curve ? curves[B.curve] : null; let lp = 0; // with a curve the chord slides like an engine: pitch x (value / ref) ^ pow
       for (let i = i0; i < i1; i++) {
-        const t = i / SR; let s = 0; for (const o of oscs) { o.ph = (o.ph + o.f / SR) % 1; s += 2 * o.ph - 1; }
-        lp += 0.035 * (s / oscs.length - lp);
-        const a = Math.min(1, (t - t0) / 2.5) * Math.min(1, (t1 - t) / 1.5) * (0.8 + 0.2 * Math.sin(TAU * 0.15 * t));
+        const t = i / SR, q = bend ? Math.pow(Math.max(0.05, curveAt(bend, t, fps) / (B.ref || 1)), B.pow ?? 1) : 1; let s = 0; for (const o of oscs) { o.ph = (o.ph + (o.f * q) / SR) % 1; s += 2 * o.ph - 1; }
+        lp += (B.cut ?? 0.035) * (s / oscs.length - lp); // cut: 0.035 is dark, 0.1 bright enough for a phone
+        const a = Math.min(1, (t - t0) / (B.in ?? 2.5)) * Math.min(1, (t1 - t) / (B.out ?? 1.5)) * (0.8 + 0.2 * Math.sin(TAU * 0.15 * t));
         const x = lp * a * g; mix.L[i] += x; mix.R[i] += x; mix.wL[i] += x * 0.6; mix.wR[i] += x * 0.6;
       }
     } else {

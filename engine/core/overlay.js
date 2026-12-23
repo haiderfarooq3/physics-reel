@@ -50,8 +50,11 @@ export function makeOverlay(preset, W, H) {
 
   function state(st) {
     const tc = st.climax;
-    const bannerT = tc == null ? -1 : st.t - (tc + (end.delay ?? 0.15));
-    return { bannerT, hookA: tc == null || st.t < tc ? 1 : clamp(1 - (st.t - tc) / Math.max(0.1, end.delay ?? 0.15)) }; // gone before the banner arrives
+    const bannerT = tc == null || !end.banner?.length ? -1 : st.t - (tc + (end.delay ?? 0.15));
+    let hookA = tc == null || st.t < tc ? 1 : clamp(1 - (st.t - tc) / Math.max(0.1, end.delay ?? 0.15)); // gone before the banner arrives
+    if (hook.until != null) hookA *= clamp(1 - (st.t - hook.until) / 0.2); // it leaves early: the sim tells its story in the same place
+    if (hook.back && st.duration) hookA = Math.max(hookA, clamp((st.t - (st.duration - hook.back)) / (hook.back * 0.7))); // and it is back for the last moment, when the picture loops by itself
+    return { bannerT, hookA };
   }
 
   return {
