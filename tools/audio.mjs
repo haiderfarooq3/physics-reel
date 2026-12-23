@@ -67,15 +67,16 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
   const M = A.melody;
   if (M) {
     const tune = TUNES[M.tune]; if (!tune) throw new Error(`unknown tune ${M.tune} (see tools/melodies.mjs)`);
-    const notes = sequence(M), tr = M.transpose ?? 0, inst = M.instrument || 'bell';
+    // grid: beats per event. A note of two grid steps takes two events: the first one plays it, the second one lets it ring
+    const notes = M.grid ? sequence(M).flatMap((n) => [n, ...Array(Math.max(0, Math.round(n.beats / M.grid) - 1)).fill(null)]) : sequence(M), tr = M.transpose ?? 0, inst = M.instrument || 'bell';
     if (M.on) {
       // one note per event: the run plays the tune at its own rhythm
       let k = 0;
       let lastT = -9; const list = evs.filter((e) => e.type === M.on).filter((e, i) => i % (M.every ?? 1) === 0).filter((e) => { if (M.max && e.t - lastT < 1 / M.max) return false; lastT = e.t; return true; });
       for (const e of list) {
         const n = notes[k % notes.length], pass = Math.floor(k / notes.length), vel = M.velFrom ? clamp((e[M.velFrom] || 0) / (M.velRef || 1), M.velMin ?? 0.45, 1) : 0.85;
-        play(e.t, inst, hz(n.midi + tr), vel, M.gain ?? -4, panOf(e) * 0.5);
-        if ((pass >= 1 || (M.harmonyFrom && k + 1 >= M.harmonyFrom)) && M.harmony !== false) { play(e.t, inst, hz(n.midi + tr - 12), vel * 0.6, (M.gain ?? -4) - 5, -panOf(e) * 0.5); }
+        if (n) play(e.t, inst, hz(n.midi + tr), vel, M.gain ?? -4, panOf(e) * 0.5);
+        if (n && (pass >= 1 || (M.harmonyFrom && k + 1 >= M.harmonyFrom)) && M.harmony !== false) { play(e.t, inst, hz(n.midi + tr - 12), vel * 0.6, (M.gain ?? -4) - 5, -panOf(e) * 0.5); }
         // backing: { from, every, steps } per part, counted in notes, so the beat speeds up together with the tune
         const part = (M.backing || []).filter((q) => k + 1 >= q.from).pop();
         if (part && part.steps && (k + 1 - part.from) % (part.every ?? 4) === 0) for (const m of part.steps[((k + 1 - part.from) / (part.every ?? 4)) % part.steps.length]) play(e.t, part.instrument || 'pluck', hz(m), vel * (part.vel ?? 0.9), part.gain ?? -9, 0, 0.3);

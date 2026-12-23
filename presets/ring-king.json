@@ -1,0 +1,626 @@
+{
+  "name": "ring-king",
+  "kind": "ring-tune",
+  "about": "The shrinking ring again, with a tune that is supposed to run away: In the Hall of the Mountain King, at Grieg's own marching tempo for the first note (138 beats a minute, 4.6 hits a second). Held notes stay held (melody.grid). The ring stops at 123.47 hits a second, which is the note B, the key the piece is written in: the beat has become a note. Then the ball gets its crown.",
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 60,
+  "tail": 4.6,
+  "background": {
+    "stops": [
+      "#04110f",
+      "#0b2a25",
+      "#04110f"
+    ],
+    "glow": "#1f8a5e",
+    "glowAt": [
+      0.5,
+      0.458
+    ],
+    "glowSize": 0.5,
+    "glowAlpha": 0.32,
+    "vignette": 0.5,
+    "dots": 60,
+    "dotColor": "#ffd45a",
+    "dotAlpha": 0.12
+  },
+  "bloom": {
+    "strength": 0.4,
+    "radius": 1.1
+  },
+  "hook": {
+    "lines": [
+      "THE BALL PLAYS THE SONG",
+      "HOW FAST CAN IT GO?"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd45a"
+    ],
+    "sizes": [
+      66,
+      100
+    ],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "HITS A SECOND",
+    "climaxLabel": "SO FAST, IT BECAME A NOTE",
+    "decimals": 1,
+    "decimalsBelow": 20,
+    "y": 0.768,
+    "size": 150,
+    "labelSize": 50,
+    "color": "#ffffff",
+    "labelColor": "#ffd45a",
+    "glow": "#2fc487",
+    "climaxColor": "#ffd45a",
+    "pop": 0.05
+  },
+  "end": {
+    "banner": [
+      "IN THE HALL OF THE",
+      "MOUNTAIN KING"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd45a"
+    ],
+    "sizes": [
+      74,
+      118
+    ],
+    "delay": 0.3,
+    "loop": 0.6
+  },
+  "palette": {
+    "whirl": [
+      "#0c6b4c",
+      "#17976a",
+      "#4fc47c",
+      "#d8e85e"
+    ],
+    "arms": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "dark": "#08201b",
+    "inside": "#04100e",
+    "ring": "#ffe9a0",
+    "glow": "#e0a92a",
+    "ball": "#9ccf5a",
+    "ink": "#14210f",
+    "comb": "#7fd9ae",
+    "crown": "#ffcf3a",
+    "jewel": "#ff4d5e"
+  },
+  "sim": {
+    "rate": [
+      4.6,
+      123.4708
+    ],
+    "span": 26,
+    "first": 0.12,
+    "path": 418,
+    "ball": 34,
+    "zoom": 0.62,
+    "zoomEnd": 1.06,
+    "stripes": [
+      8,
+      16
+    ],
+    "tail": 0.17,
+    "beeSize": 172,
+    "blur": 30,
+    "blurOver": 44,
+    "centerY": 0.458,
+    "reveal": "king",
+    "hum": 1.5
+  },
+  "audio": {
+    "melody": {
+      "tune": "mountain-king-march",
+      "grid": 0.5,
+      "on": "hit",
+      "instrument": "pizz",
+      "gain": 0,
+      "velFrom": "v",
+      "velRef": 1,
+      "velMin": 0,
+      "harmony": false,
+      "backing": [
+        {
+          "from": 1,
+          "every": 2,
+          "steps": [
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              45,
+              57
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              45,
+              57
+            ]
+          ],
+          "gain": -3.5,
+          "instrument": "pizz"
+        },
+        {
+          "from": 65,
+          "every": 2,
+          "steps": [
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ]
+          ],
+          "gain": -3.5,
+          "instrument": "pizz"
+        },
+        {
+          "from": 129,
+          "every": 2,
+          "steps": [
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              45,
+              57
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              45,
+              57
+            ]
+          ],
+          "gain": -3.5,
+          "instrument": "pizz"
+        },
+        {
+          "from": 193,
+          "every": 2,
+          "steps": [
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ]
+          ],
+          "gain": -3.5,
+          "instrument": "pizz"
+        },
+        {
+          "from": 257,
+          "every": 2,
+          "steps": [
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              35,
+              47
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              45,
+              57
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              45,
+              57
+            ]
+          ],
+          "gain": -3.5,
+          "instrument": "pizz"
+        },
+        {
+          "from": 321,
+          "every": 2,
+          "steps": [
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              37,
+              49
+            ]
+          ],
+          "gain": -3.5,
+          "instrument": "pizz"
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "on": "hit",
+        "sound": "tap",
+        "pitch": 740,
+        "velFrom": "b",
+        "velRef": 1,
+        "velMin": 0,
+        "gain": 7,
+        "send": 0.05
+      },
+      {
+        "on": "hum",
+        "sound": "tap",
+        "pitch": 740,
+        "velFrom": "v",
+        "velRef": 1,
+        "velMin": 0,
+        "gain": 2,
+        "send": 0.08
+      },
+      {
+        "on": "crown",
+        "sound": "bell",
+        "pitch": 987.77,
+        "gain": -7
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [
+          47,
+          54,
+          59
+        ],
+        "gain": -31,
+        "start": -1.2
+      },
+      {
+        "type": "whoosh",
+        "curve": "rate",
+        "ref": 124,
+        "gain": -23,
+        "pow": 1.2
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 1.6,
+      "riseGain": -11,
+      "chord": "minor",
+      "transpose": 0
+    },
+    "reverb": 0.18
+  }
+}
