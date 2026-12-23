@@ -1,0 +1,82 @@
+{
+  "name": "sort-race",
+  "kind": "sort-race",
+  "about": "The same shuffled bars in four boxes and four ways to sort them: bubble, quick, merge and heap sort, all at the same number of steps a second. Every step is really counted. Two of them finish almost together, and one is still going long after the others are done.",
+  "seed": 239,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 17,
+  "background": {
+    "stops": ["#0d0813", "#23142e", "#0d0813"],
+    "glow": "#8a4fc0",
+    "glowAt": [0.5, 0.5],
+    "glowSize": 0.55,
+    "glowAlpha": 0.24,
+    "vignette": 0.5
+  },
+  "bloom": {
+    "strength": 0.14,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["4 WAYS TO SORT, SAME SPEED", "WHO FINISHES FIRST?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [66, 104],
+    "y": 0.08
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": ["{winner}", "{note}"],
+    "colors": ["#ffd23f", "#ffffff"],
+    "sizes": [106, 70],
+    "delay": 0.12,
+    "loop": 0.5
+  },
+  "palette": {
+    "rainbow": ["#ff2e4d", "#ff8a1f", "#ffe02e", "#3dff6e", "#2ee6ff", "#3d6bff", "#b04dff", "#ff4df0"],
+    "places": ["#ffd23f", "#e6ecf8", "#ffa25c", "#ff6b8b"],
+    "floor": "#0a0712",
+    "frame": "#8a78c8",
+    "number": "#c9bfe8",
+    "unit": "#9a8fc0",
+    "rule": "#d8cff2"
+  },
+  "sim": {
+    "methods": ["bubble", "quick", "merge", "heap"],
+    "names": ["BUBBLE", "QUICK", "MERGE", "HEAP"],
+    "bars": 96,
+    "barWidth": 5,
+    "rate": 120,
+    "start": 0.25,
+    "after": 0.8,
+    "wait": 1.7,
+    "fast": 20,
+    "deal": 0.95,
+    "aimGap": 0.35,
+    "rule": "1 STEP = COMPARE 2 BARS OR MOVE 1"
+  },
+  "audio": {
+    "sfx": [
+      { "on": "touch", "sound": "xylo", "pitch": 392, "pitchFrom": "f", "pitchRef": 392, "pitchPow": 1, "pitchMin": 0.1, "pitchMax": 8, "velFrom": "v", "velRef": 1, "gain": -21 },
+      { "on": "sweep", "sound": "glock", "pitch": 392, "pitchFrom": "f", "pitchRef": 392, "pitchPow": 1, "pitchMin": 0.1, "pitchMax": 8, "velFrom": "v", "velRef": 1, "gain": -15 },
+      { "on": "done", "sound": "bell", "pitch": 784, "pitchFrom": "f", "pitchRef": 784, "pitchPow": 1, "pitchMin": 0.1, "pitchMax": 8, "gain": -13, "send": 0.4 },
+      { "on": "tock", "sound": "pop", "pitch": 420, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "gain": -9 },
+      { "on": "fast", "sound": "splash", "pitch": 500, "gain": -8 },
+      { "on": "deal", "sound": "pop", "pitch": 392, "pitchFrom": "f", "pitchRef": 392, "pitchPow": 1, "pitchMin": 0.1, "pitchMax": 8, "gain": -15 }
+    ],
+    "beds": [
+      { "type": "pad", "notes": [43, 50, 55, 59], "gain": -27 },
+      { "type": "whoosh", "curve": "fast", "ref": 1, "gain": -19, "pow": 1.2 }
+    ],
+    "climax": {
+      "gain": -5,
+      "rise": 1.5, "riseGain": -20,
+      "chord": "major",
+      "instrument": "bell",
+      "transpose": -5
+    },
+    "reverb": 0.2
+  }
+}
