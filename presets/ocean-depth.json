@@ -1,0 +1,129 @@
+{
+  "name": "ocean-depth",
+  "kind": "ocean-depth",
+  "about": "A steel ball drops off a boat and sinks to the deepest point there is, 1 pixel = 1 metre. It passes the deepest scuba dive, the last sunlight, the deepest whale dive, the Titanic, the deepest fish on camera and Mount Everest upside down. Then the camera pulls back and shows where a real ball would be by now. Numbers: NOAA first, see sources.",
+  "facts": true,
+  "seed": 3,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 4.61538,
+  "background": { "stops": ["#02060f", "#02060f"], "vignette": 0 },
+  "bloom": { "strength": 0.2, "radius": 1.1 },
+  "hook": {
+    "lines": ["HOW DEEP IS THE OCEAN?"],
+    "colors": ["#ffffff"],
+    "sizes": [84],
+    "y": 0.0765,
+    "until": 20.54,
+    "back": 0.46
+  },
+  "counter": { "show": false },
+  "end": { "banner": [], "loop": 0 },
+  "palette": { "accent": "#ffd23f", "soft": "#bfe6ff" },
+  "sim": {
+    "bpm": 104,
+    "beats": 52,
+    "bottom": 10935,
+    "water": 0.42,
+    "stops": [[5, 332.35, "diver"], [8, 1000, "sun"], [13, 2992, "whale"], [16, 3800, "wreck"], [27, 8336, "fish"], [30, 8849, "peak"]],
+    "lamp": 9,
+    "flicker": [24.6],
+    "land": 36,
+    "pull": [38.8, 40.8],
+    "reveal": 44,
+    "back": [49, 50.8],
+    "far": { "top": 600, "y": 1500 },
+    "light": [0.31, 0.0568, 0.0175],
+    "eye": 0.3333,
+    "real": {
+      "size": 0.01,
+      "steel": 7850,
+      "salt": 34.7,
+      "lat": 11.33,
+      "from": 1,
+      "temp": [[0, 28.4], [100, 27], [200, 20], [400, 9.5], [700, 5.8], [1000, 4.3], [2000, 2.3], [4000, 1.5], [4700, 1.46], [6000, 1.6], [8000, 1.95], [10935, 2.46]],
+      "marks": [332.35, 1000, 2992, 3800, 8336, 8849]
+    },
+    "head": [
+      [36, 38.9, "*THIS DEEP."],
+      [39.4, 43.9, "A REAL {size} STEEL BALL", "*NEEDS ABOUT {hours}"],
+      [44, 48.8, "DROPPED WHEN THIS VIDEO STARTED,", "*IT WOULD BE HERE"],
+      [49, 51.15, "*STILL {hours} TO GO"]
+    ],
+    "say": [
+      [0.95, 4.25, 514, "*1 PIXEL = 1 METRE", "-DEPTHS TO SCALE, DRAWINGS NOT"],
+      [4.4, 7.2, [606, 1090, 620], "DEEPEST SCUBA DIVE", "#332 m", "-IN THE SEA"],
+      [7.45, 11.2, 514, "SUNLIGHT ENDS HERE", "#1,000 m"],
+      [12.2, 14.9, 514, "DEEPEST WHALE DIVE", "#2,992 m", "-ON ONE BREATH"],
+      [15.1, 18.2, 514, "THE TITANIC", "#3,800 m", "-JUST BELOW THE AVERAGE OCEAN DEPTH"],
+      [18.4, 20, 550, "NOT EVEN HALFWAY"],
+      [21.4, 22.9, 600, "~NOTHING HERE"],
+      [23.4, 24.5, 600, "~STILL NOTHING"],
+      [25, 26.3, ["ball", 0, -118, 400], "~HELLO?"],
+      [26.6, 27.85, ["fish", 20, -176, 400], "*OH. HI."],
+      [27.3, 29.3, [606, 1090, 620], "DEEPEST FISH ON CAMERA", "#8,336 m"],
+      [29.4, 33.2, [606, 1090, 620], "EVEREST UPSIDE DOWN", "#8,849 m", "-AND STILL NOT THE BOTTOM"],
+      [36.3, 38.8, 540, "THE DEEPEST POINT WE KNOW", "-CHALLENGER DEEP, PACIFIC OCEAN"]
+    ],
+    "list": [
+      [8849, "EVEREST UPSIDE DOWN", 40.5, "peak"],
+      [8336, "DEEPEST FISH FILMED", 41, "fish"],
+      [3800, "THE TITANIC", 41.5, "wreck"],
+      [2992, "DEEPEST WHALE DIVE", 42, "whale"],
+      [1000, "LAST SUNLIGHT", 42.5, "sun"],
+      [332.35, "DEEPEST SCUBA DIVE", 43, "diver"],
+      [10935, "THE BOTTOM", 40, ""]
+    ],
+    "music": {
+      "forms": {
+        "a": { "tune": "E6 D#6 E6 D#6", "low": "C6 B5 C6 B5", "runs": ["i", "x", "i", "x"] },
+        "b": { "tune": "E6 A5 - -", "low": "C6 F5 - -", "runs": ["i", "iv", "iv", "iv"] },
+        "c": { "tune": "E6 - - -", "low": "C6 - - -", "runs": [] },
+        "A": { "tune": "E6 D#6 E6 D#6", "low": "C#6 B5 C#6 B5", "runs": ["I", "X", "I", "X"] },
+        "B": { "tune": "E6 A5 - -", "low": "C#6 E5 - -", "runs": ["I", "V", "V", "V"] }
+      },
+      "runs": {
+        "i": "A3 E4 A4 C5 E5 C6",
+        "x": "A3 F4 A4 B4 D#5 B5",
+        "iv": "D4 A4 D5 F5 A5 F6",
+        "I": "A3 E4 A4 C#5 E5 C#6",
+        "X": "A3 F#4 A4 B4 D#5 B5",
+        "V": "A3 E4 G#4 B4 E5 B5"
+      },
+      "bars": [["a", 0, 1, 0.8], ["b", 0, 1, 0.8], ["a", -3, 0.95, 0.65], ["b", -6, 0.95, 0.5], ["a", -9, 0.9, 0.35], ["b", -12, 0.85, 0], ["c", -15, 0.7, 0], ["b", -18, 0.85, 0.3], ["a", -21, 0.9, 0.45], ["", -24, 0, 0], ["", 0, 0, 0], ["A", 0, 0.95, 0.8], ["B", 0, 0.95, 0.7]],
+      "extra": [[25, "C#5", 0.8, "call"], [25.35, "F#5", 0.9, "call"], [25.85, "C#5", 0.3, "call"], [26.2, "F#5", 0.34, "call"], [26.62, "F#4", 0.9, "hi"], [26.95, "D#4", 1, "hi"], [36, "A2", 1, "boom"], [36, "E3", 0.8, "boom"], [36.5, "A3", 0.7, "boom"], [37, "C4", 0.55, "boom"]]
+    }
+  },
+  "audio": {
+    "sfx": [
+      { "on": "tune", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -6, "send": 0.4 },
+      { "on": "tune", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -12, "send": 0.3 },
+      { "on": "tunelong", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -7, "send": 0.6 },
+      { "on": "low", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -14, "send": 0.4 },
+      { "on": "lowlong", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -14, "send": 0.6 },
+      { "on": "run", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -16, "send": 0.45 },
+      { "on": "stop", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "gain": -11, "send": 0.6 },
+      { "on": "mark", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "gain": -12, "send": 0.5 },
+      { "on": "call", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -11, "send": 0.85 },
+      { "on": "hi", "sound": "pop", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -7, "send": 0.4 },
+      { "on": "hi", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -9, "send": 0.4 },
+      { "on": "boom", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -7, "send": 0.6 },
+      { "on": "boom", "sound": "bell", "pitch": 4, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 4000, "velFrom": "v", "velRef": 1, "velMin": 0.03, "gain": -12, "send": 0.75 },
+      { "on": "splash", "sound": "splash", "pitch": 900, "gain": -7, "send": 0.4 },
+      { "on": "bubble", "sound": "pop", "pitch": 520, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.5, "pitchMax": 3, "velFrom": "v", "velRef": 1, "gain": -21 },
+      { "on": "lamp", "sound": "tick", "pitch": 1700, "gain": -5, "send": 0.6 },
+      { "on": "land", "sound": "thud", "pitch": 46, "gain": -3, "send": 0.6 },
+      { "on": "land", "sound": "thud", "pitch": 130, "gain": -7, "send": 0.7 },
+      { "on": "land", "sound": "crunch", "pitch": 260, "gain": -11, "send": 0.5 }
+    ],
+    "beds": [
+      { "type": "pad", "notes": [57,64,69,76], "curve": "sink", "ref": 1, "pow": 1, "gain": -15, "in": 0.3, "out": 0.4, "cut": 0.06 },
+      { "type": "water", "curve": "sea", "ref": 1, "gain": -27, "pow": 1 },
+      { "type": "rumble", "curve": "deep", "ref": 1, "gain": -17, "pow": 0.8 },
+      { "type": "whoosh", "curve": "zoom", "ref": 1.2, "gain": -5, "pow": 1.4 }
+    ],
+    "climax": { "gain": -9, "rise": 1.9, "riseGain": -19, "chord": "major", "transpose": -3, "instrument": "bell" },
+    "reverb": 0.3,
+    "reverbSize": 0.86
+  }
+}
