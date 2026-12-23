@@ -1,0 +1,86 @@
+{
+  "name": "slide-race",
+  "kind": "slide-race",
+  "about": "Which slide is the fastest? Three penguins on ice, three slides with the same start and finish. The straight one is the shortest and comes last, the curve (a cycloid) wins. Then everybody gets the same curve and starts somewhere else on it, and all of them ring their gongs at the same moment, first three, then ten.",
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 2.8,
+  "background": {
+    "stops": ["#2c2a78", "#f07fae", "#e4e8ff"],
+    "vignette": 0,
+    "dots": 0
+  },
+  "bloom": {
+    "strength": 0.08,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["WHICH SLIDE IS", "THE FASTEST?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [96, 160],
+    "y": 0.08
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": ["START ANYWHERE:", "SAME TIME!"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [96, 160],
+    "delay": 0.15,
+    "loop": 0.5
+  },
+  "sim": {
+    "radius": 236,
+    "time": 2.3,
+    "slowmo": 0.55,
+    "starts": [0.3, 0.62, 1]
+  },
+  "audio": {
+    "melody": {
+      "tune": "can-can",
+      "instrument": "xylo",
+      "follow": "tempo",
+      "followRef": 1,
+      "followPow": 1,
+      "minTempo": 0,
+      "maxTempo": 2,
+      "transpose": 0,
+      "gain": -2,
+      "pulseGain": -9,
+      "pulseTranspose": 0,
+      "stopAtClimax": true
+    },
+    "sfx": [
+      { "on": "ready", "sound": "marimba", "pitch": 523.25, "gain": -7 },
+      { "on": "go", "sound": "marimba", "pitch": 1046.5, "gain": -5 },
+      { "on": "go", "sound": "chip", "pitch": 420, "gain": -5 },
+      { "on": "squeak", "sound": "pop", "pitch": 700, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -8 },
+      { "on": "gong", "sound": "bell", "pitch": 261.63, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.4, "pitchMax": 6, "velFrom": "v", "velRef": 1, "gain": 3, "send": 0.4 },
+      { "on": "gong", "sound": "thud", "pitch": 92, "velFrom": "v", "velRef": 1, "gain": -4 },
+      { "on": "hop", "sound": "pop", "pitch": 420, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1.4, "gain": -4 },
+      { "on": "land", "sound": "thud", "pitch": 104, "velFrom": "v", "velRef": 1, "gain": -5 },
+      { "on": "morph", "sound": "splash", "pitch": 900, "gain": -8 },
+      { "on": "lane", "sound": "pop", "pitch": 392, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": 0 },
+      { "on": "lane", "sound": "thud", "pitch": 110, "gain": -8 },
+      { "on": "cheer", "sound": "pop", "pitch": 760, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -8 },
+      { "on": "sad", "sound": "pop", "pitch": 240, "gain": -4 },
+      { "on": "doom", "sound": "thud", "pitch": 52, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": 0 },
+      { "on": "doom", "sound": "splash", "pitch": 420, "velFrom": "v", "velRef": 1, "gain": -5 }
+    ],
+    "beds": [
+      { "type": "whoosh", "curve": "speed", "ref": 1.1, "gain": -13, "pow": 1.4 }
+    ],
+    "climax": {
+      "gain": -1,
+      "rise": 1,
+      "riseGain": -24,
+      "chord": "major",
+      "transpose": 0
+    },
+    "limit": 7,
+    "compRatio": 1.5,
+    "reverb": 0.18
+  }
+}

@@ -5,7 +5,7 @@
   "seed": 5,
   "fps": 30,
   "maxDuration": 40,
-  "tail": 4.2,
+  "tail": 3.8,
   "background": {
     "stops": ["#2f9fee", "#86d6ff", "#5fc24a"],
     "vignette": 0,
