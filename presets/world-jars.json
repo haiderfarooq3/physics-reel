@@ -1,0 +1,225 @@
+{
+  "name": "world-jars",
+  "kind": "world-jars",
+  "about": "Everybody on Earth as 100 balls in six glass jars, one per UN region: 1950, today, and the UN projection for 2100. When the shares change, a ball hops. Numbers: UN World Population Prospects 2024.",
+  "facts": true,
+  "seed": 5,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 5.6,
+  "background": {
+    "stops": ["#060a1f", "#101a44", "#0b1233"],
+    "glow": "#4a63e0",
+    "glowAt": [0.64, 0.33],
+    "glowSize": 0.42,
+    "glowAlpha": 0.34,
+    "vignette": 0.4,
+    "dots": 170,
+    "dotAlpha": 0.5
+  },
+  "bloom": {
+    "strength": 0.15,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["THE WORLD AS 100 BALLS"],
+    "colors": ["#ffffff"],
+    "sizes": [78],
+    "y": 0.0765
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": [
+      "1950 TO 2100, THE UN EXPECTS",
+      "{winner}"
+    ],
+    "colors": ["#ffffff", "#ffcb2e"],
+    "sizes": [50, 82],
+    "delay": 0.35,
+    "loop": 0
+  },
+  "palette": {
+    "accent": "#ffd23f",
+    "soon": "#7fe3ff"
+  },
+  "sim": {
+    "balls": 100,
+    "r": 19.5,
+    "gravity": 2200,
+    "zoom": 1.48,
+    "left": 108,
+    "pitch": 150,
+    "inner": 136,
+    "floor": 1330,
+    "globe": [690, 672],
+    "right": 690,
+    "marks": [1950, 2026, 2100],
+    "pour": [0.95, 3.45],
+    "runs": [[6.2, 12.2], [14.4, 22]],
+    "gather": 3.65,
+    "source": "DATA: UN, WORLD POPULATION PROSPECTS 2024",
+    "lines": [[0, 4.65, "WHERE DO THEY LAND?"], [4.75, 6.05, "THIS WAS 1950"], [6.15, 12.15, "76 YEARS IN 6 SECONDS"], [12.25, 14.25, "WHICH JAR GROWS NEXT?"], [14.35, 60, "WHAT THE UN EXPECTS"]],
+    "captions": [[3.5, 6.6, "EACH BALL = 1 IN 100", "PEOPLE ALIVE THAT YEAR"], [6.8, 12, "A BALL HOPS WHEN", "THE SHARES CHANGE"], [
+        12.3,
+        14.6,
+        "1 BALL = {ball} MILLION",
+        "PEOPLE TODAY"
+      ], [14.9, 21.9, "EACH BALL = 1 IN 100", "PEOPLE ALIVE THAT YEAR"], [
+        22.4,
+        26.1,
+        "1 BALL = {ball} MILLION",
+        "PEOPLE EXPECTED"
+      ]],
+    "second": true,
+    "tags": {
+      "today": "TODAY",
+      "soon": "UN PROJECTION"
+    },
+    "years": [1950, 1955, 1960, 1965, 1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025, 2026, 2030, 2035, 2040, 2045, 2050, 2055, 2060, 2065, 2070, 2075, 2080, 2085, 2090, 2095, 2100],
+    "jars": [
+      {
+        "id": "ASI",
+        "un": "Asia",
+        "name": ["ASIA"],
+        "color": "#35c3ff",
+        "values": [1368075, 1523680, 1692349, 1894648, 2137559, 2389170, 2632327, 2906964, 3209883, 3487681, 3747780, 3993927, 4239823, 4483308, 4688113, 4835320, 4863327, 4969233, 5082984, 5174593, 5241727, 5280378, 5287300, 5266840, 5226687, 5172528, 5104720, 5022367, 4928013, 4826504, 4721402, 4612668]
+      },
+      {
+        "id": "AFR",
+        "un": "Africa",
+        "name": ["AFRICA"],
+        "color": "#ffcb2e",
+        "values": [227776, 253538, 283922, 321013, 365552, 418433, 483051, 559664, 643775, 732695, 830583, 942546, 1072216, 1220075, 1380821, 1549868, 1584985, 1727213, 1909745, 2095653, 2282242, 2466648, 2647052, 2821497, 2988211, 3145215, 3291312, 3424701, 3544048, 3649046, 3738661, 3813884]
+      },
+      {
+        "id": "EUR",
+        "un": "Europe",
+        "name": ["EUROPE"],
+        "color": "#ff6f9c",
+        "values": [548867, 575444, 605817, 634413, 656999, 677280, 694279, 708940, 724139, 729381, 728164, 732047, 738145, 744237, 749524, 744399, 743482, 738433, 730591, 722102, 713280, 703028, 690463, 676160, 661857, 648640, 636812, 626433, 617217, 608693, 600613, 592251]
+      },
+      {
+        "id": "LAC",
+        "un": "Latin America and the Caribbean",
+        "name": ["LATIN", "AMERICA &", "CARIBBEAN"],
+        "color": "#43e08a",
+        "values": [167782, 191408, 219268, 251413, 285741, 321910, 360493, 400865, 441885, 482311, 521323, 556212, 588908, 620043, 646729, 667889, 672136, 687743, 704227, 717030, 725665, 730057, 730475, 727196, 720590, 710988, 698771, 684288, 667998, 650403, 632057, 613447]
+      },
+      {
+        "id": "NAM",
+        "un": "Northern America",
+        "name": ["NORTHERN", "AMERICA"],
+        "color": "#b48cff",
+        "values": [168009, 181999, 198253, 215431, 229340, 242387, 254502, 267733, 281282, 297787, 312500, 328283, 345386, 362214, 377734, 387528, 389629, 397430, 406312, 414279, 421072, 426580, 431358, 436166, 441453, 447170, 452662, 457616, 462126, 466495, 470927, 474966]
+      },
+      {
+        "id": "OCE",
+        "un": "Oceania",
+        "name": ["OCEANIA"],
+        "color": "#ff9a4d",
+        "empty": ["ABOUT HALF A BALL", "STILL ABOUT HALF"],
+        "first": "ITS FIRST BALL!",
+        "values": [12582, 14145, 15862, 17617, 19494, 21556, 22954, 24777, 26839, 29025, 31353, 33956, 37254, 40615, 44079, 46610, 47119, 49072, 51351, 53532, 55655, 57688, 59589, 61373, 63052, 64699, 66219, 67673, 69055, 70424, 71743, 72946]
+      }
+    ]
+  },
+  "audio": {
+    "melody": {
+      "tune": "canon",
+      "instrument": "bell",
+      "tempo": 2.857143,
+      "gain": -9,
+      "bassGain": -11,
+      "bassInstrument": "pizz",
+      "pulse": false,
+      "stopBefore": 0.05
+    },
+    "sfx": [
+      {
+        "on": "burst",
+        "sound": "pop",
+        "pitch": 300,
+        "gain": -8
+      },
+      {
+        "on": "in",
+        "sound": "marimba",
+        "pitch": 1,
+        "pitchFrom": "f",
+        "pitchRef": 1,
+        "pitchPow": 1,
+        "pitchMin": 100,
+        "pitchMax": 2000,
+        "velFrom": "v",
+        "velRef": 1,
+        "velMin": 0.1,
+        "gain": -4
+      },
+      {
+        "on": "in",
+        "sound": "tick",
+        "pitch": 4,
+        "pitchFrom": "f",
+        "pitchRef": 1,
+        "pitchPow": 1,
+        "pitchMin": 100,
+        "pitchMax": 2000,
+        "velFrom": "v",
+        "velRef": 1,
+        "velMin": 0.1,
+        "gain": -10
+      },
+      {
+        "on": "hop",
+        "sound": "pop",
+        "pitch": 1,
+        "pitchFrom": "f",
+        "pitchRef": 1,
+        "pitchPow": 1,
+        "pitchMin": 100,
+        "pitchMax": 2000,
+        "gain": -17
+      },
+      {
+        "on": "stop",
+        "sound": "bell",
+        "pitch": 587.33,
+        "gain": -10
+      },
+      {
+        "on": "stop",
+        "sound": "bell",
+        "pitch": 880,
+        "gain": -14
+      },
+      {
+        "on": "first",
+        "sound": "glock",
+        "pitch": 1760,
+        "gain": -9
+      }
+    ],
+    "beds": [
+      {
+        "type": "pad",
+        "notes": [38, 50, 57, 62],
+        "gain": -24
+      },
+      {
+        "type": "whoosh",
+        "curve": "sweep",
+        "ref": 1,
+        "gain": -7,
+        "pow": 1.4
+      }
+    ],
+    "climax": {
+      "gain": -5,
+      "rise": 1.2,
+      "chord": "major"
+    },
+    "reverb": 0.3
+  }
+}
