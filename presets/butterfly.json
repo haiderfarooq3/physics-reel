@@ -1,0 +1,89 @@
+{
+  "name": "butterfly",
+  "kind": "butterfly",
+  "about": "1,000 balls dropped from the same spot, each one a hundred-thousandth of a pixel further to the right than the one before. They bounce as one ball, smear into a rainbow line, fold and fill the circle. Then time stops and runs back until they are one ball again.",
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 50,
+  "tail": 4.06,
+  "background": {
+    "stops": ["#04090d", "#07202a", "#04090d"],
+    "glow": "#1c7f8c",
+    "glowAt": [0.5, 0.465],
+    "glowSize": 0.5,
+    "glowAlpha": 0.3,
+    "vignette": 0.55,
+    "dots": 50,
+    "dotColor": "#bff3ff",
+    "dotAlpha": 0.1
+  },
+  "bloom": {
+    "strength": 0.4,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["THIS IS NOT ONE BALL", "IT'S 1,000"],
+    "colors": ["#ffffff", "#7df9ff"],
+    "sizes": [68, 132],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "BALLS YOU CAN SEE",
+    "labelOne": "BALL YOU CAN SEE",
+    "y": 0.77,
+    "size": 130,
+    "labelSize": 46,
+    "color": "#ffffff",
+    "labelColor": "#7df9ff",
+    "glow": "#2ee6ff",
+    "climaxColor": "#ffffff",
+    "pop": 0.03
+  },
+  "end": {
+    "banner": ["THEY ALL STARTED INSIDE", "1/100 OF A PIXEL"],
+    "colors": ["#ffffff", "#7df9ff"],
+    "sizes": [66, 112],
+    "delay": 0.2,
+    "loop": 0.6
+  },
+  "palette": {
+    "rainbow": ["#ff2e4d", "#ff8a1f", "#ffe02e", "#3dff6e", "#2ee6ff", "#3d6bff", "#b04dff", "#ff4df0"],
+    "wall": "#bfeff5",
+    "floor": "#0b2a30",
+    "deep": "#020a0c"
+  },
+  "sim": {
+    "balls": 1000,
+    "step": 0.00001,
+    "drop": [0.26, -0.88],
+    "gravity": 1900,
+    "radius": 445,
+    "ball": 8,
+    "line": 4,
+    "centerY": 0.465,
+    "forward": 13.24,
+    "brake": 0.2,
+    "hold": 0.7,
+    "rewind": 7,
+    "rewindPow": 4,
+    "rest": 0.4,
+    "again": 2.06,
+    "back": 0.85,
+    "voices": 64,
+    "rewindFrom": 0.55,
+    "trailAlpha": 0.36
+  },
+  "audio": {
+    "sfx": [
+      { "on": "hit", "sound": "marimba", "pitch": 523.25, "pitchFrom": "f", "pitchRef": 523.25, "pitchPow": 1, "pitchMin": 0.1, "pitchMax": 8, "velFrom": "v", "velRef": 1, "velMin": 0, "gain": -4, "max": 60 },
+      { "on": "back", "sound": "marimba", "pitch": 523.25, "pitchFrom": "f", "pitchRef": 523.25, "pitchPow": 1, "pitchMin": 0.1, "pitchMax": 8, "velFrom": "v", "velRef": 1, "velMin": 0, "gain": -7, "max": 45 },
+      { "on": "knock", "sound": "thud", "pitch": 72, "velFrom": "v", "velRef": 1, "velMin": 0, "gain": -13 },
+      { "on": "climax", "sound": "bell", "pitch": 523.25, "vel": 1, "gain": -2, "send": 0.5 }
+    ],
+    "beds": [
+      { "type": "pad", "notes": [48, 55, 60], "gain": -28 },
+      { "type": "whoosh", "curve": "rewind", "ref": 1, "gain": -14, "pow": 1.4 }
+    ],
+    "reverb": 0.24
+  }
+}
