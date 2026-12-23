@@ -13,9 +13,12 @@
 // and `erupt` for the sound), `sim.burst` turns the ring of a merge into an eruption ring in the new flag's colours
 // (`palette.flagColors`, a list per level), `ladder.title` says in small type what the numbers count and `ladder.codes`
 // puts a short country code under each number once its flag is there (never before: the last one is the answer).
+// `sim.scene: "chess"` stands the flask on a chess board between two kings, the ebony one falls at the climax (see
+// core/merge-chess.js; events `clock` = tick, tock until the climax, `first` = a new flag on top, `topple`), `sim.burst: "squares"` makes the ring of board squares.
 import { RNG } from '../core/rng.js';
 import { rgba, hex, shade, mix, clamp, ease, canvas } from '../core/gfx.js';
 import { FLAGS, drawFlagBall, clubBall } from '../core/flags.js';
+import { chessScene, boardRing } from '../core/merge-chess.js';
 
 export function create({ preset, W, H, fps }) {
   const P = preset.sim || {}, pal = preset.palette || {};
@@ -36,7 +39,7 @@ export function create({ preset, W, H, fps }) {
   const tags = (clubs ? clubs.map((c) => c.tag || '') : Array.isArray(P.tags) ? P.tags : []).map((s) => String(s).toUpperCase());
   const nameY = P.nameY ?? (clubs ? 0.04 : 0.6);
   const values = Array.isArray(P.values) ? P.values : null, LAD = P.ladder || (flagCodes ? {} : null);
-  const VOLC = P.scene === 'volcano', BURST = !!P.burst, flagCols = Array.isArray(pal.flagColors) ? pal.flagColors : [];
+  const VOLC = P.scene === 'volcano', CHESS = P.scene === 'chess', SCENE = VOLC || CHESS, BURST = !!P.burst, flagCols = Array.isArray(pal.flagColors) ? pal.flagColors : [];
   const firstAt = new Float64Array(levels + 2).fill(NaN); // when each level first showed up (for the ladder)
   let n = 0;
   const add = (x, y, vx, vy, l, t0) => { X[n] = x; Y[n] = y; PX[n] = x - vx * h; PY[n] = y - vy * h; L[n] = l; BORN[n] = t0; if (!(firstAt[l] <= t0)) firstAt[l] = t0; return n++; };
@@ -47,6 +50,8 @@ export function create({ preset, W, H, fps }) {
   const rimY = neckTop - 34 * K, rows = Math.ceil((H - rimY) / (26 * K)) + 1;
   const edgeX = (i, side) => cx + side * (neck + 88 * K + 0.52 * 26 * K * i + (h1(i + (side > 0 ? 400 : 0)) - 0.5) * 24 * K);
   let rock = null, seams = null; // painted once, on the first frame that is drawn
+  const chess = CHESS ? chessScene({ W, H, K, cx, cy, R, neck, rimY, neckBottom, pal, h1, inside, floatUp, flagCols, levels, ladderY: H * ((LAD && LAD.y) ?? 0.755) }) : null;
+  let seen = 3, fell = false, ticks = 0; // the chess scene's own events: the last new top flag, the king's fall, the clock
 
   let t = 0, count = 0, countAt = -9, climax = null, best = 1, nextDrop = P.firstDrop ?? 0.3, drops = 0;
   const events = [], curves = {}, pops = [];
@@ -125,11 +130,16 @@ export function create({ preset, W, H, fps }) {
       }
       for (let s = 0; s < sub; s++) substep();
       for (let i = pops.length - 1; i >= 0; i--) if (t - pops[i].t0 > (BURST ? 1.4 : 0.5)) pops.splice(i, 1);
+      if (CHESS) {
+        while (climax == null && 0.5 * (ticks + 1) <= t) { ticks++; events.push({ t: 0.5 * ticks, type: 'clock', level: 1 + (ticks % 2), x: 0.5 }); } // the chess clock stops when the last flag is there
+        while (seen < levels - 1 && firstAt[seen + 1] <= t) { seen++; events.push({ t: +t.toFixed(4), type: 'first', level: seen, x: 0.86 }); }
+        if (!fell && climax != null && t >= climax + 1) { fell = true; events.push({ t: +t.toFixed(4), type: 'topple', x: 0.92 }); }
+      }
       if (VOLC) { (curves.heat = curves.heat || []).push(+heatAt(t).toFixed(4)); (curves.erupt = curves.erupt || []).push(climax == null ? 0 : +(clamp((t - climax) / 0.05) * Math.exp(-(t - climax) / 2.4)).toFixed(4)); }
     },
     checksum() { let s = 0; for (let i = 0; i < n; i++) s += X[i] * 3 + Y[i] * 7 + L[i]; return `${n}|${count}|${best}|${s.toFixed(4)}|${t.toFixed(5)}`; },
     draw(ctx, { t: now }) {
-      if (VOLC) drawVolcano(ctx, now);
+      if (VOLC) drawVolcano(ctx, now); else if (CHESS) chess.draw(ctx, now, { climax, firstAt });
       // flask + neck
       const glass = hex(pal.glass || '#9fe870');
       const a0 = Math.asin(clamp(neck / R, -1, 1));
@@ -145,9 +155,9 @@ export function create({ preset, W, H, fps }) {
         // after the climax the others fade so the final flag stands alone
         const fade = P.spotlight && climax != null ? clamp((now - climax - 0.5) / 0.8) : 0;
         for (const i of idx) { const top = L[i] === levels; if (top && fade > 0) continue; drawFlag(ctx, X[i], Y[i], rad(L[i]), L[i], now - BORN[i], fade > 0 ? 1 - fade : 1); }
-        if (fade > 0) for (const i of idx) if (L[i] === levels) { if (VOLC) { drawLast(ctx, i, now, fade); continue; } ctx.save(); ctx.shadowColor = 'rgba(255,210,63,0.85)'; ctx.shadowBlur = 60 * K * fade; drawFlag(ctx, X[i], Y[i], rad(L[i]), L[i], now - BORN[i], 1); ctx.restore(); }
+        if (fade > 0) for (const i of idx) if (L[i] === levels) { if (SCENE) { drawLast(ctx, i, now, fade); continue; } ctx.save(); ctx.shadowColor = 'rgba(255,210,63,0.85)'; ctx.shadowBlur = 60 * K * fade; drawFlag(ctx, X[i], Y[i], rad(L[i]), L[i], now - BORN[i], 1); ctx.restore(); }
       } else for (const i of idx) drawFace(ctx, X[i], Y[i], rad(L[i]), L[i], now - BORN[i], now);
-      if (BURST) { ctx.save(); inside(ctx); for (const p of pops) erupt(ctx, p, now); ctx.restore(); } // inside the glass, so the ladder stays clean
+      if (BURST) { ctx.save(); inside(ctx); for (const p of pops) if (P.burst === 'squares') boardRing(ctx, p, now, { K, levels, colors: flagCols[p.l - 1] && flagCols[p.l - 1].length ? flagCols[p.l - 1] : [p.c], ivory: pal.ivory, h1 }); else erupt(ctx, p, now); ctx.restore(); } // inside the glass, so the ladder stays clean
       else for (const p of pops) { const k = (now - p.t0) / 0.5; ctx.strokeStyle = rgba(shade(p.c, 0.4), 1 - k); ctx.lineWidth = 5 * K * (1 - k) + 1; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + 0.7 * ease.out(k)), 0, Math.PI * 2); ctx.stroke(); }
       if (flagCodes && LAD) drawLadder(ctx, now);
     },
@@ -207,7 +217,7 @@ export function create({ preset, W, H, fps }) {
 
   // ---------- the volcano (sim.scene) and the eruption ring (sim.burst): looks only, they never touch the run ----------
   function inside(ctx) { ctx.beginPath(); ctx.rect(cx - neck, rimY + 6 * K, 2 * neck, neckBottom - rimY); ctx.moveTo(cx + R, cy); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip(); } // the vent and the chamber
-  function floatUp(now) { return climax == null ? 0 : ease.inOut((now - climax - 0.6) / 1.5); } // after the climax the lava carries the last flag to the middle
+  function floatUp(now) { return climax == null ? 0 : ease.inOut((now - climax - 0.6) / 1.5); } // after the climax the last flag rises to the middle (on the lava, in the volcano)
   // the last flag on the lava: the glow is drawn on its own behind it, so the flag keeps its true colours
   function drawLast(ctx, i, now, fade) {
     const q = floatUp(now), x = X[i] + (cx - X[i]) * q, y = Y[i] + (cy + 26 * K + 7 * K * Math.sin(now * 1.9) - Y[i]) * q, r = rad(L[i]) * (1 + 0.45 * q);

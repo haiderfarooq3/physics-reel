@@ -2,7 +2,7 @@
 // [-1, 1] x [-1, 1] (y down), squeezed from its real ratio the way flag balls usually are, then clipped to the
 // ball. Designs are simplified: countries that have a civil flag without the coat of arms use it (Spain, Peru,
 // Bolivia), and emblems are reduced to simple shapes (Brazil's globe, the suns of Argentina and Uruguay,
-// Paraguay's seal, the coats of arms of Mexico and Ecuador). Canada's maple leaf, Papua New Guinea's bird and Australia's Union Jack and stars follow the official constructions.
+// Paraguay's seal, the coats of arms of Mexico, Ecuador and Serbia). Canada's maple leaf, Papua New Guinea's bird and Australia's Union Jack and stars follow the official constructions.
 // National flags are public domain; no image files are used.
 
 const H3 = (ctx, a, b, c) => { ctx.fillStyle = a; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = b; ctx.fillRect(-1, -1 / 3, 2, 4 / 3); ctx.fillStyle = c; ctx.fillRect(-1, 1 / 3, 2, 2 / 3); };
@@ -272,6 +272,27 @@ export const FLAGS = {
       ctx.fillStyle = '#fecc02'; ctx.fillRect(-1 + 10 / 16, -1, 4 / 16, 2); ctx.fillRect(-1, -0.2, 2, 0.4);
     },
   },
+  SRB: {
+    name: 'Serbia',
+    // the state flag: the arms a little left of the centre, reduced to the crown, the red shield and the white eagle with
+    // two heads (without them the ball would be Russia's flag upside down)
+    draw(ctx) {
+      H3(ctx, '#c7363d', '#0c4077', '#ffffff');
+      ctx.save(); ctx.translate(-0.16, 0.05); ctx.scale(1.2, 1.2);
+      const shield = (w, h, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w, -h * 0.5); ctx.lineTo(w, -h * 0.5); ctx.lineTo(w, h * 0.12); ctx.quadraticCurveTo(w, h * 0.42, 0, h * 0.56); ctx.quadraticCurveTo(-w, h * 0.42, -w, h * 0.12); ctx.closePath(); ctx.fill(); };
+      shield(0.3, 0.7, '#ffffff'); shield(0.27, 0.64, '#c7363d');
+      for (const s of [-1, 1]) {
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); for (const [x, y] of [[0.02, -0.12], [0.1, -0.19], [0.235, -0.27], [0.24, -0.08], [0.2, 0.09], [0.15, 0.05], [0.12, 0.13], [0.04, 0.1]]) ctx.lineTo(s * x, y); ctx.closePath(); ctx.fill();
+        disc(ctx, s * 0.055, -0.225, 0.042, '#ffffff'); ctx.fillStyle = '#edb92e'; ctx.beginPath(); ctx.moveTo(s * 0.088, -0.25); ctx.lineTo(s * 0.145, -0.22); ctx.lineTo(s * 0.088, -0.2); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(0, -0.02, 0.075, 0.19, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.moveTo(-0.03, 0.12); ctx.lineTo(-0.1, 0.26); ctx.lineTo(0, 0.31); ctx.lineTo(0.1, 0.26); ctx.lineTo(0.03, 0.12); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#c7363d'; ctx.fillRect(-0.05, -0.08, 0.1, 0.13); ctx.fillStyle = '#ffffff'; ctx.fillRect(-0.01, -0.08, 0.02, 0.13); ctx.fillRect(-0.05, -0.027, 0.1, 0.02);
+      ctx.fillStyle = '#edb92e'; ctx.beginPath(); ctx.moveTo(-0.17, -0.37); ctx.lineTo(0.17, -0.37); ctx.lineTo(0.21, -0.5); ctx.quadraticCurveTo(0.11, -0.59, 0, -0.56); ctx.quadraticCurveTo(-0.11, -0.59, -0.21, -0.5); ctx.closePath(); ctx.fill(); ctx.fillRect(-0.015, -0.64, 0.03, 0.09); ctx.fillRect(-0.04, -0.62, 0.08, 0.026);
+      ctx.fillStyle = '#8f1f28'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 0.085, -0.475, 0.05, 0.05, 0, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    },
+  },
+  UKR: { name: 'Ukraine', draw(ctx) { ctx.fillStyle = '#0057b7'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ffd700'; ctx.fillRect(-1, 0, 2, 1); } },
   // the flags below keep their emblems round and centred on the ball
   AUT: { name: 'Austria', draw(ctx) { H3(ctx, '#c8102e', '#ffffff', '#c8102e'); } },
   BEL: { name: 'Belgium', draw(ctx) { V3(ctx, '#000000', '#fdda24', '#ef3340'); } },
