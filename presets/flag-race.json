@@ -1,0 +1,93 @@
+{
+  "name": "flag-race",
+  "kind": "flag-race",
+  "about": "16 flag balls race down one long course: pegs, ramps, a short way and a long way, a gate that waits for 8 balls, spinners, bumpers. The first one over the line wins. Pure chance: every ball has the same size, weight and rules.",
+  "seed": 2409,
+  "fps": 30,
+  "maxDuration": 58,
+  "tail": 4.4,
+  "background": {
+    "stops": ["#0b1626", "#0b1626"],
+    "vignette": 0
+  },
+  "bloom": { "strength": 0.12, "radius": 1 },
+  "hook": {
+    "lines": ["16 COUNTRIES, 1 TRACK", "WHO WINS?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [66, 116],
+    "y": 0.078
+  },
+  "counter": { "show": false },
+  "end": {
+    "banner": ["{note}", "{winner} WINS!"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [60, 118],
+    "delay": 0.25,
+    "loop": 0.6
+  },
+  "palette": {
+    "header": "#0b1626",
+    "frame": "#6b4226",
+    "bar": "#f0c48c",
+    "peg": "#ffe6bd",
+    "bumper": "#ffb52e",
+    "bumper2": "#ff6fa8",
+    "spinner": "#ff5d5d",
+    "seesaw": "#4fd1e0",
+    "shut": "#ff4d5e",
+    "open": "#3ddc84",
+    "accent": "#ffd23f",
+    "finish": "#1c5a4a"
+  },
+  "sim": {
+    "flags": ["USA", "IND", "BRA", "IDN", "MEX", "JPN", "GER", "PHI", "TUR", "GBR", "FRA", "PAK", "KOR", "ESP", "ARG", "NGA"],
+    "names": { "GBR": "UK", "USA": "USA", "KOR": "S. Korea" },
+    "avoidLast": ["IND", "PAK"],
+    "ball": 40,
+    "gravity": 900, "maxSpeed": 880,
+    "bpm": [150, 186],
+    "want": [29, 34.5],
+    "course": [
+      { "type": "pegs", "rows": 8, "tint": "#1d4a6b" },
+      { "type": "ramps", "n": 3, "holes": { "1": 0.5 }, "tint": "#4a3277" },
+      { "type": "spinners", "rows": 1, "name": "", "tint": "#4a3277" },
+      { "type": "split", "short": "right", "tint": "#1f5c63" },
+      { "type": "gate", "need": 8, "tint": "#6b2f4f" },
+      { "type": "seesaws", "rows": 3, "tint": "#1f5a46" },
+      { "type": "spinners", "rows": 3, "tint": "#27407f" },
+      { "type": "funnel", "neck": 150, "tint": "#7a3d2a" },
+      { "type": "bumpers", "rows": 5, "tint": "#5a2d6e" },
+      { "type": "pegs", "rows": 4, "name": "LAST PEGS", "tint": "#1d5a5a" }
+    ]
+  },
+  "audio": {
+    "melody": {
+      "tune": "can-can",
+      "on": "note",
+      "instrument": "marimba",
+      "transpose": 12,
+      "gain": -4,
+      "velFrom": "v",
+      "velRef": 900,
+      "velMin": 0.6
+    },
+    "sfx": [
+      { "on": "peg", "sound": "tick", "pitch": 1150, "vary": 0.12, "gain": -15, "max": 14, "velFrom": "v", "velRef": 800, "velMin": 0.25 },
+      { "on": "knock", "sound": "tick", "pitch": 2300, "vary": 0.15, "gain": -20, "max": 12, "velFrom": "v", "velRef": 700, "velMin": 0.25 },
+      { "on": "land", "sound": "pop", "pitch": 210, "vary": 0.12, "gain": -13, "max": 10, "velFrom": "v", "velRef": 700, "velMin": 0.25 },
+      { "on": "bar", "sound": "pop", "pitch": 330, "vary": 0.1, "gain": -12, "max": 8 },
+      { "on": "bump", "sound": "pop", "pitch": 620, "vary": 0.1, "gain": -8, "max": 10 },
+      { "on": "in", "sound": "chip", "scale": [0, 2, 4, 5, 7, 9, 11, 12], "walk": "count", "octaves": 1, "base": 72, "gain": -9 },
+      { "on": "gate", "sound": "thud", "pitch": 90, "gain": -4 },
+      { "on": "beat", "sound": "thud", "scale": [0, 7], "walk": "count", "octaves": 1, "base": 36, "gain": -13 },
+      { "on": "line", "sound": "pop", "pitch": 520, "vary": 0.05, "gain": -12 }
+    ],
+    "beds": [
+      { "type": "whoosh", "curve": "speed", "ref": 1, "gain": -34, "pow": 2 },
+      { "type": "whoosh", "curve": "cheer", "ref": 1.4, "gain": -13, "pow": 1 },
+      { "type": "water", "curve": "cheer", "ref": 1, "gain": -15, "pow": 1 }
+    ],
+    "climax": { "gain": -3, "rise": 1.4, "chord": "major" },
+    "reverb": 0.2
+  }
+}
