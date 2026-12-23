@@ -1,0 +1,75 @@
+{
+  "name": "square-drill",
+  "kind": "square-drill",
+  "about": "Can a drill make a square hole? A bit with three sides (a Reuleaux triangle) can: its tips clear 98.8 percent of the square. The first layer is slow, then it lifts off and shows the hole, comes back and goes faster and faster, right through the Earth and out into the night on the other side. The depth is the real one, the layers are not to scale. The four corners of every layer play Bach's Prelude in C, and at the end they come 130.81 times a second, which is the note C.",
+  "seed": 3,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 4,
+  "background": {
+    "stops": ["#1c3a1a", "#2c5a28", "#1c3a1a"],
+    "vignette": 0.3,
+    "dots": 0
+  },
+  "bloom": {
+    "strength": 0.22,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["CAN A DRILL MAKE", "A SQUARE HOLE?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [84, 122],
+    "y": 0.08,
+    "until": 2.05
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": ["OUT THE OTHER SIDE", "STILL SQUARE!"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [84, 122],
+    "delay": 0.35,
+    "loop": 0.6
+  },
+  "palette": {
+    "grass": "#4da03e",
+    "turf": "#6e7a34",
+    "chalk": "#ffffff",
+    "tip": "#ff9a2e",
+    "gold": "#ffd23f",
+    "miss": "#ff3b30"
+  },
+  "sim": {
+    "side": 740,
+    "centerY": 0.46,
+    "counterY": 0.764,
+    "first": 2.2,
+    "lift": 1.1,
+    "layers": 116,
+    "rate": [2.6, 130.8128],
+    "camera": 0.085,
+    "blur": 26,
+    "blurOver": 44
+  },
+  "audio": {
+    "melody": {"tune": "prelude-in-c", "on": "corner", "instrument": "pizz", "transpose": 12, "gain": 4, "velFrom": "v", "velRef": 1, "velMin": 0, "harmony": false},
+    "sfx": [
+      {"on": "corner", "sound": "tap", "pitch": 660, "velFrom": "b", "velRef": 1, "velMin": 0, "gain": 6, "send": 0.05},
+      {"on": "corner", "sound": "crunch", "pitch": 120, "vary": 0.12, "velFrom": "c", "velRef": 1, "velMin": 0, "gain": -7, "max": 26},
+      {"on": "yes", "sound": "bell", "pitch": 1046.5, "gain": -4},
+      {"on": "slam", "sound": "thud", "pitch": 62, "gain": 0},
+      {"on": "mark", "sound": "bell", "pitch": 1567.98, "gain": -11},
+      {"on": "chirp", "sound": "pop", "pitch": 1450, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -3},
+      {"on": "cricket", "sound": "pop", "pitch": 4300, "gain": -12, "send": 0.3}
+    ],
+    "beds": [
+      {"type": "pad", "notes": [48, 55, 60], "gain": -31, "start": -1.2},
+      {"type": "rumble", "curve": "speed", "ref": 1, "gain": -20, "pow": 0.7},
+      {"type": "whoosh", "curve": "speed", "ref": 1, "gain": -26, "pow": 1.1}
+    ],
+    "climax": {"gain": -2, "rise": 1.5, "riseGain": -15, "chord": "major", "transpose": 0},
+    "reverb": 0.18,
+    "compRatio": 3.5
+  }
+}
