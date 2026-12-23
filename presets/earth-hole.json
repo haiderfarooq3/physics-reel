@@ -1,0 +1,77 @@
+{
+  "name": "earth-hole",
+  "kind": "earth-hole",
+  "about": "What if you jumped through the Earth? A bull in Spain falls into a hole that goes straight through the middle. He doesn't get stuck there, he is fastest there: about 28,460 km/h. Then he gets slower, comes out in New Zealand after 42 minutes with no speed left, looks a sheep in the eye and falls all the way back. Forever: the last frame is the first one.",
+  "facts": true,
+  "seed": 7,
+  "fps": 30,
+  "maxDuration": 30,
+  "tail": 15.6,
+  "background": {
+    "stops": ["#150c3c", "#1a1048"],
+    "vignette": 0,
+    "dots": 0
+  },
+  "bloom": {
+    "strength": 0.1,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["WHAT IF YOU JUMPED", "THROUGH THE EARTH?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [84, 124],
+    "y": 0.08,
+    "until": 2.35,
+    "back": 0.45,
+    "outline": "#140a26"
+  },
+  "counter": {
+    "label": "KM/H",
+    "climaxLabel": "KM/H",
+    "y": 0.762,
+    "size": 128,
+    "labelSize": 58,
+    "color": "#ffffff",
+    "climaxColor": "#ffffff",
+    "labelColor": "#ffe27a",
+    "outline": "#140a26",
+    "glow": "#1c1230",
+    "pop": 0.3
+  },
+  "end": {
+    "banner": [],
+    "loop": 0
+  },
+  "sim": {
+    "gravity": 9.81,
+    "radius": 6371
+  },
+  "audio": {
+    "sfx": [
+      { "on": "note", "sound": "xylo", "pitch": 440, "pitchFrom": "f", "pitchRef": 440, "pitchPow": 1, "pitchMin": 0.2, "pitchMax": 8, "velFrom": "v", "velRef": 1, "gain": -8, "send": 0.25 },
+      { "on": "note", "sound": "marimba", "pitch": 220, "pitchFrom": "f", "pitchRef": 440, "pitchPow": 1, "pitchMin": 0.2, "pitchMax": 8, "velFrom": "v", "velRef": 1, "gain": -13, "send": 0.25 },
+      { "on": "oom", "sound": "bass", "pitch": 440, "pitchFrom": "f", "pitchRef": 440, "pitchPow": 1, "pitchMin": 0.05, "pitchMax": 8, "velFrom": "v", "velRef": 1, "gain": -11 },
+      { "on": "pah", "sound": "pizz", "pitch": 440, "pitchFrom": "f", "pitchRef": 440, "pitchPow": 1, "pitchMin": 0.05, "pitchMax": 8, "velFrom": "v", "velRef": 1, "gain": -18 },
+      { "on": "answer", "sound": "glock", "pitch": 440, "pitchFrom": "f", "pitchRef": 440, "pitchPow": 1, "pitchMin": 0.2, "pitchMax": 8, "gain": -8, "send": 0.4 },
+      { "on": "blink", "sound": "glock", "pitch": 440, "pitchFrom": "f", "pitchRef": 440, "pitchPow": 1, "pitchMin": 0.2, "pitchMax": 8, "gain": -6, "send": 0.5 },
+      { "on": "gulp", "sound": "pop", "pitch": 210, "gain": -3 },
+      { "on": "whee", "sound": "pop", "pitch": 760, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.1, "pitchMax": 4, "velFrom": "v", "velRef": 1, "gain": -7 },
+      { "on": "layer", "sound": "thud", "pitch": 62, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": 1 },
+      { "on": "layer", "sound": "splash", "pitch": 620, "velFrom": "v", "velRef": 1, "gain": -3 },
+      { "on": "turn", "sound": "splash", "pitch": 1500, "gain": -4 },
+      { "on": "out", "sound": "pop", "pitch": 420, "gain": 1 },
+      { "on": "hat", "sound": "pop", "pitch": 640, "gain": -4 },
+      { "on": "chew", "sound": "crunch", "pitch": 260, "velFrom": "v", "velRef": 1, "gain": -13 },
+      { "on": "boing", "sound": "pop", "pitch": 300, "gain": 0 },
+      { "on": "card", "sound": "chip", "pitch": 330, "gain": -3 }
+    ],
+    "beds": [
+      { "type": "whoosh", "curve": "wind", "ref": 1, "gain": -19, "pow": 1.6 },
+      { "type": "rumble", "curve": "heat", "ref": 1, "gain": -13, "pow": 1 }
+    ],
+    "climax": { "gain": 2, "rise": 1.1, "riseGain": -15, "chord": "major", "transpose": 9, "instrument": "glock" },
+    "reverb": 0.18,
+    "limit": 6.5,
+    "compRatio": 1.6
+  }
+}
