@@ -30,16 +30,16 @@
   },
   "hook": {
     "lines": [
-      "THE BALL PLAYS THE SONG",
-      "HOW FAST CAN IT GO?"
+      "YOU KNOW THIS SONG",
+      "WHAT IS IT CALLED?"
     ],
     "colors": [
       "#ffffff",
       "#ffd45a"
     ],
     "sizes": [
-      66,
-      100
+      78,
+      104
     ],
     "y": 0.08
   },
@@ -103,15 +103,15 @@
       4.6,
       123.4708
     ],
-    "span": 26,
+    "span": 20,
     "first": 0.12,
     "path": 418,
     "ball": 34,
     "zoom": 0.62,
     "zoomEnd": 1.06,
     "stripes": [
-      8,
-      16
+      6,
+      12.5
     ],
     "tail": 0.17,
     "beeSize": 172,
