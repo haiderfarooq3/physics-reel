@@ -32,6 +32,7 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - The Sailor's Hornpipe (The College Hornpipe), traditional, in print since about 1757
 - Aquarium from The Carnival of the Animals, Camille Saint-Saëns (1835-1921), 1886 (the notes are in `presets/ocean-depth.json`)
 - Gymnopédie No. 1, Erik Satie (1866-1925), 1888 (the notes are in `presets/picture-pour.json`, after the public-domain score of the Mutopia Project)
+- Auld Lang Syne, traditional, Scotland, first printed with these words in 1799 (the notes are in `presets/year-in-balls.json`; an old print in the public domain: https://imslp.org/wiki/Auld_lang_syne_(Folk_Songs,_Scottish))
 - The falling scale from the Pas de deux in The Nutcracker, Pyotr Ilyich Tchaikovsky (1840-1893), 1892 (the notes are in `engine/sims/domino-chain.js`, the chords in `presets/domino-chain.json`)
 
 The looks (palettes, hook style, counter, banners, shapes) are original to this project. The genre of satisfying physics clips was the inspiration; no footage, images, logos or names from any channel are used.
