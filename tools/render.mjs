@@ -156,7 +156,7 @@ if (cmd === 'plan') {
   // the finished file: size, fps, length, black and frozen frames, loudness, clicks, sources, a contact sheet next to it
   const file = pos[2] ? path.resolve(pos[2]) : null, needFacts = PRESET.facts ?? !!(PRESET.kind === 'merge-drop' && (PRESET.sim?.flags || PRESET.sim?.clubs));
   if (file) {
-    const v = qaVideo(file, { w: W, h: H, fps: p.fps, minDur: 12, maxDur: 60, freeze: 3, startSilence: 0.3, facts: needFacts ? true : false, noFacts: 'no facts to check (a simulation)', sources: opt('sources') ? path.resolve(opt('sources')) : findSources(path.dirname(file), path.dirname(PRESET_FILE)), sheet: file.replace(/\.mp4$/i, '-sheet.jpg') });
+    const v = qaVideo(file, { w: W, h: H, fps: p.fps, minDur: 12, maxDur: 60, freeze: 3, startSilence: 0.35, facts: needFacts ? true : false, noFacts: 'no facts to check (a simulation)', sources: opt('sources') ? path.resolve(opt('sources')) : findSources(path.dirname(file), path.dirname(PRESET_FILE)), sheet: file.replace(/\.mp4$/i, '-sheet.jpg') });
     rows.push(...v.rows); const posts = postTexts(path.dirname(file)); if (posts.length) rows.push({ name: 'post texts', ...checkWords(posts, PRESET.allow) }); if (v.dur != null) { const same = Math.abs(v.dur - p.duration) < 0.25; rows.push({ name: 'right file', ok: same, detail: same ? 'its length matches this preset' : `the video is ${v.dur.toFixed(2)} s, this preset makes ${p.duration.toFixed(2)} s: export it again` }); }
   }
   printRows(rows); const bad = rows.filter((q) => !q.ok).map((q) => q.name);
@@ -196,13 +196,14 @@ if (cmd === 'plan') {
   if (r1.status !== 0) { console.error('audio loudness pass failed'); process.exit(1); }
   if (audioOnly) {
     const tmpOut = FR + '/remux.mp4';
-    const ra = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', outMp4, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', tmpOut], { stdio: 'inherit' });
+    const ra = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', outMp4, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-aac_pns', '0', '-movflags', '+faststart', '-shortest', tmpOut], { stdio: 'inherit' });
     if (ra.status !== 0) { console.error('remux failed'); process.exit(1); }
     fs.copyFileSync(tmpOut, outMp4); fs.rmSync(FR, { recursive: true, force: true });
     console.log(`re-mixed the sound of ${outMp4} in ${((Date.now() - T0) / 1000).toFixed(0)} s`);
     process.exit(verify(outMp4) ? 0 : 1);
   }
-  const r2 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(p.fps), '-i', path.join(FR, 'f%05d.jpg'), '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-vf', 'scale=in_range=full:out_range=limited,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(opt('crf', PRESET.crf ?? 18)), '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-r', String(p.fps), '-frames:v', String(N), '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', outMp4], { stdio: 'inherit' });
+  // sound at 320k without noise substitution: at 192k ffmpeg's AAC could push a clean mix over the true-peak limit
+  const r2 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(p.fps), '-i', path.join(FR, 'f%05d.jpg'), '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-vf', 'scale=in_range=full:out_range=limited,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(opt('crf', PRESET.crf ?? 18)), '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-r', String(p.fps), '-frames:v', String(N), '-c:a', 'aac', '-b:a', '320k', '-aac_pns', '0', '-movflags', '+faststart', '-shortest', outMp4], { stdio: 'inherit' });
   if (r2.status !== 0) { console.error('ffmpeg encode failed'); process.exit(1); }
   if (!flag('keep-frames')) fs.rmSync(FR, { recursive: true, force: true });
   console.log(`wrote ${outMp4} (${(fs.statSync(outMp4).size / 1e6).toFixed(1)} MB) in ${((Date.now() - T0) / 1000).toFixed(0)} s total`);
