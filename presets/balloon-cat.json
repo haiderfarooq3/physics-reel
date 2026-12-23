@@ -1,0 +1,71 @@
+{
+  "name": "balloon-cat",
+  "kind": "balloon-cat",
+  "about": "How many helium balloons lift a cat? The cat weighs 4.5 kg and a balloon carries 10 g, so 450 balloons take all of its weight: the scale says 0.00 and its toes are still on the cushion. Number 451 lifts it over the roofs. Then a woodpecker sits down on top. Cat, balloons and bunch are drawn at one scale.",
+  "facts": true,
+  "seed": 3,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 8.3,
+  "background": { "stops": ["#2f9dfb", "#86d3ff", "#e2f7ff"], "vignette": 0, "dots": 0 },
+  "bloom": { "strength": 0.08, "radius": 1 },
+  "hook": {
+    "lines": ["HOW MANY BALLOONS", "LIFT A CAT?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [88, 146],
+    "y": 0.08,
+    "until": 3.1
+  },
+  "counter": {
+    "label": "BALLOONS",
+    "labelOne": "BALLOON",
+    "y": 0.767,
+    "size": 128,
+    "labelSize": 48,
+    "color": "#ffffff",
+    "labelColor": "#ffe27a",
+    "climaxColor": "#ffd23f",
+    "glow": "#1f1a2e",
+    "pop": 0.12
+  },
+  "end": {
+    "banner": ["451 TO GO UP", "1 BIRD TO COME DOWN"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [104, 120],
+    "delay": 6.1,
+    "loop": 0.5
+  },
+  "sim": { "catGrams": 4500, "liftGrams": 10, "tie": 13.0, "beat": 0.336, "height": 1750 },
+  "audio": {
+    "sfx": [
+      { "on": "mel", "sound": "pizz", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "velFrom": "v", "velRef": 1, "gain": 0, "send": 0.3 },
+      { "on": "mel", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "velFrom": "v", "velRef": 1, "gain": -4 },
+      { "on": "top", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "velFrom": "v", "velRef": 1, "gain": 2, "send": 0.4 },
+      { "on": "high", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "velFrom": "v", "velRef": 1, "gain": -5, "send": 0.4 },
+      { "on": "oom", "sound": "bass", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "gain": -6 },
+      { "on": "pah", "sound": "pizz", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "velFrom": "v", "velRef": 1, "gain": -10 },
+      { "on": "harp", "sound": "pluck", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "velFrom": "v", "velRef": 1, "gain": -7, "send": 0.5 },
+      { "on": "arrive", "sound": "pop", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "velFrom": "v", "velRef": 1, "gain": -9, "max": 26 },
+      { "on": "squeak", "sound": "pop", "pitch": 1150, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -12 },
+      { "on": "boing", "sound": "pluck", "pitch": 146, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.3, "gain": 0 },
+      { "on": "nope", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "gain": -2.5 },
+      { "on": "creak", "sound": "pluck", "pitch": 98, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -17 },
+      { "on": "gone", "sound": "thud", "pitch": 73, "gain": 0 },
+      { "on": "perch", "sound": "tick", "pitch": 900, "gain": -4 },
+      { "on": "tock", "sound": "chip", "pitch": 620, "gain": -4 },
+      { "on": "tock", "sound": "thud", "pitch": 210, "gain": -5 },
+      { "on": "burst", "sound": "crunch", "pitch": 250, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -3, "max": 24 },
+      { "on": "burst", "sound": "pop", "pitch": 420, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -3, "max": 24 },
+      { "on": "whee", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "velFrom": "v", "velRef": 1, "gain": -7 },
+      { "on": "land", "sound": "thud", "pitch": 66, "gain": 3 },
+      { "on": "land", "sound": "splash", "pitch": 420, "gain": -5 }
+    ],
+    "beds": [
+      { "type": "whoosh", "curve": "air", "ref": 1, "gain": -17, "pow": 1.2 }
+    ],
+    "climax": { "gain": 0, "rise": 0.3, "riseGain": -50, "chord": "major", "transpose": 2 },
+    "limit": 6.5,
+    "compRatio": 1.6,
+    "reverb": 0.2
+  }
+}
