@@ -27,6 +27,7 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - William Tell Overture (the gallop of the finale), Gioachino Rossini (1792-1868), 1829
 - Can-Can (Infernal Galop) from Orpheus in the Underworld, Jacques Offenbach (1819-1880), 1858
 - Flight of the Bumblebee from The Tale of Tsar Saltan, Nikolai Rimsky-Korsakov (1844-1908), 1900
+- For He's a Jolly Good Fellow, traditional French melody (Malbrough s'en va-t-en guerre), 18th century
 - The Sailor's Hornpipe (The College Hornpipe), traditional, in print since about 1757
 - Aquarium from The Carnival of the Animals, Camille Saint-Saëns (1835-1921), 1886 (the notes are in `presets/ocean-depth.json`)
 

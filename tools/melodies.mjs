@@ -108,6 +108,17 @@ export const TUNES = {
     pulse: [48, 48, 43, 48, 43, 48, 43, 43, 50, 48, 43, 48, 43, 43, 50, 48, 43, 48, 43, 48, 43, 48, 43, 43, 50, 48, 43, 48, 43, 43, 50, 48, 43,
       45, 52, 45, 52, 45, 40, 45, 52, 45, 52, 45, 52, 45, 50, 43, 50, 48, 43, 48, 43, 43, 50, 48],
   },
+  'jolly-good-fellow': {
+    title: "For He's a Jolly Good Fellow (the French tune is Malbrough s'en va-t-en guerre)", by: 'traditional French melody, 18th century', bpm: 324, key: 'C', root: 48,
+    // 6/8, written in eighths: 324 of them a minute are 108 beats. An upbeat, the verse (8 bars, notes 2 to 31), "and so say all of us" (4 bars).
+    // The pulse has one note per eighth, bass then twice the chord, so it goes oom-pah-pah
+    notes: `C4/1 | E4/2 E4/1 E4/1 D4/1 E4/1 | F4/3 E4/2 E4/1 | D4/2 D4/1 D4/1 C4/1 D4/1 | E4/3 C4/2 C4/1 |
+            E4/2 E4/1 E4/1 D4/1 E4/1 | F4/3 A4/2 A4/1 | G4/1 G4/1 G4/1 F4/2 D4/1 | C4/5 G4/1 |
+            G4/2 E4/1 A4/2 A4/1 | G4/3 G4/2 G4/1 | G4/2 E4/1 A4/2 A4/1 | G4/3 G4/2`,
+    pulse: [65, 48, 64, 67, 43, 64, 67, 41, 65, 69, 48, 64, 67, 43, 59, 65, 50, 59, 65, 48, 64, 67, 43, 64, 67,
+      48, 64, 67, 46, 64, 67, 45, 65, 69, 41, 65, 69, 43, 64, 67, 43, 59, 65, 48, 64, 67, 43, 64, 67,
+      48, 64, 67, 41, 65, 69, 48, 64, 67, 43, 64, 67, 48, 64, 67, 41, 65, 69, 48, 64, 67, 43, 59],
+  },
   'bumblebee': {
     title: 'Flight of the Bumblebee (opening)', by: 'Nikolai Rimsky-Korsakov (1844-1908), The Tale of Tsar Saltan, 1900', bpm: 144, key: 'Am', root: 45,
     // bars 1 to 22 of the piano reduction printed in 1900, then the main part once more an octave higher, the way it comes back later in the piece

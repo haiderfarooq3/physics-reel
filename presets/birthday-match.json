@@ -1,0 +1,188 @@
+{
+  "name": "birthday-match",
+  "kind": "birthday-match",
+  "about": "People jump into a room one by one. The floor is a year of 365 days in twelve coloured months, and everybody lands on their birthday. How many until two of them share a day? Then the same thing in 1,000 rooms, as a house whose windows light up, and in the 32 real squads of two football World Cups.",
+  "facts": true,
+  "seed": 7,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 3.36,
+  "background": { "stops": ["#0a0e22", "#141a3c", "#0a0e22"], "glow": "#4a4fd0", "glowAt": [0.5, 0.3], "glowSize": 0.5, "glowAlpha": 0.22, "vignette": 0.35 },
+  "bloom": { "strength": 0.14, "radius": 1 },
+  "hook": {
+    "lines": ["HOW MANY PEOPLE UNTIL", "2 SHARE A BIRTHDAY?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [78, 102],
+    "y": 0.0755,
+    "until": 2.95,
+    "back": 0.32
+  },
+  "counter": { "show": false },
+  "end": { "banner": [], "delay": 0.12, "loop": 0, "fadeOut": 0.12 },
+  "palette": {
+    "months": ["#5ab4ff", "#6f8dff", "#2fd6c0", "#45d86a", "#a4e23c", "#ffe03a", "#ffb52e", "#ff8a35", "#ff5e4d", "#ff4f97", "#c862f5", "#8a78ff"],
+    "gold": "#ffd23f"
+  },
+  "sim": {
+    "rooms": 1000,
+    "lead": 0.55,
+    "tempo": [[0, 0.7], [6, 0.85], [8, 0.64], [13.6667, 6.25], [14, 0.56]],
+    "land": [2, 4, 7, 8, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31],
+    "tests": [
+      {
+        "name": "2014",
+        "list": "10 JUNE 2014",
+        "groups": [
+          ["BRAZIL", "25 JUL"], ["CROATIA"], ["MEXICO"], ["CAMEROON", "23 MAR"],
+          ["SPAIN", "8 JAN"], ["NETHERLANDS", "22 JUL"], ["CHILE"], ["AUSTRALIA", "8 APR"],
+          ["COLOMBIA", "13 JAN"], ["GREECE"], ["IVORY COAST"], ["JAPAN"],
+          ["URUGUAY"], ["COSTA RICA"], ["ENGLAND"], ["ITALY"],
+          ["SWITZERLAND", "16 JAN"], ["ECUADOR"], ["FRANCE", "13 FEB"], ["HONDURAS", "29 JUL"],
+          ["ARGENTINA", "22 FEB"], ["BOSNIA", "20 JUN"], ["IRAN", "1 FEB"], ["NIGERIA", "12 DEC"],
+          ["GERMANY"], ["PORTUGAL"], ["GHANA"], ["USA", "28 JAN"],
+          ["BELGIUM"], ["ALGERIA"], ["RUSSIA", "14 JUL"], ["SOUTH KOREA", "27 FEB"]
+        ]
+      },
+      {
+        "name": "2018",
+        "list": "12 JUNE 2018",
+        "groups": [
+          ["RUSSIA", "17 OCT"], ["SAUDI ARABIA"], ["EGYPT"], ["URUGUAY"],
+          ["PORTUGAL", "5 FEB"], ["SPAIN", "8 JAN"], ["MOROCCO", "25 FEB"], ["IRAN", "6 SEP"],
+          ["FRANCE", "28 MAR"], ["AUSTRALIA", "16 DEC"], ["PERU", "26 OCT"], ["DENMARK"],
+          ["ARGENTINA"], ["ICELAND"], ["CROATIA", "6 MAY"], ["NIGERIA", "16 DEC"],
+          ["BRAZIL", "9 AUG"], ["SWITZERLAND"], ["COSTA RICA", "18 FEB"], ["SERBIA"],
+          ["GERMANY", "3 SEP"], ["MEXICO"], ["SWEDEN"], ["SOUTH KOREA", "27 FEB"],
+          ["BELGIUM"], ["PANAMA"], ["TUNISIA"], ["ENGLAND", "28 MAY"],
+          ["SENEGAL"], ["COLOMBIA"], ["JAPAN"], ["POLAND", "29 JAN"]
+        ]
+      }
+    ],
+    "words": {
+      "note": "SIMULATION: EVERY DAY EQUALLY LIKELY, NO 29 FEB",
+      "real": "REAL BIRTHDAYS, OFFICIAL LIST OF {list}",
+      "guess": { "lines": ["A YEAR HAS 365 DAYS", "TAKE A GUESS!"], "sizes": [74, 104] },
+      "ten": { "lines": ["{ten} PEOPLE", "NOTHING YET"], "sizes": [80, 100], "flash": true },
+      "all": { "lines": ["EVERYBODY IS COMPARED", "WITH EVERYBODY"], "sizes": [74, 100] },
+      "near": { "lines": ["SO CLOSE!", "ONE DAY APART"], "colors": ["#ffffff", "#ff9a4d"], "sizes": [80, 100], "flash": true },
+      "match": { "lines": ["PERSON {n}:", "SAME BIRTHDAY!"], "sizes": [78, 102], "flash": true },
+      "pairs": { "lines": ["ONLY {n} PEOPLE, BUT", "{pairs} PAIRS"], "sizes": [74, 106], "flash": true },
+      "rooms": { "lines": ["WAS THAT A FLUKE?", "FILL {rooms} ROOMS"], "sizes": [74, 102] },
+      "half": { "lines": ["{people} PEOPLE: A MATCH IN", "{on} OF {rooms} ROOMS"], "sizes": [72, 100], "flash": true },
+      "test": { "lines": ["REAL TEST: WORLD CUP {first}", "{groups} TEAMS OF 23 PLAYERS"], "sizes": [74, 84] },
+      "result": { "lines": ["{found} OF {groups} TEAMS", "EXACTLY HALF!"], "sizes": [80, 102], "flash": true },
+      "next": { "lines": ["4 YEARS LATER:", "WORLD CUP {second}"], "sizes": [76, 100] },
+      "last": { "lines": ["{first}: {found} OF {groups} TEAMS", "{second}: {again} OF {groups} AGAIN!"], "sizes": [84, 96], "flash": true },
+      "legend": "= MATCH",
+      "each": ["PEOPLE", "PER ROOM"],
+      "hit": ["SHARED", "BIRTHDAY"]
+    }
+  },
+  "audio": {
+    "melody": {
+      "tune": "jolly-good-fellow",
+      "on": "note",
+      "order": [[1, 31, 0], [32, 45, 6], [1, 31, 78], [25, 31, 90]],
+      "instrument": "marimba",
+      "transpose": 12,
+      "velFrom": "v",
+      "velRef": 1,
+      "harmonyFrom": 1,
+      "gain": -4,
+      "velMin": 0.4
+    },
+    "sfx": [
+      {
+        "on": "bass",
+        "sound": "bass",
+        "pitch": 440,
+        "pitchFrom": "f",
+        "pitchRef": 440,
+        "pitchPow": 1,
+        "pitchMin": 0.01,
+        "pitchMax": 100,
+        "gain": -8,
+        "send": 0.1,
+        "velFrom": "v",
+        "velRef": 1
+      },
+      {
+        "on": "pah",
+        "sound": "pizz",
+        "pitch": 440,
+        "pitchFrom": "f",
+        "pitchRef": 440,
+        "pitchPow": 1,
+        "pitchMin": 0.01,
+        "pitchMax": 100,
+        "gain": -15,
+        "send": 0.2,
+        "velFrom": "v",
+        "velRef": 1
+      },
+      { "on": "land", "sound": "pop", "pitch": 290, "vary": 0.08, "gain": -11 },
+      {
+        "on": "roll",
+        "sound": "marimba",
+        "pitch": 440,
+        "pitchFrom": "f",
+        "pitchRef": 440,
+        "pitchPow": 1,
+        "pitchMin": 0.01,
+        "pitchMax": 100,
+        "velFrom": "v",
+        "velRef": 1,
+        "velMin": 0.1,
+        "gain": -14
+      },
+      { "on": "boom", "sound": "thud", "pitch": 52, "gain": 0, "vel": 1, "send": 0.4 },
+      {
+        "on": "cheer",
+        "sound": "bell",
+        "pitch": 440,
+        "pitchFrom": "f",
+        "pitchRef": 440,
+        "pitchPow": 1,
+        "pitchMin": 0.01,
+        "pitchMax": 100,
+        "gain": -7,
+        "send": 0.4
+      },
+      { "on": "popper", "sound": "splash", "pitch": 1500, "gain": -8, "vel": 1, "send": 0.35 },
+      {
+        "on": "web",
+        "sound": "glock",
+        "pitch": 440,
+        "pitchFrom": "f",
+        "pitchRef": 440,
+        "pitchPow": 1,
+        "pitchMin": 0.01,
+        "pitchMax": 100,
+        "gain": -17,
+        "send": 0.35
+      },
+      { "on": "floor", "sound": "tick", "pitch": 820, "velFrom": "v", "velRef": 1, "gain": -14, "max": 22 },
+      { "on": "half", "sound": "bell", "pitch": 1046.5, "gain": -7, "send": 0.4 },
+      {
+        "on": "yes",
+        "sound": "glock",
+        "pitch": 440,
+        "pitchFrom": "f",
+        "pitchRef": 440,
+        "pitchPow": 1,
+        "pitchMin": 0.01,
+        "pitchMax": 100,
+        "gain": -12,
+        "send": 0.35
+      },
+      { "on": "no", "sound": "tick", "pitch": 420, "gain": -21 },
+      { "on": "result", "sound": "bell", "pitch": 783.99, "gain": -7, "send": 0.4 }
+    ],
+    "beds": [
+      { "type": "whoosh", "curve": "go", "ref": 1, "gain": -19, "pow": 1.1 },
+      { "type": "pad", "notes": [48, 55, 60, 64], "gain": -30, "in": 0.6, "out": 0.6 }
+    ],
+    "climax": { "gain": -5, "rise": 1.2, "riseGain": -25, "chord": "major", "instrument": "bell", "transpose": 0 },
+    "reverb": 0.2
+  }
+}
