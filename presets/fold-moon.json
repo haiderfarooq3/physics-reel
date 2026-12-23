@@ -1,0 +1,95 @@
+{
+  "name": "fold-moon",
+  "kind": "fold-moon",
+  "about": "How many folds to reach the Moon? One sheet of paper, 0.1 mm thick, is folded 42 times. Every fold doubles the stack and the camera backs out by 2, past a mug, a cat, a person, a house, the tallest building, Mount Everest and the edge of space, all at their true height. 41 folds are 57 percent of the way, fold 42 does the rest and wakes the Moon up. One beat of the Moonlight Sonata per fold.",
+  "facts": true,
+  "seed": 7,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 6.0,
+  "background": {
+    "stops": ["#6b3f1d", "#6b3f1d"],
+    "vignette": 0,
+    "dots": 0
+  },
+  "bloom": {
+    "strength": 0.1,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["HOW MANY FOLDS", "TO REACH THE MOON?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [104, 116],
+    "y": 0.08,
+    "until": 9.3,
+    "back": 0.42
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": [],
+    "loop": 0
+  },
+  "palette": {
+    "wood": "#c27b3f",
+    "paper": "#fffdf6",
+    "side": "#a9b9da",
+    "gold": "#ffd23f"
+  },
+  "sim": {
+    "sheet": 0.0001,
+    "first": 0.36,
+    "gaps": [[1, 0.78], [4, 0.57], [8, 0.42], [14, 0.345], [20, 0.305], [30, 0.25], [40, 0.18]],
+    "hold": 1.6,
+    "slam": 0.8,
+    "stay": 3.05,
+    "rewind": 1.75,
+    "tall": 600,
+    "yaw": 18,
+    "beside": [["mug", 0.095, -0.066], ["cat", 0.3, 0.165], ["person", 1.7, -1.02], ["house", 8, -9.6], ["liberty", 93, 64], ["burj", 828, -440], ["everest", 8849, 7600]],
+    "plane": [10700, 25.4, 28.7],
+    "music": {
+      "transpose": 12,
+      "thin": 0.25,
+      "triplets": "G#3 C#4 E4, G#3 C#4 E4, G#3 C#4 E4, G#3 C#4 E4 | G#3 C#4 E4, G#3 C#4 E4, G#3 C#4 E4, G#3 C#4 E4 | A3 C#4 E4, A3 C#4 E4, A3 D4 F#4, A3 D4 F#4 | G#3 B#3 F#4, G#3 C#4 E4, G#3 C#4 D#4, F#3 B#3 D#4 | E3 G#3 C#4, G#3 C#4 E4, G#3 C#4 E4, G#3 C#4 E4 | G#3 D#4 F#4, G#3 D#4 F#4, G#3 D#4 F#4, G#3 D#4 F#4 | G#3 C#4 E4, G#3 C#4 E4, A3 C#4 F#4, A3 C#4 F#4 | G#3 B3 E4, G#3 B3 E4, A3 B3 D#4, A3 B3 D#4 | G#3 B3 E4, G#3 B3 E4, G#3 B3 E4, G#3 B3 E4 | G3 B3 E4, G3 B3 E4, G3 B3 E4, G3 B3 E4 | G3 B3 F4",
+      "melody": [[20, "G#4", 0.75], [20.75, "G#4", 0.55], [21, "G#4", 0.95], [24, "G#4", 0.75], [24.75, "G#4", 0.55], [25, "G#4", 0.95], [27, "A4", 0.95], [29, "G#4", 0.95], [31, "F#4", 0.9], [32, "B4", 0.95], [33, "E4", 0.95], [40, "G4", 0.85], [40.75, "G4", 0.6], [41, "G4", 1]],
+      "bass": [[1, "C#2"], [5, "B1"], [9, "A1"], [11, "F#1"], [13, "G#1"], [15, "G#1"], [17, "C#2"], [21, "B#1"], [25, "C#2"], [27, "F#1"], [29, "B1"], [31, "B1"], [33, "E2"], [37, "E2"], [41, "D2"], [42, "C2"]],
+      "pickup": ["F#3", "B#3", "D#4"],
+      "chord": ["C3", "G3", "C4", "E4", "G4", "C5", "E5", "G5", "C6"],
+      "last": ["C7", "G6", "E6", "C6", "G5", "E5", "C6", "G5", "E5", "C5", "G4", "E4", "C5", "G4", "E4", "C4", "G3"]
+    }
+  },
+  "audio": {
+    "sfx": [
+      { "on": "tune", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 5000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -11, "send": 0.4 },
+      { "on": "tune", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 5000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -12, "send": 0.25 },
+      { "on": "sing", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 5000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -10, "send": 0.5 },
+      { "on": "low", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 5000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -16, "send": 0.35 },
+      { "on": "fall", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 5000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -8, "send": 0.35 },
+      { "on": "snap", "sound": "tick", "pitch": 1900, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -6 },
+      { "on": "snap", "sound": "splash", "pitch": 2600, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -15 },
+      { "on": "knock", "sound": "thud", "pitch": 105, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -13 },
+      { "on": "lift", "sound": "splash", "pitch": 1500, "velFrom": "v", "velRef": 1, "gain": -17 },
+      { "on": "creak", "sound": "chip", "pitch": 210, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -8 },
+      { "on": "grand", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 5000, "gain": -4, "send": 0.5 },
+      { "on": "grand", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 40, "pitchMax": 5000, "gain": -3, "send": 0.4 },
+      { "on": "slam", "sound": "thud", "pitch": 58, "gain": 5, "send": 0.4 },
+      { "on": "slam", "sound": "crunch", "pitch": 120, "gain": -2 },
+      { "on": "squeak", "sound": "pop", "pitch": 1150, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -5 },
+      { "on": "hop", "sound": "pop", "pitch": 420, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -7 },
+      { "on": "wake", "sound": "pop", "pitch": 760, "gain": -3 },
+      { "on": "blink", "sound": "pop", "pitch": 980, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -6 },
+      { "on": "boing", "sound": "pop", "pitch": 300, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": 0 },
+      { "on": "slap", "sound": "tick", "pitch": 1500, "gain": 0 },
+      { "on": "slap", "sound": "thud", "pitch": 120, "gain": -3 }
+    ],
+    "beds": [
+      { "type": "whoosh", "curve": "air", "ref": 1, "gain": -21, "pow": 1.3 }
+    ],
+    "climax": { "gain": 0, "rise": 0.75, "riseGain": -24, "chord": "major", "transpose": 0 },
+    "reverb": 0.24,
+    "limit": 9,
+    "compRatio": 1.6
+  }
+}

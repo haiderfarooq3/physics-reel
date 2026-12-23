@@ -34,6 +34,7 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - Gymnopédie No. 1, Erik Satie (1866-1925), 1888 (the notes are in `presets/picture-pour.json`, after the public-domain score of the Mutopia Project)
 - Auld Lang Syne, traditional, Scotland, first printed with these words in 1799 (the notes are in `presets/year-in-balls.json`; an old print in the public domain: https://imslp.org/wiki/Auld_lang_syne_(Folk_Songs,_Scottish))
 - The Blue Danube, Johann Strauss II (1825-1899), 1867 (the notes are in `engine/sims/balloon-cat.js`)
+- Moonlight Sonata (Piano Sonata No. 14, first movement), Ludwig van Beethoven (1770-1827), 1801 (the notes are in `presets/fold-moon.json`)
 - The falling scale from the Pas de deux in The Nutcracker, Pyotr Ilyich Tchaikovsky (1840-1893), 1892 (the notes are in `engine/sims/domino-chain.js`, the chords in `presets/domino-chain.json`)
 
 The looks (palettes, hook style, counter, banners, shapes) are original to this project. The genre of satisfying physics clips was the inspiration; no footage, images, logos or names from any channel are used.
