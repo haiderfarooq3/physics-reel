@@ -1,0 +1,102 @@
+{
+  "name": "ring-tune",
+  "kind": "ring-tune",
+  "about": "A ball bounces round the inside of a ring. Every hit plays the next note of Flight of the Bumblebee and makes the ring about 1% smaller, so the tune speeds up from 4 notes a second until you know it. At 180 hits a second, about as fast as a bumblebee beats its wings, the ring pops and the ball turns out to be the bee.",
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 60,
+  "tail": 4.6,
+  "background": {
+    "stops": ["#0b0616", "#170c2a", "#0b0616"],
+    "glow": "#5a2a8a",
+    "glowAt": [0.5, 0.458],
+    "glowSize": 0.5,
+    "glowAlpha": 0.34,
+    "vignette": 0.5,
+    "dots": 60,
+    "dotColor": "#ffd98a",
+    "dotAlpha": 0.12
+  },
+  "bloom": { "strength": 0.4, "radius": 1.1 },
+  "hook": {
+    "lines": ["EVERY HIT PLAYS THE NEXT NOTE", "NAME THE SONG"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [62, 122],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "HITS A SECOND",
+    "climaxLabel": "A SECOND, LIKE A BEE'S WINGS",
+    "decimals": 1,
+    "decimalsBelow": 20,
+    "y": 0.768,
+    "size": 150,
+    "labelSize": 50,
+    "color": "#ffffff",
+    "labelColor": "#ffd23f",
+    "glow": "#ffb000",
+    "climaxColor": "#ffd23f",
+    "pop": 0.05
+  },
+  "end": {
+    "banner": ["FLIGHT OF THE", "BUMBLEBEE"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [88, 158],
+    "delay": 0.3,
+    "loop": 0.6
+  },
+  "palette": {
+    "whirl": ["#ff7a00", "#ff9d0a", "#ffbe1a", "#ffd84a"],
+    "arms": [1, 0, 1, 0, 1, 0],
+    "dark": "#1d1208",
+    "inside": "#0a0612",
+    "ring": "#fff4cf",
+    "glow": "#ffb000",
+    "ball": "#ffcc1f",
+    "ink": "#1a1208",
+    "comb": "#ffcf5a"
+  },
+  "sim": {
+    "rate": [4.4, 180],
+    "span": 26,
+    "first": 0.12,
+    "path": 418,
+    "ball": 32,
+    "zoom": 0.62,
+    "zoomEnd": 1.06,
+    "stripes": [9, 19],
+    "tail": 0.17,
+    "beeSize": 150,
+    "blur": 34,
+    "blurOver": 46,
+    "centerY": 0.458
+  },
+  "audio": {
+    "melody": {
+      "tune": "bumblebee",
+      "on": "hit",
+      "instrument": "xylo",
+      "gain": -3,
+      "velFrom": "v",
+      "velRef": 1,
+      "velMin": 0,
+      "harmony": false,
+      "backing": [
+        { "from": 49, "every": 4, "steps": [[45, 57], [52, 64], [57], [52, 64]], "gain": -4.5 },
+        { "from": 113, "every": 4, "steps": [[50, 57], [57, 62], [50], [57, 62]], "gain": -4.5 },
+        { "from": 177, "every": 4, "steps": [[45, 57], [52, 64], [57], [52, 64]], "gain": -4.5 },
+        { "from": 241, "every": 4, "steps": [[50, 57], [57, 62], [50], [57, 62]], "gain": -4.5 }
+      ]
+    },
+    "sfx": [
+      { "on": "hit", "sound": "tap", "pitch": 760, "velFrom": "b", "velRef": 1, "velMin": 0, "gain": 8.5, "send": 0.05 },
+      { "on": "wing", "sound": "tap", "pitch": 760, "velFrom": "v", "velRef": 1, "velMin": 0, "gain": -5, "send": 0.08 }
+    ],
+    "beds": [
+      { "type": "pad", "notes": [45, 57, 64], "gain": -30, "start": -1.2 },
+      { "type": "whoosh", "curve": "rate", "ref": 180, "gain": -22, "pow": 1.2 }
+    ],
+    "climax": { "gain": -2, "rise": 1.6, "riseGain": -10, "chord": "minor", "transpose": 0 },
+    "reverb": 0.18
+  }
+}

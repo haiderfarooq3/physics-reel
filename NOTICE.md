@@ -23,5 +23,6 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - Greensleeves, traditional English melody
 - Canon in D, Johann Pachelbel (1653-1706)
 - Can-Can (Infernal Galop) from Orpheus in the Underworld, Jacques Offenbach (1819-1880), 1858
+- Flight of the Bumblebee from The Tale of Tsar Saltan, Nikolai Rimsky-Korsakov (1844-1908), 1900
 
 The looks (palettes, hook style, counter, banners, shapes) are original to this project. The genre of satisfying physics clips was the inspiration; no footage, images, logos or names from any channel are used.

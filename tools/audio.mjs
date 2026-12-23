@@ -16,6 +16,10 @@ const I = {
   glock(f, v) { const n = Math.floor(1.4 * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR, a = Math.min(1, t / 0.001); o[i] = v * a * (Math.sin(TAU * f * t) * Math.exp(-t / 0.45) + 0.25 * Math.sin(TAU * f * 2.76 * t) * Math.exp(-t / 0.12) + 0.12 * Math.sin(TAU * f * 5.4 * t) * Math.exp(-t / 0.04)); } return o; },
   marimba(f, v) { const n = Math.floor(1.0 * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR; o[i] = v * Math.min(1, t / 0.001) * (Math.sin(TAU * f * t) * Math.exp(-t / 0.32) + 0.35 * Math.sin(TAU * f * 3.93 * t) * Math.exp(-t / 0.05) + 0.1 * Math.sin(TAU * f * 9.2 * t) * Math.exp(-t / 0.012)); } return o; },
   pluck(f, v, rnd) { const n = Math.floor(1.5 * SR), o = new Float32Array(n), p = Math.max(2, Math.round(SR / f)), buf = new Float32Array(p); for (let i = 0; i < p; i++) buf[i] = rnd(); let k = 0; for (let i = 0; i < n; i++) { const a = buf[k], b = buf[(k + 1) % p]; buf[k] = 0.997 * 0.5 * (a + b); o[i] = a * v * 0.8; k = (k + 1) % p; } return o; },
+  // a xylophone bar: short and clear, for fast runs
+  xylo(f, v) { const n = Math.floor(0.7 * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR; o[i] = v * Math.min(1, t / 0.0008) * (Math.sin(TAU * f * t) * Math.exp(-t / 0.17) + 0.42 * Math.sin(TAU * f * 3 * t) * Math.exp(-t / 0.055) + 0.14 * Math.sin(TAU * f * 6.1 * t) * Math.exp(-t / 0.014)); } return o; },
+  // one tap, the same every time: 100 or more a second melt into a buzz whose pitch is the number of taps a second
+  tap(f, v) { const n = Math.floor(0.045 * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR; o[i] = v * Math.min(1, t / 0.0002) * (0.8 * Math.sin(TAU * f * t) * Math.exp(-t / 0.003) + 0.75 * Math.sin(TAU * f * 0.42 * t) * Math.exp(-t / 0.008) + 0.3 * Math.sin(TAU * f * 2.3 * t) * Math.exp(-t / 0.0011)); } return o; },
   bass(f, v) { const n = Math.floor(0.45 * SR), o = new Float32Array(n); let ph = 0; for (let i = 0; i < n; i++) { const t = i / SR; ph = (ph + f / SR) % 1; const tri = 4 * Math.abs(ph - 0.5) - 1; o[i] = v * (0.6 * tri + 0.6 * Math.sin(TAU * f * t)) * env(t, 0.004, 0.16); } return o; },
   tick(f, v, rnd) { const n = Math.floor(0.035 * SR), o = new Float32Array(n); let lp = 0; for (let i = 0; i < n; i++) { const t = i / SR, x = rnd(); lp += 0.45 * (x - lp); o[i] = v * (0.55 * (x - lp) * Math.exp(-t / 0.0035) + 0.55 * Math.sin(TAU * f * t) * env(t, 0.0005, 0.01)); } return o; },
   pop(f, v) { const n = Math.floor(0.14 * SR), o = new Float32Array(n); let ph = 0; for (let i = 0; i < n; i++) { const t = i / SR; ph += TAU * f * (1 + 1.4 * Math.exp(-t / 0.011)) / SR; o[i] = v * Math.sin(ph) * env(t, 0.0008, 0.045); } return o; },
@@ -24,7 +28,7 @@ const I = {
   chip(f, v, rnd) { const n = Math.floor(0.6 * SR), o = new Float32Array(n); for (let i = 0; i < n; i++) { const t = i / SR; o[i] = v * (Math.sin(TAU * f * t) * env(t, 0.0005, 0.12) + 0.5 * Math.sin(TAU * f * 2.43 * t) * env(t, 0.0005, 0.05) + 0.4 * rnd() * Math.exp(-t / 0.002)); } return o; },
   splash(f, v, rnd) { const n = Math.floor(0.3 * SR), o = new Float32Array(n); let low = 0, band = 0; for (let i = 0; i < n; i++) { const t = i / SR, fc = f * (1 + 2 * Math.exp(-t / 0.03)), k = 2 * Math.sin(Math.PI * Math.min(0.45, fc / SR)); const hi = rnd() - low - 0.4 * band; band += k * hi; low += k * band; o[i] = v * band * env(t, 0.002, 0.07); } return o; },
 };
-const PERC = new Set(['tick', 'pop', 'thud', 'crunch', 'chip', 'splash']);
+const PERC = new Set(['tick', 'tap', 'pop', 'thud', 'crunch', 'chip', 'splash']);
 
 class Mix {
   constructor(dur) { this.n = Math.ceil((dur + 3) * SR); this.L = new Float32Array(this.n); this.R = new Float32Array(this.n); this.wL = new Float32Array(this.n); this.wR = new Float32Array(this.n); }
@@ -70,6 +74,9 @@ export function renderAudio({ events, curves = {}, preset, duration, fps = 30 })
         const n = notes[k % notes.length], pass = Math.floor(k / notes.length), vel = M.velFrom ? clamp((e[M.velFrom] || 0) / (M.velRef || 1), M.velMin ?? 0.45, 1) : 0.85;
         play(e.t, inst, hz(n.midi + tr), vel, M.gain ?? -4, panOf(e) * 0.5);
         if ((pass >= 1 || (M.harmonyFrom && k + 1 >= M.harmonyFrom)) && M.harmony !== false) { play(e.t, inst, hz(n.midi + tr - 12), vel * 0.6, (M.gain ?? -4) - 5, -panOf(e) * 0.5); }
+        // backing: { from, every, steps } per part, counted in notes, so the beat speeds up together with the tune
+        const part = (M.backing || []).filter((q) => k + 1 >= q.from).pop();
+        if (part && part.steps && (k + 1 - part.from) % (part.every ?? 4) === 0) for (const m of part.steps[((k + 1 - part.from) / (part.every ?? 4)) % part.steps.length]) play(e.t, part.instrument || 'pluck', hz(m), vel * (part.vel ?? 0.9), part.gain ?? -9, 0, 0.3);
         k++;
       }
     } else {
