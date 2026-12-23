@@ -62,6 +62,12 @@ export const TUNES = {
     notes: `A4/1 | C5/2 D5/1 | E5/1.5 F5/0.5 E5/1 | D5/2 B4/1 | G4/1.5 A4/0.5 B4/1 | C5/2 A4/1 | A4/1.5 G#4/0.5 A4/1 | B4/2 G#4/1 | E4/2 A4/1 |
             C5/2 D5/1 | E5/1.5 F5/0.5 E5/1 | D5/2 B4/1 | G4/1.5 A4/0.5 B4/1 | C5/1.5 B4/0.5 A4/1 | G#4/1.5 F#4/0.5 G#4/1 | A4/3`,
   },
+  'can-can': {
+    title: 'Can-Can (Infernal Galop)', by: 'Jacques Offenbach (1819-1880), Orpheus in the Underworld, 1858', bpm: 150, key: 'C', root: 48,
+    notes: `C4/2 D4/0.5 F4/0.5 E4/0.5 D4/0.5 | G4/1 G4/1 G4/0.5 A4/0.5 E4/0.5 F4/0.5 | D4/1 D4/1 D4/0.5 F4/0.5 E4/0.5 D4/0.5 | C4/0.5 C5/0.5 B4/0.5 A4/0.5 G4/0.5 F4/0.5 E4/0.5 D4/0.5 |
+            C4/2 D4/0.5 F4/0.5 E4/0.5 D4/0.5 | G4/1 G4/1 G4/0.5 A4/0.5 E4/0.5 F4/0.5 | D4/1 D4/1 D4/0.5 F4/0.5 E4/0.5 D4/0.5 | C4/0.5 G4/0.5 D4/0.5 E4/0.5 C4/1 R/1`,
+    pulse: [36, 43],
+  },
   'canon': {
     title: 'Canon in D (first entries)', by: 'Johann Pachelbel (1653-1706)', bpm: 60, key: 'D', root: 50,
     notes: `F#5/2 E5/2 D5/2 C#5/2 | B4/2 A4/2 B4/2 C#5/2 | D5/2 C#5/2 B4/2 A4/2 | G4/2 F#4/2 G4/2 E4/2`,

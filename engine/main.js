@@ -37,7 +37,7 @@ try {
   const overlay = makeOverlay(preset, W, H);
   let sim = null, simF = 0;
   const seek = (target) => { if (!sim || target < simF) { sim = make(); sim.plannedClimax = climax; simF = 0; } while (simF < target) { sim.step(); simF++; } };
-  const st = (fr) => ({ t: fr / fps, count: sim.count, countAt: sim.countAt, climax, duration: frames / fps, winner: sim.winner });
+  const st = (fr) => ({ t: fr / fps, count: sim.count, countAt: sim.countAt, climax, duration: frames / fps, winner: sim.winner, note: sim.note });
 
   // the loop: over the last `end.loop` seconds (0.6 unless the preset says otherwise; false = fade to black) the
   // picture blends into the first frame, so the Short starts again without a jump
@@ -72,8 +72,10 @@ try {
     if (out > 0) { words = words || sheet(); const g = words.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); overlay.draw(g, st(fr)); lay(words, out); }
     lay(firstWords, ss(k * 2 - 1));
   };
-  window.textBoxes = (fr) => { seek(fr); return overlay.boxes(st(fr)); };
+  window.textBoxes = (fr) => { seek(fr); return [...overlay.boxes(st(fr)), ...(sim.boxes ? sim.boxes(fr / fps) : [])]; };
   window.simState = (fr) => { seek(fr); return sim.checksum(); };
+  // many seeds, sim only: how each run ends and, for sims that rate their own runs (info().score), how good it is
+  window.scanSeeds = (a, b) => { const out = []; for (let seed = a; seed <= b; seed++) { const m = kind.create({ preset: { ...preset, seed }, W, H, fps, format: FORMAT }); let k = 0; while (k < maxF && m.climax == null) { m.step(); k++; } const i = m.info ? m.info() : {}; out.push({ seed, climax: m.climax, score: i.score ?? null, line: i.line ?? `count ${m.count}` }); } return out; };
   window.TIMELINE = { width: W, height: H, fps, frames, duration: frames / fps, climax, planMs: window.PLAN.planMs, loop: loopN / fps };
   window.READY = true;
 } catch (e) {

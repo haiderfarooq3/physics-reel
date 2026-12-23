@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // physics-reel renderer: plan, stills, checks and the final export, all through headless Chromium (GPU when available).
 //   node tools/render.mjs plan   <preset> [--seeds 1-20] [--format F]
+//   node tools/render.mjs scan   <preset> [--seeds 1-300] [--top 12] [--workers 2]   many seeds in the real browser, best first
 //   node tools/render.mjs still  <preset> <t1,t2,..|auto> <out.png> [--format 9:16|16:9] [--scale 0.3] [--cols 5]
 //   node tools/render.mjs check  <preset> [out.mp4] [--sources sources.md] [--format F]   one PASS or FAIL for the look and the file
 //   node tools/render.mjs export <preset> <out.mp4> [--format F] [--workers 2] [--crf 18] [--keep-frames] [--no-check]   runs check at the end
@@ -24,7 +25,7 @@ const GPU_ARGS = process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-
 const argv = process.argv.slice(2), cmd = argv[0];
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
 const flag = (k) => argv.includes('--' + k);
-const VALUED = new Set(['--sources', '--format', '--scale', '--workers', '--cols', '--crf', '--seeds', '--seed']);
+const VALUED = new Set(['--sources', '--format', '--scale', '--workers', '--cols', '--crf', '--seeds', '--seed', '--top']);
 const pos = []; for (let i = 0; i < argv.length; i++) { if (VALUED.has(argv[i])) { i++; continue; } if (!argv[i].startsWith('--')) pos.push(argv[i]); }
 
 export function resolvePreset(p) {
@@ -87,6 +88,14 @@ if (cmd === 'plan') {
   const seeds = opt('seeds') ? (() => { const [a, b] = opt('seeds').split('-').map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); })() : [opt('seed') != null ? Number(opt('seed')) : null];
   for (const s of seeds) { const page = await open(E, s); const p = await planOf(page); console.log(`${PRESET.name || PRESET.kind} seed ${p.seed}: ${summary(p)}`); await page.context().close(); }
   await E.done();
+} else if (cmd === 'scan') { // in the browser on purpose: Node rounds sin, pow and hypot a hair differently, so a seed can end another way there
+  const E = await start(), [a, b] = String(opt('seeds', '1-300')).split('-').map(Number), top = Number(opt('top', '12')), rows = [], t0 = Date.now();
+  const pages = []; for (let i = 0; i < Math.max(1, Number(opt('workers', '2'))); i++) pages.push(await open(E));
+  let next = a; await Promise.all(pages.map(async (page) => { while (next <= b) { const s0 = next, s1 = Math.min(b, s0 + 19); next = s1 + 1; rows.push(...await page.evaluate(([x, y]) => window.scanSeeds(x, y), [s0, s1])); } }));
+  await E.done(); const fin = rows.filter((r) => r.climax != null).map((r) => r.climax).sort((x, y) => x - y);
+  console.log(`${rows.length} seeds in ${((Date.now() - t0) / 1000).toFixed(0)} s: ${fin.length} finish${fin.length ? `, climax ${fin[0].toFixed(1)} to ${fin[fin.length - 1].toFixed(1)} s, median ${fin[fin.length >> 1].toFixed(1)} s` : ''}`);
+  rows.sort((x, y) => (y.score ?? -1e9) - (x.score ?? -1e9) || x.seed - y.seed);
+  for (const r of rows.slice(0, top)) console.log(`  seed ${String(r.seed).padStart(5)}  ${r.score != null ? `score ${r.score.toFixed(1).padStart(5)}  ` : ''}climax ${r.climax == null ? 'none' : r.climax.toFixed(2) + ' s'}  ${r.line}`);
 } else if (cmd === 'still') {
   const spec = String(pos[2] || 'auto'), outPng = path.resolve(pos[3] || 'still.png'), scale = Number(opt('scale', '0.3'));
   const E = await start();
@@ -212,5 +221,5 @@ if (cmd === 'plan') {
   const keep = ['format', 'seed', 'sources'].flatMap((k) => (opt(k) != null ? ['--' + k, String(opt(k))] : []));
   process.exit(spawnSync(process.execPath, [fileURLToPath(import.meta.url), 'check', pos[1], outMp4, ...keep, ...(flag('no-gpu') ? ['--no-gpu'] : [])], { stdio: 'inherit' }).status ?? 1);
 } else {
-  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 7).join('\n'));
+  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 8).join('\n'));
 }

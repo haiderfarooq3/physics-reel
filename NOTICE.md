@@ -22,5 +22,6 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - Twinkle, Twinkle, Little Star, traditional French melody (Ah! vous dirai-je, maman), 1761
 - Greensleeves, traditional English melody
 - Canon in D, Johann Pachelbel (1653-1706)
+- Can-Can (Infernal Galop) from Orpheus in the Underworld, Jacques Offenbach (1819-1880), 1858
 
 The looks (palettes, hook style, counter, banners, shapes) are original to this project. The genre of satisfying physics clips was the inspiration; no footage, images, logos or names from any channel are used.

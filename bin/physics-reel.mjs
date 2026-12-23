@@ -4,6 +4,7 @@
 //   physics-reel list                                     the presets that ship with the skill
 //   physics-reel new <file.json> [--from pendulum-weld]   copy a preset to make your own look (palette, hook, tune, sim)
 //   physics-reel plan <preset> [--seeds 1-20]             run the sim only: length, climax time, final count (fast)
+//   physics-reel scan <preset> [--seeds 1-300] [--top 12] many seeds in the real browser; sims that rate their own runs come best first
 //   physics-reel still <preset> <t1,t2,..|auto> <out.png> [--scale 0.3] [--seed N]
 //   physics-reel check <preset> [out.mp4]                 one PASS or FAIL: text safe zone, same run twice, and with the export
 //                                                         size, fps, length, black or frozen frames, loudness, sources, contact sheet
@@ -63,10 +64,10 @@ switch (cmd) {
     console.log(`new preset: ${out} (kind ${p.kind}). Edit hook, palette, audio.melody.tune or sim, then: physics-reel still ${out} auto look.png`);
     break;
   }
-  case 'plan': case 'still': case 'check': case 'export': case 'verify':
+  case 'plan': case 'scan': case 'still': case 'check': case 'export': case 'verify':
     process.exit(node('render.mjs', [cmd, ...rest]));
   case 'tune':
     process.exit(node('simrun.mjs', rest));
   default:
-    console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 13).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 14).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
 }

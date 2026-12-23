@@ -41,7 +41,7 @@ export function makeOverlay(preset, W, H) {
   }
 
   const bannerLines = (st) => (end.banner || []).map((text, i) => {
-    const t = fill(text, st.count, ctr.total).replace('{winner}', st.winner || '');
+    const t = fill(text, st.count, ctr.total).replace('{winner}', st.winner || '').replace('{note}', st.note || '');
     const size = (end.sizes || [92, 120])[i] ?? 100;
     const f = fitFont(meas, t, 'Lilita', 400, size * K, maxW, 0.02);
     return { text: t, size: f.size, w: f.w, color: (end.colors || ['#ffffff', '#ffd23f'])[i] ?? '#ffffff' };
@@ -50,7 +50,7 @@ export function makeOverlay(preset, W, H) {
   function state(st) {
     const tc = st.climax;
     const bannerT = tc == null ? -1 : st.t - (tc + (end.delay ?? 0.15));
-    return { bannerT, hookA: bannerT < 0 ? 1 : clamp(1 - bannerT / 0.18) };
+    return { bannerT, hookA: tc == null || st.t < tc ? 1 : clamp(1 - (st.t - tc) / Math.max(0.1, end.delay ?? 0.15)) }; // gone before the banner arrives
   }
 
   return {

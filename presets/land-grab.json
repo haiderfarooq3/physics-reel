@@ -1,0 +1,179 @@
+{
+  "name": "land-grab",
+  "kind": "land-grab",
+  "about": "Six colours split a hexagon board, one ball each. A ball takes the tiles it hits, more land makes it bigger, and every 5 seconds the colour with the fewest tiles is out. The last one standing takes the board.",
+  "seed": 3873,
+  "fps": 30,
+  "maxDuration": 45,
+  "tail": 4,
+  "background": {
+    "stops": [
+      "#070a1a",
+      "#101735",
+      "#070a1a"
+    ],
+    "glow": "#3350c8",
+    "glowAt": [
+      0.5,
+      0.47
+    ],
+    "glowSize": 0.5,
+    "glowAlpha": 0.38,
+    "vignette": 0.55
+  },
+  "bloom": {
+    "strength": 0.2,
+    "radius": 1
+  },
+  "hook": {
+    "lines": [
+      "EVERY 5 SECONDS",
+      "THE SMALLEST IS OUT"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      70,
+      106
+    ],
+    "y": 0.08
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": [
+      "{note}",
+      "{winner} WINS!"
+    ],
+    "colors": [
+      "#ffffff",
+      "#ffd23f"
+    ],
+    "sizes": [
+      84,
+      140
+    ],
+    "loop": 0.4
+  },
+  "palette": {
+    "sides": [
+      "#ff3850",
+      "#ffd92e",
+      "#ff8a1f",
+      "#2f8bff",
+      "#28d565",
+      "#b95cff"
+    ],
+    "none": "#dfe6f5",
+    "floor": "#05070f"
+  },
+  "sim": {
+    "names": [
+      "RED",
+      "YELLOW",
+      "ORANGE",
+      "BLUE",
+      "GREEN",
+      "PURPLE"
+    ],
+    "rings": 11,
+    "board": 960,
+    "centerY": 0.47,
+    "round": 5,
+    "ball": 27,
+    "minBall": 11,
+    "maxBall": 92,
+    "growth": 0.75,
+    "bite": 0.4,
+    "recharge": 0.12,
+    "speed": 620,
+    "accel": 26,
+    "maxSpeed": 1700,
+    "wobble": 7,
+    "aim": 0.1,
+    "hold": 2.7,
+    "unwind": 0.9
+  },
+  "audio": {
+    "melody": {
+      "tune": "can-can",
+      "follow": "heat",
+      "followRef": 1,
+      "followPow": 0.55,
+      "minTempo": 1,
+      "maxTempo": 1.6,
+      "instrument": "marimba",
+      "transpose": 12,
+      "gain": -5,
+      "pulseGain": -8,
+      "stopBefore": 0.3,
+      "tempo": 1.02034
+    },
+    "sfx": [
+      {
+        "on": "take",
+        "sound": "pop",
+        "pitch": 523.25,
+        "pitchFrom": "f",
+        "pitchRef": 523.25,
+        "pitchPow": 1,
+        "pitchMax": 3,
+        "gain": -17,
+        "max": 14
+      },
+      {
+        "on": "paint",
+        "sound": "tick",
+        "pitch": 1400,
+        "vary": 0.1,
+        "gain": -27,
+        "max": 16
+      },
+      {
+        "on": "tick",
+        "sound": "glock",
+        "pitch": 1046.5,
+        "pitchFrom": "f",
+        "pitchRef": 1046.5,
+        "pitchPow": 1,
+        "velFrom": "v",
+        "velRef": 1,
+        "gain": -9
+      },
+      {
+        "on": "out",
+        "sound": "crunch",
+        "pitch": 120,
+        "gain": -6
+      },
+      {
+        "on": "out",
+        "sound": "thud",
+        "pitch": 56,
+        "gain": -4
+      },
+      {
+        "on": "ring",
+        "sound": "pop",
+        "pitch": 392,
+        "vary": 0.05,
+        "gain": -18
+      },
+      {
+        "on": "safe",
+        "sound": "glock",
+        "pitch": 1568,
+        "gain": -13
+      }
+    ],
+    "climax": {
+      "gain": -3,
+      "rise": 1.2,
+      "instrument": "bell"
+    },
+    "reverb": 0.2
+  }
+}
