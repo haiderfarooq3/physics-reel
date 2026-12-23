@@ -1,0 +1,88 @@
+{
+  "name": "flag-ring",
+  "kind": "flag-ring",
+  "about": "48 flag balls bounce inside a turning ring with one gap. Whoever slips through the gap is out and goes dark on the board. The last flag in the ring wins. Pure chance: every flag has the same ball and the same rules.",
+  "seed": 30,
+  "fps": 30,
+  "maxDuration": 58,
+  "tail": 4.4,
+  "background": {
+    "stops": ["#0a1226", "#13244a", "#0a1226"],
+    "glow": "#2f6fd6",
+    "glowAt": [0.5, 0.452],
+    "glowSize": 0.55,
+    "glowAlpha": 0.32,
+    "vignette": 0.5,
+    "dots": 50,
+    "dotAlpha": 0.1
+  },
+  "bloom": { "strength": 0.2, "radius": 1 },
+  "hook": {
+    "lines": ["48 COUNTRIES, 1 GAP", "LAST ONE IN WINS"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [66, 116],
+    "y": 0.078
+  },
+  "counter": { "show": false },
+  "end": {
+    "banner": ["LAST ONE IN THE RING", "{winner} WINS!"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [60, 118],
+    "delay": 0.25,
+    "loop": 0.6
+  },
+  "palette": {
+    "ring": "#8fdcff",
+    "gap": "#ff4d5e",
+    "accent": "#ffd23f",
+    "out": "#ff6b6b",
+    "floorIn": "#24407a",
+    "floorOut": "#0e1c3c",
+    "number": "#ffffff"
+  },
+  "sim": {
+    "flags": ["ARG", "AUS", "AUT", "BAN", "BEL", "BOL", "BRA", "CAN", "CHI", "CHN", "COL", "DEN", "FIN", "FRA", "GER", "GHA", "GRE", "IDN", "IND", "IRL", "ITA", "JAM", "JPN", "KOR", "MAR", "MEX", "NED", "NGA", "NOR", "PAK", "PAR", "PER", "PHI", "PNG", "POL", "POR", "RSA", "SEN", "ESP", "SWE", "SUI", "THA", "TUR", "UAE", "GBR", "URU", "USA", "VIE"],
+    "names": { "GBR": "UK", "USA": "USA", "UAE": "UAE" },
+    "avoidLast": ["IND", "PAK"],
+    "centerY": 0.452,
+    "radius": 430,
+    "line": 16, "boardPitch": 49, "boardBall": 19.5, "boardRow": 50,
+    "ball": 29,
+    "ballMax": 74,
+    "grow": 0.26,
+    "gravity": 620,
+    "lift": 0.86,
+    "vMin": 300,
+    "gap": 40,
+    "gapEnd": 34,
+    "spin": 1.05,
+    "spinEnd": 1.5,
+    "want": [31, 39]
+  },
+  "audio": {
+    "melody": {
+      "tune": "turkish-march",
+      "on": "bounce",
+      "instrument": "marimba",
+      "transpose": 0,
+      "gain": -6,
+      "max": 8,
+      "velFrom": "v",
+      "velRef": 900,
+      "velMin": 0.55,
+      "stopAtClimax": true
+    },
+    "sfx": [
+      { "on": "out", "sound": "pop", "pitch": 520, "vary": 0.08, "gain": -5, "max": 10 },
+      { "on": "land", "sound": "tick", "pitch": 1500, "vary": 0.1, "gain": -18, "max": 8 },
+      { "on": "edge", "sound": "chip", "pitch": 1900, "vary": 0.05, "gain": -16, "max": 6 },
+      { "on": "knock", "sound": "tick", "pitch": 2300, "vary": 0.2, "gain": -26, "max": 10 }
+    ],
+    "beds": [
+      { "type": "pad", "notes": [45, 52, 57], "gain": -29 },
+      { "type": "whoosh", "curve": "danger", "ref": 1, "gain": -30, "pow": 2 }
+    ],
+    "climax": { "gain": -3, "rise": 1.4, "chord": "major" },
+    "reverb": 0.22
+  }
+}

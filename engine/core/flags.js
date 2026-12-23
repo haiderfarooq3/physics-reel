@@ -238,6 +238,85 @@ export const FLAGS = {
       ctx.fillStyle = '#fecc02'; ctx.fillRect(-1 + 10 / 16, -1, 4 / 16, 2); ctx.fillRect(-1, -0.2, 2, 0.4);
     },
   },
+  // the flags below keep their emblems round and centred on the ball
+  AUT: { name: 'Austria', draw(ctx) { H3(ctx, '#c8102e', '#ffffff', '#c8102e'); } },
+  BEL: { name: 'Belgium', draw(ctx) { V3(ctx, '#000000', '#fdda24', '#ef3340'); } },
+  GHA: { name: 'Ghana', draw(ctx) { H3(ctx, '#ce1126', '#fcd116', '#006b3f'); ctx.fillStyle = '#000000'; star(ctx, 0, 0.03, 0.37); } },
+  IRL: { name: 'Ireland', draw(ctx) { V3(ctx, '#169b62', '#ffffff', '#ff883e'); } },
+  JAM: {
+    name: 'Jamaica',
+    draw(ctx) {
+      ctx.fillStyle = '#009b3a'; ctx.fillRect(-1, -1, 2, 2);
+      ctx.fillStyle = '#000000'; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(d, -1); ctx.lineTo(0, 0); ctx.lineTo(d, 1); ctx.closePath(); ctx.fill(); }
+      ctx.strokeStyle = '#fed100'; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(-1.2, -1.2); ctx.lineTo(1.2, 1.2); ctx.moveTo(1.2, -1.2); ctx.lineTo(-1.2, 1.2); ctx.stroke();
+    },
+  },
+  KOR: {
+    name: 'South Korea',
+    // the circle turned by atan(2/3), red over blue; the four trigrams on the diagonals, pulled in a little for the ball
+    draw(ctx) {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2);
+      const T = Math.atan2(2, 3), R = 0.42;
+      ctx.save(); ctx.rotate(T);
+      ctx.fillStyle = '#0047a0'; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#cd2e3a'; ctx.beginPath(); ctx.arc(0, 0, R, Math.PI, 0); ctx.arc(R / 2, 0, R / 2, 0, Math.PI, true); ctx.arc(-R / 2, 0, R / 2, 0, Math.PI); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#000000';
+      // [x side, y side, which of the three bars are broken (inner to outer)]
+      for (const [sx, sy, br] of [[-1, -1, [0, 0, 0]], [1, -1, [1, 0, 1]], [-1, 1, [0, 1, 0]], [1, 1, [1, 1, 1]]]) {
+        ctx.save(); ctx.translate(sx * 0.6, sy * 0.42); ctx.rotate(sx * sy * T);
+        [0, 1, 2].forEach((i) => { const x = sx * (i - 1) * 0.105 - 0.036; if (br[i]) { ctx.fillRect(x, -0.15, 0.072, 0.135); ctx.fillRect(x, 0.015, 0.072, 0.135); } else ctx.fillRect(x, -0.15, 0.072, 0.3); });
+        ctx.restore();
+      }
+    },
+  },
+  MAR: {
+    name: 'Morocco',
+    draw(ctx) {
+      ctx.fillStyle = '#c1272d'; ctx.fillRect(-1, -1, 2, 2);
+      ctx.strokeStyle = '#006233'; ctx.lineWidth = 0.095; ctx.lineJoin = 'miter'; ctx.beginPath();
+      for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + (k * 4 * Math.PI) / 5; ctx.lineTo(Math.cos(a) * 0.5, 0.03 + Math.sin(a) * 0.5); }
+      ctx.closePath(); ctx.stroke();
+    },
+  },
+  PHI: {
+    name: 'Philippines',
+    draw(ctx) {
+      ctx.fillStyle = '#ce1126'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#0038a8'; ctx.fillRect(-1, -1, 2, 1);
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-1, -1); ctx.lineTo(0.1, 0); ctx.lineTo(-1, 1); ctx.closePath(); ctx.fill();
+      ctx.save(); ctx.translate(-0.56, 0); ctx.fillStyle = '#fcd116';
+      for (let k = 0; k < 8; k++) { ctx.save(); ctx.rotate((k * Math.PI) / 4); for (const [o, l] of [[-0.05, 0.27], [0, 0.31], [0.05, 0.27]]) ctx.fillRect(o - 0.016, -l, 0.032, l); ctx.restore(); }
+      ctx.beginPath(); ctx.arc(0, 0, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.fillStyle = '#fcd116'; star(ctx, -0.12, 0, 0.085, 0); star(ctx, -0.74, -0.48, 0.085); star(ctx, -0.74, 0.48, 0.085);
+    },
+  },
+  POL: { name: 'Poland', draw(ctx) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#dc143c'; ctx.fillRect(-1, 0, 2, 1); } },
+  RSA: {
+    name: 'South Africa',
+    // the usual 90 x 60 construction, squeezed into the square
+    draw(ctx) {
+      ctx.save(); ctx.translate(-1, -1); ctx.scale(2 / 90, 2 / 60); ctx.beginPath(); ctx.rect(0, 0, 90, 60); ctx.clip(); ctx.lineJoin = 'miter';
+      ctx.fillStyle = '#e03c31'; ctx.fillRect(0, 0, 90, 30); ctx.fillStyle = '#001489'; ctx.fillRect(0, 30, 90, 30);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(90, 30); ctx.lineTo(45, 30); ctx.lineTo(0, 0); ctx.moveTo(0, 60); ctx.lineTo(45, 30); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(45, 30); ctx.lineTo(0, 60); ctx.closePath(); ctx.clip();
+      ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, 45, 60); ctx.strokeStyle = '#ffb81c'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(45, 30); ctx.lineTo(0, 60); ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = '#007749'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(-9, -6); ctx.lineTo(45, 30); ctx.lineTo(95, 30); ctx.moveTo(-9, 66); ctx.lineTo(45, 30); ctx.stroke();
+      ctx.restore();
+    },
+  },
+  SEN: { name: 'Senegal', draw(ctx) { V3(ctx, '#00853f', '#fdef42', '#e31b23'); ctx.fillStyle = '#00853f'; star(ctx, 0, 0.02, 0.3); } },
+  THA: { name: 'Thailand', draw(ctx) { ctx.fillStyle = '#a51931'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#f4f5f8'; ctx.fillRect(-1, -2 / 3, 2, 4 / 3); ctx.fillStyle = '#2d2a4a'; ctx.fillRect(-1, -1 / 3, 2, 2 / 3); } },
+  TUR: {
+    name: 'Turkey',
+    // the legal construction: circles of 1/2 and 2/5 of the height, 1/16 apart, and a star of 1/4 with one point to the crescent
+    draw(ctx) {
+      ctx.fillStyle = '#e30a17'; ctx.fillRect(-1, -1, 2, 2);
+      disc(ctx, -0.2, 0, 0.5, '#ffffff'); disc(ctx, -0.075, 0, 0.4, '#e30a17');
+      ctx.fillStyle = '#ffffff'; star(ctx, 0.44, 0, 0.25, Math.PI);
+    },
+  },
+  UAE: { name: 'United Arab Emirates', draw(ctx) { H3(ctx, '#00732f', '#ffffff', '#000000'); ctx.fillStyle = '#ff0000'; ctx.fillRect(-1, -1, 0.62, 2); } },
+  VIE: { name: 'Vietnam', draw(ctx) { ctx.fillStyle = '#da251d'; ctx.fillRect(-1, -1, 2, 2); ctx.fillStyle = '#ffff00'; star(ctx, 0, 0.04, 0.6); } },
   URU: {
     name: 'Uruguay',
     draw(ctx) {
