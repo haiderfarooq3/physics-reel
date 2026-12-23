@@ -1,0 +1,69 @@
+{
+  "name": "book-lean",
+  "kind": "book-lean",
+  "about": "How far out can a book go? One book falls as soon as more than half of it is over the edge. With four it works: 1/2 + 1/4 + 1/6 + 1/8 of a book. The cat shoves more books in at the bottom, 31 for two book lengths, 227 for three, and the roof flies off. Then a fly lands on the tip.",
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 2.9,
+  "background": { "stops": ["#1b2466", "#4a4bb0", "#d783b6"], "vignette": 0, "dots": 0 },
+  "bloom": { "strength": 0.08, "radius": 1 },
+  "hook": {
+    "lines": ["HOW FAR OUT", "CAN A BOOK GO?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [110, 150],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "BOOKS IN THE STACK",
+    "y": 0.766,
+    "size": 150,
+    "labelSize": 48,
+    "color": "#ffffff",
+    "labelColor": "#ffe27a",
+    "climaxColor": "#ffd23f",
+    "climaxLabel": "BOOKS ON THE FLOOR",
+    "glow": "#1f1a2e",
+    "pop": 0.2
+  },
+  "end": {
+    "banner": ["227 BOOKS", "VS 1 FLY"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [120, 170],
+    "delay": 0.2,
+    "loop": 0.5
+  },
+  "sim": { "book": 440, "thick": 28, "books": 227, "first": 2.9, "second": 3.9 },
+  "audio": {
+    "melody": { "tune": "turkish-march", "instrument": "marimba", "follow": "tempo", "followRef": 1, "followPow": 1, "minTempo": 0, "maxTempo": 2, "transpose": 0, "gain": -3, "pulseGain": -11, "pulseTranspose": 0, "stopAtClimax": true },
+    "sfx": [
+      { "on": "tap", "sound": "pop", "pitch": 300, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -5 },
+      { "on": "slip", "sound": "pop", "pitch": 760, "gain": -5 },
+      { "on": "crash", "sound": "thud", "pitch": 64, "gain": 3 },
+      { "on": "crash", "sound": "crunch", "pitch": 150, "gain": 0 },
+      { "on": "plop", "sound": "thud", "pitch": 130, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": 0 },
+      { "on": "plop", "sound": "chip", "pitch": 330, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -9 },
+      { "on": "slide", "sound": "glock", "pitch": 523.25, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.4, "pitchMax": 9, "velFrom": "v", "velRef": 1, "gain": -7, "max": 26 },
+      { "on": "slide", "sound": "tick", "pitch": 420, "gain": -9, "max": 40 },
+      { "on": "mark", "sound": "bell", "pitch": 523.25, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": 1, "send": 0.4 },
+      { "on": "mark", "sound": "bell", "pitch": 784, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -3, "send": 0.4 },
+      { "on": "roof", "sound": "splash", "pitch": 700, "gain": 0 },
+      { "on": "roof", "sound": "thud", "pitch": 70, "gain": 2 },
+      { "on": "roof", "sound": "pop", "pitch": 220, "gain": 2 },
+      { "on": "buzz", "sound": "bass", "pitch": 210, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -14 },
+      { "on": "land", "sound": "tick", "pitch": 1500, "gain": 2 },
+      { "on": "creak", "sound": "pluck", "pitch": 104, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -2 },
+      { "on": "rain", "sound": "thud", "pitch": 96, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": 1 },
+      { "on": "rain", "sound": "crunch", "pitch": 170, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -5 },
+      { "on": "hat", "sound": "thud", "pitch": 120, "gain": 1 },
+      { "on": "hat", "sound": "pop", "pitch": 520, "gain": -2 }
+    ],
+    "beds": [
+      { "type": "rumble", "curve": "speed", "ref": 1, "gain": -9, "pow": 1.2 }
+    ],
+    "climax": { "gain": -6, "rise": 0.8, "riseGain": -40, "chord": "minor", "transpose": -12 },
+    "limit": 6,
+    "compRatio": 1.7,
+    "reverb": 0.16
+  }
+}
