@@ -1,0 +1,86 @@
+{
+  "name": "lid-drop",
+  "kind": "lid-drop",
+  "about": "Why are manhole covers round? The square, the triangle and the hexagon stand up and drop into their own holes, on top of the man who works down there. The round one can't: spin it and it is a ball that is bigger than the hole. Then it settles like a coin and shuts, with him still inside. Every hole is 5 percent smaller than its lid.",
+  "seed": 4,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 3.9,
+  "background": {
+    "stops": ["#33373e", "#444a53", "#33373e"],
+    "vignette": 0.3,
+    "dots": 0
+  },
+  "bloom": {
+    "strength": 0.16,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["WHY ARE MANHOLE COVERS", "ROUND?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [80, 176],
+    "y": 0.08,
+    "until": 7.7
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": ["A ROUND LID", "CAN'T FALL IN"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [92, 132],
+    "delay": 0.25,
+    "loop": 0.5
+  },
+  "palette": {
+    "street": "#4a5059",
+    "brick": "#a8604a",
+    "helmet": "#ffd21f",
+    "gold": "#ffd23f",
+    "lids": ["#2f86e8", "#ff8a2b", "#a35cf0", "#22b573"]
+  },
+  "sim": {
+    "size": 700,
+    "centerY": 0.55,
+    "pitch": 50,
+    "rim": 0.95,
+    "thick": 0.055,
+    "spin": 12,
+    "ballTime": 1.35,
+    "wobble": 2.5,
+    "iconY": 0.764
+  },
+  "audio": {
+    "melody": {
+      "tune": "entertainer",
+      "instrument": "marimba",
+      "follow": "tempo",
+      "followRef": 1,
+      "followPow": 1,
+      "maxTempo": 3,
+      "transpose": 0,
+      "gain": -9,
+      "pulseGain": -15,
+      "pulseTranspose": 12,
+      "stopAtClimax": true
+    },
+    "sfx": [
+      { "on": "fall", "sound": "pop", "pitch": 900, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1.6, "pitchMin": 0.2, "gain": -9 },
+      { "on": "splash", "sound": "splash", "pitch": 620, "gain": 3 },
+      { "on": "splash", "sound": "thud", "pitch": 66, "gain": -2 },
+      { "on": "peek", "sound": "pop", "pitch": 330, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -5 },
+      { "on": "clang", "sound": "chip", "pitch": 392, "velFrom": "v", "velRef": 1, "gain": 2, "send": 0.4 },
+      { "on": "clang", "sound": "thud", "pitch": 84, "velFrom": "v", "velRef": 1, "gain": -1 },
+      { "on": "whirr", "sound": "tick", "pitch": 700, "velFrom": "v", "velRef": 1, "gain": -9 },
+      { "on": "wobble", "sound": "chip", "pitch": 294, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -5 },
+      { "on": "shut", "sound": "chip", "pitch": 196, "gain": 4, "send": 0.4 },
+      { "on": "knock", "sound": "thud", "pitch": 150, "gain": 1 },
+      { "on": "knock", "sound": "chip", "pitch": 247, "gain": -7 }
+    ],
+    "beds": [
+      { "type": "whoosh", "curve": "air", "ref": 1, "gain": -19, "pow": 1.2 }
+    ],
+    "climax": { "gain": -9, "rise": 1.0, "riseGain": -22, "chord": "major", "transpose": 0 },
+    "reverb": 0.18
+  }
+}
