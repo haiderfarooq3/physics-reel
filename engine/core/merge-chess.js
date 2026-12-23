@@ -25,7 +25,7 @@ function kingSprite(h, light, mid, dark, rim) {
   return { c, m, base };
 }
 
-export function chessScene({ W, H, K, cx, cy, R, neck, rimY, neckBottom, pal, h1, inside, floatUp, flagCols, levels, ladderY }) {
+export function chessScene({ W, H, K, cx, cy, R, neck, rimY, neckBottom, pal, h1, inside, floatUp, flagCols, levels, ladderY, note = false }) {
   const gold = pal.gold || '#ffd88a', ivory = pal.ivory || '#fff3d8', wood = pal.darkSquare || '#6f4226', maple = pal.lightSquare || '#e2c795', night = pal.night || '#160b10';
   const kh = H * 0.472, footY = H * 0.668, wx = 146 * K, bx = W - 146 * K, TAU = Math.PI * 2;
   let room = null, white = null, black = null;
@@ -74,7 +74,7 @@ export function chessScene({ W, H, K, cx, cy, R, neck, rimY, neckBottom, pal, h1
       if (up > 0) { ctx.translate(cx, cy + 26 * K); ctx.rotate(now * 0.22); ctx.fillStyle = rgba(gold, 0.15 * up); for (let q = 0; q < 14; q++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R * 1.5, (q / 14) * TAU, ((q + 0.5) / 14) * TAU); ctx.closePath(); ctx.fill(); } }
       ctx.restore();
       // the score board the ranking is written on
-      const py = ladderY - 84 * K; ctx.save(); roundRect(ctx, cx - 436 * K, py, 872 * K, 186 * K, 20 * K); ctx.fillStyle = rgba(night, 0.84); ctx.fill(); ctx.strokeStyle = rgba(gold, 0.45); ctx.lineWidth = 2.5 * K; ctx.stroke(); ctx.restore();
+      const py = ladderY - (note ? 80 : 84) * K; ctx.save(); roundRect(ctx, cx - 436 * K, py, 872 * K, (note ? 202 : 186) * K, 20 * K); ctx.fillStyle = rgba(night, 0.84); ctx.fill(); ctx.strokeStyle = rgba(gold, 0.45); ctx.lineWidth = 2.5 * K; ctx.stroke(); ctx.restore();
     },
   };
 }

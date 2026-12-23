@@ -11,7 +11,8 @@
 // A look of its own for a ranking: `sim.scene: "volcano"` cuts a basalt mountain open around the flask (the flask is its
 // magma chamber, the neck its vent; the lava rises with the ranking and the crater erupts at the climax, curves `heat`
 // and `erupt` for the sound), `sim.burst` turns the ring of a merge into an eruption ring in the new flag's colours
-// (`palette.flagColors`, a list per level), `ladder.title` says in small type what the numbers count and `ladder.codes`
+// (`palette.flagColors`, a list per level), `ladder.title` says in small type what the numbers count (`ladder.note`: a
+// second line under the ladder, for a rule or a date) and `ladder.codes`
 // puts a short country code under each number once its flag is there (never before: the last one is the answer).
 // `sim.scene: "chess"` stands the flask on a chess board between two kings, the ebony one falls at the climax (see
 // core/merge-chess.js; events `clock` = tick, tock until the climax, `first` = a new flag on top, `topple`), `sim.burst: "squares"` makes the ring of board squares.
@@ -38,7 +39,7 @@ export function create({ preset, W, H, fps }) {
   const names = (P.names || (clubs ? clubs.map((c) => c.name || '') : flagCodes ? flagCodes.map((c) => (FLAGS[c] ? FLAGS[c].name : c)) : [])).map((s) => String(s).toUpperCase());
   const tags = (clubs ? clubs.map((c) => c.tag || '') : Array.isArray(P.tags) ? P.tags : []).map((s) => String(s).toUpperCase());
   const nameY = P.nameY ?? (clubs ? 0.04 : 0.6);
-  const values = Array.isArray(P.values) ? P.values : null, LAD = P.ladder || (flagCodes ? {} : null);
+  const values = Array.isArray(P.values) ? P.values : null, LAD = P.ladder ? (P.ladder.note ? { y: 0.7437, r: 26, valueSize: 27, titleSize: 28, codeSize: 21, ...P.ladder } : P.ladder) : flagCodes ? {} : null; // with a note the ladder is a little smaller, so all of it stays in the safe zone
   const VOLC = P.scene === 'volcano', CHESS = P.scene === 'chess', SCENE = VOLC || CHESS, BURST = !!P.burst, flagCols = Array.isArray(pal.flagColors) ? pal.flagColors : [];
   const firstAt = new Float64Array(levels + 2).fill(NaN); // when each level first showed up (for the ladder)
   let n = 0;
@@ -50,7 +51,7 @@ export function create({ preset, W, H, fps }) {
   const rimY = neckTop - 34 * K, rows = Math.ceil((H - rimY) / (26 * K)) + 1;
   const edgeX = (i, side) => cx + side * (neck + 88 * K + 0.52 * 26 * K * i + (h1(i + (side > 0 ? 400 : 0)) - 0.5) * 24 * K);
   let rock = null, seams = null; // painted once, on the first frame that is drawn
-  const chess = CHESS ? chessScene({ W, H, K, cx, cy, R, neck, rimY, neckBottom, pal, h1, inside, floatUp, flagCols, levels, ladderY: H * ((LAD && LAD.y) ?? 0.755) }) : null;
+  const chess = CHESS ? chessScene({ W, H, K, cx, cy, R, neck, rimY, neckBottom, pal, h1, inside, floatUp, flagCols, levels, ladderY: H * ((LAD && LAD.y) ?? 0.755), note: !!(LAD && LAD.note) }) : null;
   let seen = 3, fell = false, ticks = 0; // the chess scene's own events: the last new top flag, the king's fall, the clock
 
   let t = 0, count = 0, countAt = -9, climax = null, best = 1, nextDrop = P.firstDrop ?? 0.3, drops = 0;
@@ -116,11 +117,12 @@ export function create({ preset, W, H, fps }) {
       const M = events.filter((e) => e.type === 'merge' && (climax == null || e.t <= climax + 1e-3)), first = []; for (const e of M) if (first[e.level] == null) first[e.level] = e.t; // event times are rounded, so allow a hair
       let wait = 0, prev = 0; for (const e of M) { wait = Math.max(wait, e.t - prev); prev = e.t; }
       const chain = climax == null ? 0 : M.filter((e) => e.level >= levels - 3 && e.t < climax - 1e-3 && climax - e.t <= 1.2).length, tops = [3, 2, 1, 0].map((d) => first[levels - d] ?? 0), step = Math.max(...tops.slice(1).map((x, i) => x - tops[i]));
+      const pair = M.filter((e) => e.level === levels - 1)[1], apart = climax != null && pair ? climax - pair.t : 0; // two of the last flag but one that don't touch yet: the best seconds of a run
       const [lo, hi] = P.aim || [27, 33], off = climax == null ? 99 : Math.max(0, lo - climax, climax - hi);
-      return { score: 2 * Math.min(chain, 6) - 1.5 * Math.max(0, wait - 1.5) - 0.5 * Math.max(0, step - 8) - 3 * off, line: `last 1.2 s: ${chain} big merges | ${tops.map((x, i) => `${tags[levels - 4 + i] || (P.flags || [])[levels - 4 + i] || 'level ' + (levels - 3 + i)} ${x.toFixed(1)}`).join(', ')} | longest wait ${wait.toFixed(1)} s` };
+      return { score: 2 * Math.min(chain, 6) + 1.2 * Math.min(apart, 4) - 1.5 * Math.max(0, wait - 1.5) - 0.5 * Math.max(0, step - 8) - 3 * off, line: `last 1.2 s: ${chain} big merges, the last two apart for ${apart.toFixed(1)} s | ${tops.map((x, i) => `${tags[levels - 4 + i] || (P.flags || [])[levels - 4 + i] || 'level ' + (levels - 3 + i)} ${x.toFixed(1)}`).join(', ')} | longest wait ${wait.toFixed(1)} s` };
     },
-    // the small words over the ladder, for the safe zone check
-    boxes: LAD && LAD.title ? () => { const b = titleBox(); return [{ kind: 'label', text: b.text, x: b.x, y: b.y, w: b.w, h: b.h }]; } : undefined,
+    // the small words over and under the ladder, for the safe zone check
+    boxes: LAD && (LAD.title || LAD.note) ? () => smallType().map((b) => ({ kind: 'label', text: b.text, x: b.x, y: b.y, w: b.w, h: b.h })) : undefined,
     step() {
       if (t >= nextDrop && (climax == null || t < climax + 0.2) && n < MAX - 2) {
         // drop the next one at the top of the neck (if the neck isn't blocked)
@@ -179,16 +181,19 @@ export function create({ preset, W, H, fps }) {
     if (l === levels) { ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); crown(ctx, R2); ctx.restore(); }
   }
 
-  // what the numbers in the ladder count, in small type over it
-  function titleBox() {
-    const x = canvas(4, 4).getContext('2d'), fs = (LAD.titleSize ?? 30) * K, text = String(LAD.title), y = H * (LAD.titleY ?? (LAD.y ?? 0.755) - 0.0315);
-    x.font = `700 ${fs}px Rubik`; const w = x.measureText(text).width; return { text, fs, y0: y, x: cx - w / 2, y: y - fs * 0.45, w, h: fs * 0.9 };
+  // the small type of the ladder: what the numbers count over it (title), a rule or a date under it (note)
+  function smallType() {
+    const x = canvas(4, 4).getContext('2d'), at = LAD.y ?? 0.755, out = [];
+    for (const [words, size, h0, color] of [[LAD.title, LAD.titleSize ?? 30, LAD.titleY ?? at - (LAD.note ? 0.0262 : 0.0315), LAD.titleColor || '#ffffff'], [LAD.note, LAD.noteSize ?? 23, LAD.noteY ?? at + 0.0506, LAD.noteColor || '#ffffff']]) {
+      if (!words) continue; const fs = size * K, text = String(words), y = H * h0; x.font = `700 ${fs}px Rubik`; const w = x.measureText(text).width; out.push({ text, fs, color, y0: y, x: cx - w / 2, y: y - fs * 0.45, w, h: fs * 0.9 });
+    }
+    return out;
   }
 
   // the ranking under the flask: every level in order, '?' until it first shows up, its number below
   function drawLadder(ctx, now) {
     const y = H * (LAD.y ?? 0.755), rr = (LAD.r ?? 30) * K, gap = (LAD.gap ?? 104) * K, x0 = cx - (gap * (levels - 1)) / 2;
-    if (LAD.title) { const b = titleBox(); ctx.save(); ctx.font = `700 ${b.fs}px Rubik`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = b.fs * 0.24; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(b.text, cx, b.y0); ctx.fillStyle = LAD.titleColor || '#ffffff'; ctx.fillText(b.text, cx, b.y0); ctx.restore(); }
+    for (const b of smallType()) { ctx.save(); ctx.font = `700 ${b.fs}px Rubik`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = b.fs * 0.24; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(b.text, cx, b.y0); ctx.fillStyle = b.color; ctx.fillText(b.text, cx, b.y0); ctx.restore(); }
     let top = 0; for (let l = 1; l <= levels; l++) if (firstAt[l] <= now) top = l;
     ctx.save();
     ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 4 * K; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + gap * (levels - 1), y); ctx.stroke();
