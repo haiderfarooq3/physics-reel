@@ -1,0 +1,88 @@
+{
+  "name": "loop-cart",
+  "kind": "loop-cart",
+  "about": "Will it make the loop? A chicken in a cart starts as high as the top of the loop and falls off. Every try starts a bit higher and costs her more feathers, until 125 percent: 2.5 times the radius, the height the formula gives. Then the next loop is a lot bigger.",
+  "seed": 5,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 4.2,
+  "background": {
+    "stops": ["#2f9fee", "#86d6ff", "#5fc24a"],
+    "vignette": 0,
+    "dots": 0
+  },
+  "bloom": {
+    "strength": 0.08,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["WILL IT MAKE", "THE LOOP?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [96, 176],
+    "y": 0.08
+  },
+  "counter": {
+    "label": "OF THE LOOP'S HEIGHT",
+    "format": "percent",
+    "y": 0.766,
+    "size": 150,
+    "labelSize": 48,
+    "color": "#ffffff",
+    "labelColor": "#ffe27a",
+    "climaxColor": "#ffd23f",
+    "climaxLabel": "OF THE LOOP'S HEIGHT",
+    "glow": "#1d1a2b",
+    "pop": 0.2
+  },
+  "end": {
+    "banner": ["START 25% HIGHER", "THAN THE LOOP"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [104, 132],
+    "delay": 0.12,
+    "loop": 0.5
+  },
+  "sim": {
+    "tries": [100, 110, 120, 125],
+    "radius": 305,
+    "gravity": 1200,
+    "slowmo": 0.27
+  },
+  "audio": {
+    "melody": {
+      "tune": "william-tell",
+      "instrument": "xylo",
+      "follow": "tempo",
+      "followRef": 1,
+      "followPow": 1,
+      "minTempo": 0,
+      "maxTempo": 2,
+      "transpose": 0,
+      "gain": -7,
+      "pulseGain": -13,
+      "pulseTranspose": 0,
+      "stopAtClimax": true
+    },
+    "sfx": [
+      { "on": "ratchet", "sound": "tick", "pitch": 900, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -1 },
+      { "on": "go", "sound": "chip", "pitch": 520, "gain": -4 },
+      { "on": "loose", "sound": "pop", "pitch": 300, "gain": -4 },
+      { "on": "squawk", "sound": "pop", "pitch": 620, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1.4, "gain": -2 },
+      { "on": "bonk", "sound": "thud", "pitch": 70, "gain": 3 },
+      { "on": "bonk", "sound": "crunch", "pitch": 150, "gain": 0 },
+      { "on": "bonk", "sound": "chip", "pitch": 330, "gain": -3 },
+      { "on": "poof", "sound": "splash", "pitch": 1500, "gain": -5 },
+      { "on": "bump", "sound": "thud", "pitch": 96, "velFrom": "v", "velRef": 1, "gain": -3 },
+      { "on": "cluck", "sound": "pop", "pitch": 560, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -1 },
+      { "on": "wipe", "sound": "splash", "pitch": 2600, "gain": -12 },
+      { "on": "float", "sound": "glock", "pitch": 1046.5, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -9, "send": 0.5 },
+      { "on": "doom", "sound": "bass", "pitch": 98, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.5, "velFrom": "v", "velRef": 1, "gain": 2 },
+      { "on": "doom", "sound": "thud", "pitch": 58, "velFrom": "v", "velRef": 1, "gain": -2 }
+    ],
+    "beds": [
+      { "type": "rumble", "curve": "speed", "ref": 1, "gain": -13, "pow": 1 },
+      { "type": "whoosh", "curve": "speed", "ref": 1.2, "gain": -20, "pow": 1.5 }
+    ],
+    "climax": { "gain": -5, "rise": 0.9, "riseGain": -24, "chord": "major", "transpose": 0 },
+    "reverb": 0.16
+  }
+}
