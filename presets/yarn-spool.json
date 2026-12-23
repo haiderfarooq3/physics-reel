@@ -1,0 +1,57 @@
+{
+  "name": "yarn-spool",
+  "kind": "yarn-spool",
+  "about": "A cat pulls the yarn of a giant spool. Which way does it roll? Pulled low it comes to the cat, twice as fast as the cat pulls, and flattens it. Pulled from above it runs away. At one angle in between it doesn't roll at all, it follows the cat like a dog on a leash, until the cat bends down for a fish.",
+  "seed": 1,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 2.9,
+  "background": { "stops": ["#3f7be0", "#3f7be0", "#d8935a"], "vignette": 0, "dots": 0 },
+  "bloom": { "strength": 0.06, "radius": 1 },
+  "hook": {
+    "lines": ["WHICH WAY", "DOES IT ROLL?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [104, 152],
+    "y": 0.08
+  },
+  "counter": { "show": false },
+  "end": {
+    "banner": ["NEVER LOWER", "YOUR PAW"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [104, 168],
+    "delay": 0.25,
+    "loop": 0.5
+  },
+  "sim": { "radius": 250, "axle": 0.5, "steep": 82, "walk": 2.9 },
+  "audio": {
+    "melody": { "tune": "jolly-good-fellow", "instrument": "marimba", "follow": "tempo", "followRef": 1, "followPow": 1, "minTempo": 0, "maxTempo": 2, "transpose": 0, "gain": -2, "pulseGain": -9, "pulseTranspose": 0, "stopAtClimax": true },
+    "sfx": [
+      { "on": "tug", "sound": "pluck", "pitch": 196, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -5 },
+      { "on": "twang", "sound": "pizz", "pitch": 147, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": 3 },
+      { "on": "creak", "sound": "pluck", "pitch": 92, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -5 },
+      { "on": "splat", "sound": "thud", "pitch": 62, "gain": 10 },
+      { "on": "splat", "sound": "crunch", "pitch": 130, "gain": 4 },
+      { "on": "splat", "sound": "splash", "pitch": 620, "gain": 6 },
+      { "on": "slide", "sound": "pop", "pitch": 900, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.2, "velFrom": "v", "velRef": 1, "gain": -6 },
+      { "on": "boing", "sound": "thud", "pitch": 150, "gain": 0 },
+      { "on": "step", "sound": "tap", "pitch": 520, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -12 },
+      { "on": "air", "sound": "chip", "pitch": 520, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -7 },
+      { "on": "hop", "sound": "pop", "pitch": 420, "gain": -3 },
+      { "on": "land", "sound": "thud", "pitch": 118, "velFrom": "v", "velRef": 1, "gain": -1 },
+      { "on": "blink", "sound": "pop", "pitch": 760, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -3 },
+      { "on": "fall", "sound": "thud", "pitch": 74, "gain": 3 },
+      { "on": "fall", "sound": "crunch", "pitch": 150, "gain": -3 },
+      { "on": "star", "sound": "glock", "pitch": 1046.5, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -1, "send": 0.4 },
+      { "on": "fish", "sound": "splash", "pitch": 1400, "gain": -2 },
+      { "on": "fish", "sound": "pop", "pitch": 340, "gain": -2 }
+    ],
+    "beds": [
+      { "type": "rumble", "curve": "speed", "ref": 1, "gain": -16, "pow": 1.1 },
+      { "type": "whoosh", "curve": "drag", "ref": 1, "gain": -30, "pow": 1 }
+    ],
+    "climax": { "gain": -3, "rise": 0.7, "riseGain": -40, "chord": "major", "transpose": -12 },
+    "limit": 6.5,
+    "compRatio": 1.6,
+    "reverb": 0.14
+  }
+}

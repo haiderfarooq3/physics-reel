@@ -1,0 +1,129 @@
+{
+  "name": "elephant-sheet",
+  "kind": "elephant-sheet",
+  "about": "Can an elephant walk through a sheet of paper? A round hole only lets the tip of its trunk in. Then an A4 sheet is folded in half and cut from the fold and from the edge in turn, never all the way, and the fold is cut open except for the first and the last strip. It opens into one closed ring, 11.7 m around with strips of 5 mm, and the elephant walks through. Sheet, elephant and ring are at the same scale.",
+  "facts": true,
+  "seed": 7,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 5.6,
+  "background": {
+    "stops": ["#1496bd", "#a8ead2", "#57b948"],
+    "vignette": 0.2,
+    "dots": 0
+  },
+  "bloom": {
+    "strength": 0.1,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["CAN AN ELEPHANT WALK", "THROUGH THIS PAPER?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [84, 128],
+    "y": 0.08,
+    "until": 2.4,
+    "back": 0.6
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "loop": 0
+  },
+  "palette": {
+    "ink": "#241a4e",
+    "skin": "#a09ff0",
+    "ear": "#ff97b8",
+    "paper": "#fffef7",
+    "mat": "#12806b"
+  },
+  "sim": {
+    "strip": 5,
+    "stop": 5,
+    "slowest": 0.5,
+    "quicker": 0.84,
+    "fastest": 0.047,
+    "openTime": 2.6,
+    "step": 0.66,
+    "stuck": 0.68,
+    "hula": 2,
+    "turns": 1.5,
+    "band": 13,
+    "hugC": 0.0745
+  },
+  "audio": {
+    "melody": {
+      "tune": "can-can",
+      "instrument": "marimba",
+      "follow": "tempo",
+      "followRef": 1,
+      "followPow": 1,
+      "minTempo": 0.001,
+      "maxTempo": 3,
+      "transpose": 12,
+      "gain": -3,
+      "pulseGain": -10,
+      "pulseTranspose": 12,
+      "stopBefore": 0.6
+    },
+    "sfx": [
+      { "on": "flap", "sound": "splash", "pitch": 240, "velFrom": "v", "velRef": 1, "gain": -2 },
+      { "on": "punch", "sound": "pop", "pitch": 720, "gain": 0 },
+      { "on": "punch", "sound": "crunch", "pitch": 300, "gain": -6 },
+      { "on": "flick", "sound": "pop", "pitch": 480, "gain": -5 },
+      { "on": "thread", "sound": "pop", "pitch": 640, "gain": -6 },
+      { "on": "jam", "sound": "thud", "pitch": 120, "gain": -1 },
+      { "on": "creak", "sound": "pluck", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "gain": -4 },
+      { "on": "nope", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 9999, "gain": -3 },
+      { "on": "pfft", "sound": "splash", "pitch": 900, "gain": 1 },
+      { "on": "slap", "sound": "thud", "pitch": 150, "gain": 0 },
+      { "on": "turn", "sound": "splash", "pitch": 700, "gain": -4 },
+      { "on": "crease", "sound": "crunch", "pitch": 210, "gain": -2 },
+      { "on": "snip", "sound": "chip", "pitch": 1250, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 0.6, "velFrom": "v", "velRef": 1, "gain": -10 },
+      { "on": "snip", "sound": "crunch", "pitch": 420, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 0.4, "velFrom": "v", "velRef": 1, "gain": -4 },
+      { "on": "zip", "sound": "tick", "pitch": 900, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": -2 },
+      { "on": "cutout", "sound": "bell", "pitch": 1318.5, "gain": -8 },
+      { "on": "open", "sound": "glock", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMax": 99999, "velFrom": "v", "velRef": 1, "gain": -7 },
+      { "on": "rustle", "sound": "splash", "pitch": 1500, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "velFrom": "v", "velRef": 1, "gain": -8.5 },
+      { "on": "twang", "sound": "pluck", "pitch": 130.8, "gain": -5 },
+      { "on": "twang", "sound": "marimba", "pitch": 196, "gain": -1 },
+      { "on": "set", "sound": "bell", "pitch": 784, "gain": -8 },
+      { "on": "step", "sound": "thud", "pitch": 52, "velFrom": "v", "velRef": 1, "gain": 3 },
+      { "on": "step", "sound": "crunch", "pitch": 90, "velFrom": "v", "velRef": 1, "gain": -7 },
+      { "on": "step", "sound": "thud", "pitch": 150, "velFrom": "v", "velRef": 1, "gain": -1 },
+      { "on": "half", "sound": "tick", "pitch": 330, "velFrom": "v", "velRef": 1, "gain": -10 },
+      { "on": "squeeze", "sound": "splash", "pitch": 420, "gain": 3 },
+      { "on": "pop", "sound": "pop", "pitch": 300, "gain": 16 },
+      { "on": "pop", "sound": "chip", "pitch": 988, "gain": 2 },
+      { "on": "pop", "sound": "thud", "pitch": 190, "gain": 12 },
+      { "on": "pop", "sound": "crunch", "pitch": 260, "gain": 4 },
+      { "on": "stomp", "sound": "thud", "pitch": 44, "gain": 8 },
+      { "on": "stomp", "sound": "thud", "pitch": 140, "gain": 5 },
+      { "on": "stomp", "sound": "crunch", "pitch": 110, "gain": 2 },
+      { "on": "toot", "sound": "tap", "pitch": 1450, "velFrom": "v", "velRef": 1, "velMin": 0.02, "gain": -4, "send": 0.25 },
+      { "on": "fly", "sound": "splash", "pitch": 1300, "gain": 0 },
+      { "on": "drop", "sound": "pop", "pitch": 420, "gain": -4 },
+      { "on": "swing", "sound": "splash", "pitch": 900, "pitchFrom": "p", "pitchRef": 1, "pitchPow": 1, "gain": 0 },
+      { "on": "back", "sound": "pop", "pitch": 720, "gain": 0 }
+    ],
+    "beds": [
+      {
+        "type": "whoosh",
+        "curve": "air",
+        "ref": 1,
+        "gain": -19,
+        "pow": 1.2
+      }
+    ],
+    "climax": {
+      "gain": -2,
+      "rise": 0.6,
+      "riseGain": -22,
+      "chord": "major",
+      "transpose": 0
+    },
+    "reverb": 0.18,
+    "limit": 12,
+    "compRatio": 1.5
+  }
+}
