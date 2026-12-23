@@ -22,6 +22,8 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - Twinkle, Twinkle, Little Star, traditional French melody (Ah! vous dirai-je, maman), 1761
 - Greensleeves, traditional English melody
 - Canon in D, Johann Pachelbel (1653-1706)
+- Prelude in C from The Well-Tempered Clavier, Johann Sebastian Bach (1685-1750), 1722
+- William Tell Overture (the gallop of the finale), Gioachino Rossini (1792-1868), 1829
 - Can-Can (Infernal Galop) from Orpheus in the Underworld, Jacques Offenbach (1819-1880), 1858
 - Flight of the Bumblebee from The Tale of Tsar Saltan, Nikolai Rimsky-Korsakov (1844-1908), 1900
 

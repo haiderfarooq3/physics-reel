@@ -94,6 +94,20 @@ export const TUNES = {
             D3/0.25 F3/0.25 A3/0.25 C4/0.25 F4/0.25 A3/0.25 C4/0.25 F4/0.25 | G2/0.25 D3/0.25 G3/0.25 B3/0.25 F4/0.25 G3/0.25 B3/0.25 F4/0.25 |
             C3/0.25 E3/0.25 G3/0.25 C4/0.25 E4/0.25 G3/0.25 C4/0.25 E4/0.25`,
   },
+  'william-tell': {
+    title: 'William Tell Overture, the gallop of the finale (first theme twice, second theme, end of the first)', by: 'Gioachino Rossini (1792-1868), 1829', bpm: 152, key: 'C', root: 48,
+    // from the violin part of the score, moved from E to C. It starts on the note it ends on, so 56 beats go round without a gap;
+    // the pulse has one bass note per beat and follows the chords
+    notes: `C5/0.5 G4/0.25 G4/0.25 | G4/0.5 G4/0.25 G4/0.25 G4/0.5 G4/0.25 G4/0.25 | C5/0.5 D5/0.5 E5/0.5 G4/0.25 G4/0.25 | G4/0.5 G4/0.25 G4/0.25 C5/0.5 E5/0.25 E5/0.25 | D5/0.5 B4/0.5 G4/0.5 G4/0.25 G4/0.25 |
+            G4/0.5 G4/0.25 G4/0.25 G4/0.5 G4/0.25 G4/0.25 | C5/0.5 D5/0.5 E5/0.5 C5/0.25 E5/0.25 | G5/1.25 F5/0.25 E5/0.25 D5/0.25 | C5/0.5 E5/0.5 C5/0.5 G4/0.25 G4/0.25 |
+            G4/0.5 G4/0.25 G4/0.25 G4/0.5 G4/0.25 G4/0.25 | C5/0.5 D5/0.5 E5/0.5 G4/0.25 G4/0.25 | G4/0.5 G4/0.25 G4/0.25 C5/0.5 E5/0.25 E5/0.25 | D5/0.5 B4/0.5 G4/0.5 G4/0.25 G4/0.25 |
+            G4/0.5 G4/0.25 G4/0.25 G4/0.5 G4/0.25 G4/0.25 | C5/0.5 D5/0.5 E5/0.5 C5/0.25 E5/0.25 | G5/1.25 F5/0.25 E5/0.25 D5/0.25 | C5/0.5 E5/0.5 C5/0.5 E5/0.25 E5/0.25 |
+            E5/0.5 E5/0.25 E5/0.25 E5/0.5 E5/0.25 E5/0.25 | E5/0.5 A5/0.5 E5/0.5 A5/0.5 | E5/0.5 A5/0.5 E5/0.5 D5/0.5 | C5/0.5 B4/0.5 A4/0.5 E5/0.25 E5/0.25 |
+            E5/0.5 E5/0.25 E5/0.25 E5/0.5 E5/0.25 E5/0.25 | E5/0.5 A5/0.5 E5/0.5 A5/0.5 | E5/0.5 A5/0.5 G5/0.5 F#5/0.5 | G5/0.5 F#5/0.5 G5/0.5 G4/0.25 G4/0.25 |
+            G4/0.5 G4/0.25 G4/0.25 G4/0.5 G4/0.25 G4/0.25 | C5/0.5 D5/0.5 E5/0.5 C5/0.25 E5/0.25 | G5/1.25 F5/0.25 E5/0.25 D5/0.25 | C5/0.5 E5/0.5`,
+    pulse: [48, 48, 43, 48, 43, 48, 43, 43, 50, 48, 43, 48, 43, 43, 50, 48, 43, 48, 43, 48, 43, 48, 43, 43, 50, 48, 43, 48, 43, 43, 50, 48, 43,
+      45, 52, 45, 52, 45, 40, 45, 52, 45, 52, 45, 52, 45, 50, 43, 50, 48, 43, 48, 43, 43, 50, 48],
+  },
   'bumblebee': {
     title: 'Flight of the Bumblebee (opening)', by: 'Nikolai Rimsky-Korsakov (1844-1908), The Tale of Tsar Saltan, 1900', bpm: 144, key: 'Am', root: 45,
     // bars 1 to 22 of the piano reduction printed in 1900, then the main part once more an octave higher, the way it comes back later in the piece

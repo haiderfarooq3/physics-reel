@@ -1,0 +1,116 @@
+{
+  "name": "boarding-race",
+  "kind": "boarding-race",
+  "about": "Four identical planes, the same 72 people with the same bags, four ways to line them up: window seats first, back to front, every second row, random. The aisle glows red where nobody can move. One clock, a count on every plane, and at the end the times of the same test with real people.",
+  "facts": true,
+  "seed": 511,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 6.087,
+  "background": {
+    "stops": ["#0a1022", "#121b36", "#0a1022"],
+    "glow": "#3d62c4",
+    "glowAt": [0.5, 0.52],
+    "glowSize": 0.5,
+    "glowAlpha": 0.25,
+    "vignette": 0.42
+  },
+  "bloom": {
+    "strength": 0.16,
+    "radius": 1
+  },
+  "hook": {
+    "lines": ["4 WAYS TO BOARD A PLANE", "WHICH IS FASTEST?"],
+    "colors": ["#ffffff", "#ffd23f"],
+    "sizes": [72, 104],
+    "y": 0.078,
+    "until": 3.6,
+    "back": 0.32
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": [],
+    "delay": 0.12,
+    "loop": 0,
+    "fadeOut": 0.12
+  },
+  "palette": {
+    "order": ["#dcfff0", "#43e2cf", "#3f92ff", "#8a5cf6"],
+    "jam": "#ff2b45",
+    "bag": "#ffb52e",
+    "gold": "#ffd23f",
+    "ours": "#5fd0ff",
+    "note": "#b3aed4"
+  },
+  "sim": {
+    "rows": 12,
+    "speed": 17,
+    "lanes": [
+      { "line": "window", "label": ["WINDOW", "FIRST"], "real": 253 },
+      { "line": "back", "label": ["BACK TO", "FRONT"], "real": 371 },
+      { "line": "second", "label": ["EVERY", "2ND ROW"], "real": 216 },
+      { "line": "random", "label": ["RANDOM", "ORDER"], "real": 284 }
+    ],
+    "typical": [233.7, 398.6, 171.6, 267.7],
+    "legendAt": 7,
+    "zoomAfter": 1.5,
+    "whyAfter": 3,
+    "boardAfter": 1.5,
+    "back": 1.35,
+    "pace": 0.64,
+    "words": {
+      "note": ["SIMULATION", "{speed} TIMES AS FAST"],
+      "same": { "lines": ["SAME {n} PEOPLE, SAME BAGS", "ONLY THE ORDER CHANGES"], "colors": ["#ffffff", "#ffd23f"], "sizes": [66, 84] },
+      "legend": { "lines": ["YELLOW: A BAG GOES UP", "RED: STUCK BEHIND IT"], "colors": ["#ffb52e", "#ff5a68"], "sizes": [74, 90] },
+      "places": [
+        { "lines": ["{place}: {name}", "WHO COMES LAST?"], "colors": ["#ffd23f", "#ffffff"], "sizes": [84, 100], "flash": true },
+        { "lines": ["{place}: {name}", "{left} ARE STILL BOARDING"], "colors": ["#ffd23f", "#ffffff"], "sizes": [92, 72], "flash": true },
+        { "lines": ["{place}: {name}", "BACK TO FRONT IS LAST?!"], "colors": ["#ffd23f", "#ffffff"], "sizes": [84, 80], "flash": true }
+      ],
+      "why": { "lines": ["THE NEXT 6 NEED THE SAME ROW", "1 LIFTS A BAG, THE REST WAIT"], "colors": ["#ffffff", "#ff5a68"], "sizes": [66, 74] },
+      "last": { "lines": ["{place}: {name}", "IT SOUNDED SO SMART"], "colors": ["#ffd23f", "#ffffff"], "sizes": [92, 84], "flash": true },
+      "real": { "lines": ["{n} REAL PEOPLE TRIED IT TOO", "THE SAME RANKING"], "colors": ["#ffffff", "#ffd23f"], "sizes": [66, 104] },
+      "ours": "OUR SIMULATION",
+      "test": "REAL TEST, 2012 STUDY",
+      "of": ["OF {n}", "SEATED"]
+    }
+  },
+  "audio": {
+    "melody": {
+      "tune": "william-tell",
+      "instrument": "xylo",
+      "transpose": 4,
+      "pulseTranspose": 4,
+      "tempo": 1.03742,
+      "follow": "pace",
+      "followRef": 1,
+      "followPow": 1,
+      "minTempo": 0.5,
+      "maxTempo": 1,
+      "vel": 0.8,
+      "gain": -7,
+      "pulseGain": -9,
+      "stopBefore": 0.02
+    },
+    "sfx": [
+      { "on": "seat", "sound": "tick", "pitch": 980, "gain": -17, "vary": 0.1, "max": 24 },
+      { "on": "ding", "sound": "bell", "pitch": 830.61, "gain": -9, "send": 0.4 },
+      { "on": "dong", "sound": "bell", "pitch": 659.26, "gain": -9, "send": 0.4 },
+      { "on": "real", "sound": "marimba", "base": 76, "scale": [0, 4, 7, 12], "octaves": 1, "walk": "count", "gain": -9 }
+    ],
+    "beds": [
+      { "type": "whoosh", "curve": "go", "ref": 1, "gain": -21, "pow": 1.1 }
+    ],
+    "climax": {
+      "gain": -6,
+      "rise": 1.2,
+      "riseGain": -24,
+      "chord": "major",
+      "instrument": "bell",
+      "transpose": -8
+    },
+    "reverb": 0.22
+  }
+}
