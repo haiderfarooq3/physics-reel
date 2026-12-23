@@ -10,6 +10,7 @@ Bundled:
 - `engine/fonts/LilitaOne-Regular.ttf`: Lilita One, Copyright (c) 2011 Juan Montoreano, SIL Open Font License 1.1 (`engine/fonts/LilitaOne-OFL.txt`).
 - `engine/fonts/Rubik-Variable.ttf`: Rubik, Copyright 2015 The Rubik Project Authors, SIL Open Font License 1.1 (`engine/fonts/Rubik-OFL.txt`).
 - `tools/server.mjs` comes from silver-reel (MIT, Haider Farooq, https://github.com/haiderfarooq3/silver-reel).
+- `presets/pictures/van-gogh-self-portrait-1889.jpg`: Vincent van Gogh, Self-Portrait, 1889, National Gallery of Art, Washington, Collection of Mr. and Mrs. John Hay Whitney, 1998.74.5. The painting is in the public domain, the museum's photo is CC0 (https://www.nga.gov/artworks/106382-self-portrait); made smaller. It gives the balls in `picture-pour` their colours.
 
 Music: no recordings, samples, MIDI files or modern arrangements are used. Every sound is synthesized at render time. The melodies in `tools/melodies.mjs` were written out note by note for this project from public-domain compositions:
 
@@ -30,5 +31,6 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - For He's a Jolly Good Fellow, traditional French melody (Malbrough s'en va-t-en guerre), 18th century
 - The Sailor's Hornpipe (The College Hornpipe), traditional, in print since about 1757
 - Aquarium from The Carnival of the Animals, Camille Saint-Saëns (1835-1921), 1886 (the notes are in `presets/ocean-depth.json`)
+- Gymnopédie No. 1, Erik Satie (1866-1925), 1888 (the notes are in `presets/picture-pour.json`, after the public-domain score of the Mutopia Project)
 
 The looks (palettes, hook style, counter, banners, shapes) are original to this project. The genre of satisfying physics clips was the inspiration; no footage, images, logos or names from any channel are used.

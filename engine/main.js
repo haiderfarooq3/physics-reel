@@ -18,6 +18,7 @@ try {
     const f = new FontFace(fam, `url(/engine/fonts/${file})`, desc); await f.load(); document.fonts.add(f);
   }
   const kind = await import(`./sims/${preset.kind}.js`);
+  if (kind.load) await kind.load({ preset, url: qs.get('preset') }); // files a sim needs before it can start, for example a picture next to the preset
   const make = () => kind.create({ preset, W, H, fps, format: FORMAT });
 
   // 1) plan: run the sim once to the end so the length, the climax and every sound event are known up front
@@ -29,7 +30,7 @@ try {
   let climax = ps.climax;
   if (climax == null && ps.finalClimax) climax = ps.finalClimax(); // sims that only know their climax afterwards
   const frames = climax != null ? Math.min(maxF, Math.round((climax + tail) * fps)) : f;
-  window.PLAN = { width: W, height: H, fps, frames, duration: frames / fps, climax, count: ps.countAtFrame ? ps.countAtFrame(frames) : ps.count, events: ps.events.filter((e) => e.t < frames / fps), curves: ps.curves || {}, checksum: ps.checksum(), planMs: Math.round(performance.now() - t0), kind: preset.kind, name: preset.name, seed: preset.seed };
+  window.PLAN = { width: W, height: H, fps, frames, duration: frames / fps, climax, count: ps.countAtFrame ? ps.countAtFrame(frames) : ps.count, events: ps.events.filter((e) => e.t < frames / fps), curves: ps.curves || {}, checksum: ps.checksum(), proof: ps.proof ? ps.proof() : [], planMs: Math.round(performance.now() - t0), kind: preset.kind, name: preset.name, seed: preset.seed };
 
   // 2) draw: a second, identical sim stepped forward frame by frame (rewinds by re-creating it)
   const bgCanvas = background(W, H, preset.background || {}, RNG((preset.seed ?? 1) + 991));

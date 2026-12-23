@@ -160,6 +160,7 @@ if (cmd === 'plan') {
   if (PRESET.hook?.lines?.length) rows.push({ name: 'hook on frame 1', ok: start0, detail: start0 ? 'yes' : 'the hook is not on the first frame (hook.from?)' });
   rows.push({ name: 'fast start', ok: act != null && act <= 3, detail: act == null ? 'nothing ever happens' : `the first hit or merge comes at ${act.toFixed(2)} s${act <= 3 ? '' : ' (make it 3 s or sooner)'}` });
   rows.push({ name: 'payoff', ok: p.climax != null, detail: p.climax == null ? 'no climax: the run hit maxDuration' : `at ${p.climax.toFixed(1)} s` });
+  rows.push(...(p.proof || [])); // what the sim promises about its own run (proof() -> [{ name, ok, detail }]), for example that two runs end the same
   // words: nothing about gambling, betting or crypto and no game's name in the preset (tools/words.mjs)
   rows.push({ name: 'words', ...checkWords(strings(PRESET), PRESET.allow) });
   // the finished file: size, fps, length, black and frozen frames, loudness, clicks, sources, a contact sheet next to it
