@@ -18,6 +18,7 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - In the Hall of the Mountain King, Edvard Grieg (1843-1907), 1875
 - The Entertainer, Scott Joplin (1868-1917), 1902
 - Ode to Joy, Ludwig van Beethoven (1770-1827), 1824
+- Für Elise, Ludwig van Beethoven (1770-1827), 1810
 - Rondo alla Turca, Wolfgang Amadeus Mozart (1756-1791), 1783
 - Twinkle, Twinkle, Little Star, traditional French melody (Ah! vous dirai-je, maman), 1761
 - Greensleeves, traditional English melody
@@ -26,6 +27,7 @@ Music: no recordings, samples, MIDI files or modern arrangements are used. Every
 - William Tell Overture (the gallop of the finale), Gioachino Rossini (1792-1868), 1829
 - Can-Can (Infernal Galop) from Orpheus in the Underworld, Jacques Offenbach (1819-1880), 1858
 - Flight of the Bumblebee from The Tale of Tsar Saltan, Nikolai Rimsky-Korsakov (1844-1908), 1900
+- The Sailor's Hornpipe (The College Hornpipe), traditional, in print since about 1757
 - Aquarium from The Carnival of the Animals, Camille Saint-Saëns (1835-1921), 1886 (the notes are in `presets/ocean-depth.json`)
 
 The looks (palettes, hook style, counter, banners, shapes) are original to this project. The genre of satisfying physics clips was the inspiration; no footage, images, logos or names from any channel are used.
