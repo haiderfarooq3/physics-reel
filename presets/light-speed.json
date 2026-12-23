@@ -1,0 +1,101 @@
+{
+  "name": "light-speed",
+  "kind": "light-speed",
+  "about": "One pulse of light at its real speed: laps round the Earth, to the Moon and back (sizes and distance to scale), then off to the Sun, where it crawls. Every travel time is worked out from the distance and the speed of light. Numbers: NASA and NIST.",
+  "facts": true,
+  "seed": 4,
+  "fps": 30,
+  "maxDuration": 40,
+  "tail": 6.4164,
+  "background": {
+    "stops": ["#02040e", "#060c24", "#0a1130"],
+    "glow": "#2a4bd0",
+    "glowAt": [0.5, 0.4],
+    "glowSize": 0.5,
+    "glowAlpha": 0.2,
+    "vignette": 0.45,
+    "dots": 230,
+    "dotAlpha": 0.6
+  },
+  "bloom": {
+    "strength": 0.24,
+    "radius": 1.1
+  },
+  "hook": {
+    "lines": ["THIS IS LIGHT,"],
+    "colors": ["#ffffff"],
+    "sizes": [80],
+    "y": 0.0765,
+    "until": 3.74,
+    "back": 0.46
+  },
+  "counter": {
+    "show": false
+  },
+  "end": {
+    "banner": [],
+    "loop": 0
+  },
+  "palette": {
+    "ray": "#4db4ff",
+    "sun": "#ffbe2e",
+    "accent": "#ffd23f",
+    "soft": "#a9dcff"
+  },
+  "sim": {
+    "c": 299792.458,
+    "earthRadius": 6378.137,
+    "moonRadius": 1737.4,
+    "moonDistance": 384400,
+    "sunDistance": 149597870.7,
+    "car": 100,
+    "probe": 692000,
+    "laps": 32,
+    "trips": 2,
+    "land": 11,
+    "home": 13.45,
+    "view": [20, 14],
+    "near": { "x": 540, "y": 770, "r": 290 },
+    "far": { "x": 140, "y": 470, "d": 1270, "turn": 37 },
+    "icon": 42,
+    "sunY": 1400,
+    "real": "IN REAL TIME",
+    "head": [[1.82, 4.38, "NOW TO THE MOON,"], [4.4, 9.95, "NOW TO THE SUN,"], [10, 11.95, "HERE COMES SUNLIGHT,"], [12, 13.78, "STILL ON ITS WAY,"]],
+    "labels": ["LAPS ROUND THE EARTH", "EARTH", "MOON", "{moon} s", "{back} s THERE AND BACK", "OF THE WAY", "THE SUN", "NOT TO SCALE", "SUNLIGHT"],
+    "say": [
+      [0.5, 1.2, 1378, "{laps} LAPS EVERY SECOND"],
+      [1.25, 1.95, 1378, "EVERY NOTE = 1 LAP"],
+      [2.2, 3.15, [748, 610, 550], "SIZES AND DISTANCE", "*TRUE TO SCALE", "-{dist} KM ON AVERAGE"],
+      [3.2, 4.38, [748, 610, 550], "*{n} EARTHS", "FIT IN BETWEEN"],
+      [4.52, 5.95, 760, "*{km} KM", "{trip} AWAY"],
+      [6, 6.95, 1070, "YES, IT IS", "*MOVING"],
+      [7, 7.95, 1070, "*{times} TIMES", "AS FAR AS THE MOON"],
+      [8, 8.95, 1070, "BY CAR:", "*{car} YEARS", "-AT {kmh} KM/H, NO STOPS"],
+      [9, 9.95, 1070, "FASTEST SPACECRAFT:", "*{probe} DAYS", "-IF IT KEPT ITS TOP SPEED"],
+      [10, 10.95, 1070, "THIS SUNLIGHT IS", "*ABOUT TO LAND"],
+      [11, 11.95, 1070, "IT LEFT THE SUN ABOUT", "*8 MINUTES BEFORE", "THIS VIDEO STARTED"],
+      [12, 12.65, 1070, "OUR PULSE GETS THERE", "*IN 8 MINUTES"],
+      [12.7, 13.45, 1070, "YOU'LL BE ABOUT", "*15 VIDEOS FURTHER"]
+    ],
+    "window": [[6, 8, "moving"], [8, 9, "car"], [9, 10, "probe"], [10, 12, "sunlight"], [12, 13.5, "ours"]],
+    "gold": [10, 12],
+    "tune": ["C4 E4 G4 C5 E5", "C4 D4 A4 D5 F5", "B3 D4 G4 D5 F5", "C4 E4 G4 C5 E5", "C4 E4 A4 E5 A5", "C4 D4 F#4 A4 D5", "B3 D4 G4 D5 G5", "B3 C4 E4 G4 C5", "A3 C4 E4 G4 C5", "D3 A3 D4 F#4 C5", "G3 B3 D4 G4 B4", "C4 E4 G4 C5 E5", "C4 D4 A4 D5 F5", "B3 D4 G4 D5 F5"]
+  },
+  "audio": {
+    "sfx": [
+      { "on": "lap", "sound": "marimba", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 60, "pitchMax": 2000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -8, "send": 0.4 },
+      { "on": "lap", "sound": "pizz", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 60, "pitchMax": 2000, "velFrom": "v", "velRef": 1, "velMin": 0.1, "gain": -15 },
+      { "on": "bar", "sound": "bell", "pitch": 1, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 60, "pitchMax": 2000, "gain": -17, "send": 0.5 },
+      { "on": "moon", "sound": "glock", "pitch": 1567.98, "gain": -12, "send": 0.5 },
+      { "on": "earth", "sound": "glock", "pitch": 1046.5, "gain": -13, "send": 0.5 },
+      { "on": "ghost", "sound": "tick", "pitch": 900, "pitchFrom": "f", "pitchRef": 1, "pitchPow": 1, "pitchMin": 0.5, "pitchMax": 3, "gain": -25 },
+      { "on": "say", "sound": "pop", "pitch": 420, "gain": -21 }
+    ],
+    "beds": [
+      { "type": "pad", "notes": [48, 55, 60, 64], "gain": -13, "in": 0.3, "out": 0.3 },
+      { "type": "whoosh", "curve": "zoom", "ref": 1.4, "gain": -6, "pow": 1.4 }
+    ],
+    "climax": { "gain": -10, "rise": 1.6, "riseGain": -22, "chord": "major", "instrument": "bell" },
+    "reverb": 0.3
+  }
+}
