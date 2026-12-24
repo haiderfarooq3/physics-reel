@@ -34,6 +34,10 @@ export function resolvePreset(p) {
   return cands.map((c) => path.resolve(c)).find((c) => fs.existsSync(c) && fs.statSync(c).isFile()) || null;
 }
 
+// ffmpeg 6 and newer: hold 1 second instead of 10 of unpacked pictures in memory while the sound catches up
+// (about 1 GB less at 1080x1920); older versions don't know the option, so ask first
+const SHORTEST = (spawnSync('ffmpeg', ['-hide_banner', '-h', 'long'], { encoding: 'utf8' }).stdout || '').includes('-shortest_buf_duration')
+  ? ['-shortest', '-shortest_buf_duration', '1'] : ['-shortest'];
 const lufsOf = (file) => { const r = spawnSync('ffmpeg', ['-nostats', '-hide_banner', '-i', file, '-af', 'ebur128=framelog=quiet:peak=true', '-f', 'null', '-'], { encoding: 'utf8' }); const I = /I:\s+(-?[\d.]+) LUFS/.exec(r.stderr || ''), P = /Peak:\s+(-?[\d.]+) dBFS/.exec(r.stderr || ''); return { I: I ? +I[1] : null, peak: P ? +P[1] : null }; };
 
 function verify(file) {
@@ -213,7 +217,7 @@ if (cmd === 'plan') {
     process.exit(verify(outMp4) ? 0 : 1);
   }
   // sound at 320k without noise substitution: at 192k ffmpeg's AAC could push a clean mix over the true-peak limit
-  const r2 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(p.fps), '-i', path.join(FR, 'f%05d.jpg'), '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(opt('crf', PRESET.crf ?? 18)), '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-r', String(p.fps), '-frames:v', String(N), '-c:a', 'aac', '-b:a', '320k', '-aac_pns', '0', '-movflags', '+faststart', '-shortest', outMp4], { stdio: 'inherit' });
+  const r2 = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(p.fps), '-i', path.join(FR, 'f%05d.jpg'), '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(opt('crf', PRESET.crf ?? 18)), '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-r', String(p.fps), '-frames:v', String(N), '-c:a', 'aac', '-b:a', '320k', '-aac_pns', '0', '-movflags', '+faststart', ...SHORTEST, outMp4], { stdio: 'inherit' });
   if (r2.status !== 0) { console.error('ffmpeg encode failed'); process.exit(1); }
   if (!flag('keep-frames')) fs.rmSync(FR, { recursive: true, force: true });
   console.log(`wrote ${outMp4} (${(fs.statSync(outMp4).size / 1e6).toFixed(1)} MB) in ${((Date.now() - T0) / 1000).toFixed(0)} s total`);
