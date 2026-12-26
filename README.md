@@ -191,3 +191,5 @@ See [SKILL.md](SKILL.md) for every key, and `engine/sims/` for the simulations.
 ## License
 
 MIT. See [NOTICE.md](NOTICE.md) for the fonts and the melodies.
+
+Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=physics-reel#start).
